@@ -1,0 +1,205 @@
+package fairweir.core
+
+import scala.annotation.tailrec
+import scala.collection.immutable.Queue
+
+/** Shares one upstream quota between tenants in proportion to their weights.
+  *
+  * This is start-time fair queueing over estimated tokens. Each tenant carries a counter of tokens
+  * served divided by its weight, and the waiting tenant with the lowest counter always goes next. A
+  * tenant that returns from idle starts at the current virtual time, so it is served promptly but
+  * cannot cash in the time it was away.
+  *
+  * Output length is unknown when a request is admitted, so counters and buckets are charged with an
+  * estimate and corrected by [[settle]].
+  *
+  * The scheduler is an immutable value and never reads a clock: every call takes `now`. That lets
+  * the gateway, the simulator and the browser lab run exactly the same code.
+  */
+final case class FairScheduler private (
+    limits: Limits,
+    tenants: Map[String, FairScheduler.Tenant],
+    tokens: Option[TokenBucket],
+    requests: Option[TokenBucket],
+    inFlight: Map[Long, Ticket],
+    virtualTime: Double,
+    pausedUntil: Long
+):
+  import FairScheduler.Tenant
+
+  def offer(ticket: Ticket): Either[Rejection, FairScheduler] =
+    tenants.get(ticket.tenant) match
+      case None                                            => Left(Rejection.UnknownTenant)
+      case Some(t) if t.queue.sizeIs >= t.policy.maxQueued => Left(Rejection.QueueFull)
+      case Some(t)                                         =>
+        val start = if t.queue.isEmpty then math.max(t.service, virtualTime) else t.service
+        Right(updated(ticket.tenant, t.copy(queue = t.queue.enqueue(ticket), service = start)))
+
+  /** Drops expired requests, then admits as many as the quota allows, in fair order. */
+  def poll(now: Long): (FairScheduler, Poll) =
+    val (live, expired) = refill(now).dropExpired(now)
+    val (next, admitted, quotaWait) = live.admitAll(now, Vector.empty)
+    val nextDeadline = next.tenants.valuesIterator.flatMap(_.queue.headOption).map(_.deadline)
+    val wakeAt = (quotaWait.iterator ++ nextDeadline).minOption
+    (next, Poll(admitted, expired, wakeAt))
+
+  /** Replaces the estimate with what the request really used. */
+  def settle(id: Long, actualTokens: Long, now: Long): FairScheduler =
+    inFlight.get(id).fold(this) { ticket =>
+      val difference = (actualTokens - ticket.cost).toDouble
+      val tenant = tenants(ticket.tenant)
+      refill(now)
+        .copy(inFlight = inFlight - id)
+        .charge(difference)
+        .updated(
+          ticket.tenant,
+          tenant.copy(
+            service = tenant.service + difference / tenant.policy.weight,
+            tokensServed = tenant.tokensServed + actualTokens
+          )
+        )
+    }
+
+  /** Puts a request the upstream refused back where it was in its tenant's queue. The tokens are
+    * refunded but the request is not, because providers count refused requests too.
+    */
+  def requeue(id: Long, now: Long): FairScheduler =
+    inFlight.get(id).fold(this) { ticket =>
+      val tenant = tenants(ticket.tenant)
+      val (before, after) = tenant.queue.span(_.id < id)
+      refill(now)
+        .copy(inFlight = inFlight - id)
+        .charge(-ticket.cost.toDouble)
+        .updated(
+          ticket.tenant,
+          tenant.copy(
+            queue = before.enqueue(ticket).enqueueAll(after),
+            service = tenant.service - ticket.cost / tenant.policy.weight
+          )
+        )
+    }
+
+  def cancel(id: Long): FairScheduler =
+    copy(tenants = tenants.transform((_, t) => t.copy(queue = t.queue.filterNot(_.id == id))))
+
+  /** Holds all admissions, for example after the upstream answered with a retry delay. */
+  def pauseUntil(time: Long): FairScheduler = copy(pausedUntil = math.max(pausedUntil, time))
+
+  /** Applies the upstream's own count of what is left. It can only lower the local level: the
+    * account may be shared with callers this process cannot see.
+    */
+  def observeRemaining(
+      tokensLeft: Option[Double],
+      requestsLeft: Option[Double],
+      now: Long
+  ): FairScheduler =
+    val current = refill(now)
+    current.copy(
+      tokens = current.tokens.map(b => tokensLeft.fold(b)(b.clampTo)),
+      requests = current.requests.map(b => requestsLeft.fold(b)(b.clampTo))
+    )
+
+  /** Rough time for a tenant's queue to clear at its current share, used for `Retry-After`. */
+  def drainEstimateMs(name: String): Option[Long] =
+    for
+      bucket <- tokens
+      tenant <- tenants.get(name)
+    yield
+      val competing = tenants.valuesIterator
+        .filter(t => t.queue.nonEmpty || (t eq tenant))
+        .map(_.policy.weight)
+        .sum
+      val share = tenant.policy.weight / competing
+      math.ceil(tenant.queue.iterator.map(_.cost).sum / (bucket.perMs * share)).toLong
+
+  def snapshot(now: Long): Snapshot =
+    val current = refill(now)
+    val running = inFlight.valuesIterator.toVector.groupMapReduce(_.tenant)(_ => 1)(_ + _)
+    Snapshot(
+      tenants = tenants.toVector.sortBy(_._1).map { (name, t) =>
+        TenantSnapshot(
+          name,
+          t.policy.weight,
+          t.queue.size,
+          running.getOrElse(name, 0),
+          t.tokensServed
+        )
+      },
+      tokensAvailable = current.tokens.map(_.level),
+      requestsAvailable = current.requests.map(_.level),
+      pausedForMs = math.max(0L, pausedUntil - now)
+    )
+
+  private def updated(name: String, tenant: Tenant): FairScheduler =
+    copy(tenants = tenants.updated(name, tenant))
+
+  private def refill(now: Long): FairScheduler =
+    copy(tokens = tokens.map(_.at(now)), requests = requests.map(_.at(now)))
+
+  private def charge(amount: Double): FairScheduler =
+    copy(tokens = tokens.map(b => if amount >= 0 then b.take(amount) else b.give(-amount)))
+
+  // Deadlines grow with arrival order within a tenant, so expired requests are always at the front.
+  private def dropExpired(now: Long): (FairScheduler, Vector[Ticket]) =
+    val expired = tenants.valuesIterator.flatMap(_.queue.takeWhile(_.deadline <= now)).toVector
+    if expired.isEmpty then (this, expired)
+    else
+      val kept = tenants.transform((_, t) => t.copy(queue = t.queue.dropWhile(_.deadline <= now)))
+      (copy(tenants = kept), expired.sortBy(_.id))
+
+  @tailrec
+  private def admitAll(
+      now: Long,
+      admitted: Vector[Ticket]
+  ): (FairScheduler, Vector[Ticket], Option[Long]) =
+    if limits.maxConcurrent.exists(inFlight.size >= _) then (this, admitted, None)
+    else
+      nextInLine match
+        case None                 => (this, admitted, None)
+        case Some((name, tenant)) =>
+          val ticket = tenant.queue.head
+          // The first in line is never skipped for a smaller request, or large ones would starve.
+          val wait = Vector(
+            pausedUntil - now,
+            requests.fold(0L)(_.msUntil(1)),
+            tokens.fold(0L)(b => b.msUntil(ticket.cost + limits.cushion * b.capacity))
+          ).max
+          if wait > 0 then (this, admitted, Some(now + wait))
+          else
+            copy(
+              tenants = tenants.updated(
+                name,
+                tenant.copy(
+                  queue = tenant.queue.tail,
+                  service = tenant.service + ticket.cost / tenant.policy.weight
+                )
+              ),
+              tokens = tokens.map(_.take(ticket.cost.toDouble)),
+              requests = requests.map(_.take(1)),
+              inFlight = inFlight.updated(ticket.id, ticket),
+              virtualTime = math.max(virtualTime, tenant.service)
+            ).admitAll(now, admitted :+ ticket)
+
+  private def nextInLine: Option[(String, Tenant)] =
+    tenants.iterator.filter(_._2.queue.nonEmpty).minByOption((_, t) => (t.service, t.queue.head.id))
+
+object FairScheduler:
+
+  final case class Tenant(
+      policy: TenantPolicy,
+      queue: Queue[Ticket] = Queue.empty,
+      service: Double = 0.0,
+      tokensServed: Long = 0L
+  )
+
+  def apply(limits: Limits, tenants: Map[String, TenantPolicy], now: Long): FairScheduler =
+    require(tenants.nonEmpty, "at least one tenant is required")
+    new FairScheduler(
+      limits = limits,
+      tenants = tenants.transform((_, policy) => Tenant(policy)),
+      tokens = limits.tokensPerMinute.map(TokenBucket.perMinute(_, limits.burstSeconds, now)),
+      requests = limits.requestsPerMinute.map(TokenBucket.perMinute(_, limits.burstSeconds, now)),
+      inFlight = Map.empty,
+      virtualTime = 0.0,
+      pausedUntil = now
+    )

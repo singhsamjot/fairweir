@@ -1,0 +1,14 @@
+target/
+.tools/
+.bsp/
+.bloop/
+.metals/
+.idea/
+.vscode/
+project/project/
+project/metals.sbt
+site/
+*.log
+.DS_Store
+.env
+fairweir.conf
