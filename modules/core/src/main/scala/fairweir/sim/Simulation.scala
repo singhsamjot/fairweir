@@ -92,6 +92,7 @@ object Simulation:
         Ordering.by[(Long, Long, Event), (Long, Long)](e => (e._1, e._2)).reverse
       )
     private var sequence = 0L
+    private var wakeDue = Long.MaxValue
     private var nextId = 0L
 
     private var provider = TokenBucket.perMinute(tokensPerMinute, burstSeconds, 0L)
@@ -145,7 +146,10 @@ object Simulation:
           scheduler = scheduler.settle(request.id, request.total, now)
           dispatch(now)
         if request.tenant == Batch then startBatch(now)
-      case Event.Wake => dispatch(now)
+      case Event.Wake if now == wakeDue =>
+        wakeDue = Long.MaxValue
+        dispatch(now)
+      case Event.Wake => () // An earlier wake-up replaced this one.
 
     private def callDirectly(now: Long, request: Request, attempt: Int): Unit =
       providerAccepts(now, request) match
@@ -169,7 +173,10 @@ object Simulation:
             scheduler = scheduler.requeue(ticket.id, now).pauseUntil(now + retryAfter)
       }
       val retryAt = Option.when(scheduler.pausedUntil > now)(scheduler.pausedUntil)
-      (poll.wakeAt ++ retryAt).minOption.foreach(at(_, Event.Wake))
+      (poll.wakeAt ++ retryAt).minOption.filter(_ < wakeDue).foreach { time =>
+        wakeDue = time
+        at(time, Event.Wake)
+      }
 
     /** None when accepted, otherwise the retry delay the provider asks for. */
     private def providerAccepts(now: Long, request: Request): Option[Long] =
