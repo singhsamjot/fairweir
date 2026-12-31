@@ -63,3 +63,45 @@ jobs:
         run: scripts/smoke-test-image.sh fairweir
       - name: Run the demo in a container
         run: docker run --rm fairweir demo 5
+
+  # GitHub Pages serves the gh-pages branch. Only this job can write to the repository, and it runs
+  # no code from the build.
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [test, docker]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    concurrency:
+      group: lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: pages
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lab
+          path: lab
+      - name: Publish the lab if it changed
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: scripts/publish-lab.sh lab pages "$GITHUB_SHA"
+      - name: Check that the live page matches
+        run: |
+          for file in index.html main.js style.css; do
+            for attempt in $(seq 40); do
+              curl -sSf "https://singhsamjot.github.io/fairweir/$file?commit=$GITHUB_SHA&attempt=$attempt" -o live || true
+              cmp --silent live "lab/$file" && continue 2
+              sleep 15
+            done
+            echo "$file is still not the published version" >&2
+            exit 1
+          done
