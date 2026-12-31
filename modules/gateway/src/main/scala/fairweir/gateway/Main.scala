@@ -8,6 +8,7 @@ object Main:
     """fairweir shares one LLM rate limit fairly between your teams.
       |
       |  fairweir serve <config>    run the gateway
+      |  fairweir share <config>    hold the shared quota for several gateway copies
       |  fairweir check <config>    validate a configuration and print what it means
       |  fairweir demo [seconds]    see the effect against a local mock provider (default 20)
       |  fairweir mock [port] [tokens-per-minute]
@@ -17,6 +18,7 @@ object Main:
 
   private enum Command:
     case Serve(config: Path)
+    case Share(config: Path)
     case Check(config: Path)
     case Demonstrate(duration: FiniteDuration)
     case Mock(port: Int, tokensPerMinute: Int)
@@ -42,6 +44,7 @@ object Main:
     def positive(s: String) = s.toIntOption.filter(_ > 0)
     args match
       case List("serve", path)       => Some(Command.Serve(Path.of(path)))
+      case List("share", path)       => Some(Command.Share(Path.of(path)))
       case List("check", path)       => Some(Command.Check(Path.of(path)))
       case List("demo")              => Some(Command.Demonstrate(20.seconds))
       case List("demo", seconds)     => positive(seconds).map(s => Command.Demonstrate(s.seconds))
@@ -55,6 +58,7 @@ object Main:
 
   private def run(command: Command): Unit = command match
     case Command.Serve(path)          => serve(GatewayConfig.load(path))
+    case Command.Share(path)          => share(GatewayConfig.load(path))
     case Command.Check(path)          => println(describe(GatewayConfig.load(path)))
     case Command.Demonstrate(seconds) => Demo.run(seconds)
     case Command.Mock(port, limit)    =>
@@ -70,10 +74,29 @@ object Main:
     Runtime.getRuntime.addShutdownHook(Thread(() => gateway.close()))
     println(describe(config))
     println(s"listening on ${gateway.server.baseUrl}")
+    gateway.shareUrl.foreach(url => println(s"share board on $url"))
     gateway.admin.foreach(a =>
       println(s"metrics on ${a.baseUrl}/metrics, status on ${a.baseUrl}/status")
     )
     Thread.currentThread.join()
+
+  private def share(config: GatewayConfig): Unit =
+    config.share match
+      case ShareSettings.Host(listen, key, staleAfterMs) =>
+        val policies = config.tenants.map(t => t.name -> t.policy).toMap
+        val hubs = config.pools.map { p =>
+          ShareHub(p.name, p.limits, policies, staleAfterMs = staleAfterMs)
+        }
+        val board = ShareServer(hubs.map(h => h.name -> h).toMap, listen, key)
+        Runtime.getRuntime.addShutdownHook(Thread { () =>
+          board.close()
+          hubs.foreach(_.close())
+        })
+        println(describe(config))
+        println(s"share board on ${board.server.baseUrl}")
+        Thread.currentThread.join()
+      case _ =>
+        throw InvalidConfig("fairweir share needs share.mode = host")
 
   /** A summary that never includes a key. */
   private[gateway] def describe(config: GatewayConfig): String =
@@ -90,4 +113,11 @@ object Main:
       ).flatten
       s"  ${p.name}: ${p.models.mkString(", ")} at ${limits.mkString(", ")}"
     }
-    (s"upstream ${config.upstream}" +: "tenants" +: tenants :++ ("pools" +: pools)).mkString("\n")
+    val share = config.share match
+      case ShareSettings.Local                => "share: this process owns the quota"
+      case ShareSettings.Host(listen, key, _) =>
+        val auth = if key.isDefined then "a share key is required" else "loopback, no share key"
+        s"share: hosts the board on ${listen.host}:${listen.port} ($auth)"
+      case ShareSettings.Join(connect, _) => s"share: joins the board at $connect"
+    (s"upstream ${config.upstream}" +: "tenants" +: tenants :++ ("pools" +: pools) :+ share)
+      .mkString("\n")

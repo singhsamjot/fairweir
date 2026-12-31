@@ -20,16 +20,18 @@ final class Gateway(config: GatewayConfig) extends AutoCloseable:
   import Gateway.*
 
   private val metrics = Metrics()
-  private val policies = config.tenants.map(t => t.name -> t.policy).toMap
-  private val pools = config.pools.map(p => p -> Pool(p.name, p.limits, policies))
   private val keys = config.tenants.map(t => t.name -> digest(t.apiKey))
   private val client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build()
+  private val sharing = ShareRuntime.start(config)
+  private val pools = sharing.pools
 
   val server: Server = serve(config.listen)(handle)
   val admin: Option[Server] = config.admin.map(serve(_)(handleAdmin))
+  val shareUrl: Option[String] = sharing.url
 
   override def close(): Unit =
     pools.foreach((_, pool) => pool.close())
+    sharing.close()
     server.close()
     admin.foreach(_.close())
     client.shutdownNow()
@@ -81,9 +83,9 @@ final class Gateway(config: GatewayConfig) extends AutoCloseable:
   private def send(
       exchange: HttpExchange,
       tenant: String,
-      pool: Pool,
+      pool: QuotaPool,
       request: HttpRequest,
-      turn: Either[Refused, pool.Lease],
+      turn: Either[Refused, QuotaLease],
       attempt: Int
   ): Outcome = turn match
     case Left(refused) => turnAway(exchange, refused)
@@ -96,9 +98,9 @@ final class Gateway(config: GatewayConfig) extends AutoCloseable:
   private def forward(
       exchange: HttpExchange,
       tenant: String,
-      pool: Pool,
+      pool: QuotaPool,
       request: HttpRequest,
-      lease: Pool#Lease,
+      lease: QuotaLease,
       attempt: Int
   ): Forwarded =
     try
@@ -140,9 +142,9 @@ final class Gateway(config: GatewayConfig) extends AutoCloseable:
   private def answer(
       exchange: HttpExchange,
       tenant: String,
-      pool: Pool,
+      pool: QuotaPool,
       response: HttpResponse[InputStream],
-      lease: Pool#Lease
+      lease: QuotaLease
   ): Outcome =
     val contentType = response.headers.firstValue("content-type").orElse("")
     val meter = UsageMeter.forContentType(contentType)

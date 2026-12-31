@@ -21,6 +21,7 @@ Please report suspected vulnerabilities privately through [GitHub Security Advis
 
 - **Add TLS.** fairweir speaks plain HTTP. Keep it on a private network or behind a proxy that terminates TLS.
 - **Protect the admin port.** `/metrics` and `/status` have no authentication and show tenant names and usage. They listen on loopback by default. The Docker image opens the port inside the container, so publish it with care.
+- **Protect the share board.** Copies that join a board can spend the shared quota. The board listens on loopback unless you change it. Set `share.key` whenever it is reachable from another machine.
 - **Keep keys in the environment.** Use `${NAME}` in the configuration rather than the key itself.
 - **Limit who can connect.** There is no protection against a flood of connections or of wrong keys.
 

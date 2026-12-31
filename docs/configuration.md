@@ -41,6 +41,22 @@ One entry per limit at the provider. Models that share a limit belong in the sam
 
 Set at least one of the three limits. With both a token and a request limit, shares follow whichever a request uses more of. Lower `burst` if you see `fairweir_upstream_refusals_total` rise after quiet periods.
 
+## `share`
+
+By default one process owns the quota. To run more than one copy without each spending the full limit:
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `mode` | `local` | `local`: this process owns the quota. `host`: this process keeps the shared board. `join`: use a board another process hosts. |
+| `listen.host`, `listen.port` | `127.0.0.1`, `9191` | Where a host listens for other copies. |
+| `connect` | none | Board URL when `mode = join`. |
+| `key` | none | Shared secret, sent as `Authorization: Bearer`. Required when the board is not on loopback. At least 16 characters. |
+| `stale-after` | `6s` | A copy that stops heartbeating is dropped after this. |
+
+`java -jar fairweir.jar share fairweir.conf` hosts the board without serving tenant traffic. Every copy must use the same tenants and pool limits; the board uses the host's numbers.
+
+The board has no TLS. Keep it on a private network. Stopping the board stops sharing. Stopping a joining copy does not.
+
 ## Addresses
 
 | Setting | Default | Meaning |

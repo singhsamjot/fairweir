@@ -18,6 +18,16 @@ final case class PoolConfig(name: String, models: Vector[String], limits: Limits
     if pattern.endsWith("*") then model.startsWith(pattern.dropRight(1)) else model == pattern
   }
 
+/** How this process gets its quota.
+  *
+  * `Local` is the default: this process owns the limit. `Host` keeps the shared board here and lets
+  * other copies join. `Join` uses a board another process is hosting.
+  */
+enum ShareSettings:
+  case Local
+  case Host(listen: Address, key: Option[String], staleAfterMs: Long)
+  case Join(connect: URI, key: Option[String])
+
 final case class GatewayConfig(
     listen: Address,
     admin: Option[Address],
@@ -27,14 +37,17 @@ final case class GatewayConfig(
     maxAttempts: Int,
     maxBodyBytes: Int,
     tenants: Vector[TenantConfig],
-    pools: Vector[PoolConfig]
+    pools: Vector[PoolConfig],
+    share: ShareSettings = ShareSettings.Local
 )
 
 final class InvalidConfig(message: String) extends Exception(message)
 
 object GatewayConfig:
   private val MinKeyLength = 16
-  private val Sections = Set("tenant-defaults", "tenants", "pools")
+  private val Sections = Set("tenant-defaults", "tenants", "pools", "share")
+  private val ShareKeys = Set("mode", "listen", "connect", "key", "stale-after")
+  private val MinShareKeyLength = 16
   private val PolicyKeys = Set("weight", "max-queued", "max-wait")
   private val PoolKeys =
     Set("models", "tokens-per-minute", "requests-per-minute", "max-concurrent", "burst", "cushion")
@@ -63,6 +76,8 @@ object GatewayConfig:
       Set("base-url", "api-key", "response-timeout", "max-attempts")
     )
     rejectUnknown(root, "tenant-defaults", PolicyKeys)
+    rejectUnknown(root, "share", ShareKeys)
+    if root.hasPath("share.listen") then rejectUnknown(root, "share.listen", Set("host", "port"))
     entries(root, "tenants")((name, _) =>
       rejectUnknown(root, entryPath("tenants", name), PolicyKeys + "api-key")
     )
@@ -78,8 +93,23 @@ object GatewayConfig:
       maxAttempts = root.getInt("upstream.max-attempts"),
       maxBodyBytes = math.toIntExact(root.getBytes("max-body-size")),
       tenants = entries(root, "tenants")((name, c) => tenant(name, c.withFallback(defaults))),
-      pools = entries(root, "pools")(pool)
+      pools = entries(root, "pools")(pool),
+      share = share(root.getConfig("share"))
     )
+
+  private def share(c: Hocon): ShareSettings =
+    val key = optional(c, "key")(_.getString(_)).filter(_.nonEmpty)
+    c.getString("mode") match
+      case "local" => ShareSettings.Local
+      case "host"  =>
+        ShareSettings.Host(
+          address(c.getConfig("listen")),
+          key,
+          c.getDuration("stale-after").toMillis
+        )
+      case "join" =>
+        ShareSettings.Join(URI.create(c.getString("connect").stripSuffix("/")), key)
+      case other => throw InvalidConfig(s"share.mode must be local, host or join, not $other")
 
   private def address(c: Hocon) = Address(c.getString("host"), c.getInt("port"))
 
@@ -139,7 +169,30 @@ object GatewayConfig:
       Option.when(!Set("http", "https")(c.upstream.getScheme) || c.upstream.getHost == null)(
         "upstream.base-url must be an http or https URL"
       ),
-      Option.when(c.maxAttempts < 1)("upstream.max-attempts must be at least 1")
+      Option.when(c.maxAttempts < 1)("upstream.max-attempts must be at least 1"),
+      shareProblem(c.share)
     ).flatten
     if problems.nonEmpty then throw InvalidConfig(problems.mkString("; "))
     c
+
+  private def shareProblem(share: ShareSettings): Option[String] = share match
+    case ShareSettings.Local                    => None
+    case ShareSettings.Host(listen, key, stale) =>
+      Vector(
+        Option.when(stale < 1_000)("share.stale-after must be at least 1s"),
+        key
+          .filter(_.length < MinShareKeyLength)
+          .map(_ => s"share.key must have at least $MinShareKeyLength characters"),
+        Option.when(listen.host != "127.0.0.1" && listen.host != "localhost" && key.isEmpty)(
+          "share.key is required when the board is not on loopback"
+        )
+      ).flatten.headOption
+    case ShareSettings.Join(connect, key) =>
+      Vector(
+        Option.when(
+          connect.getScheme != "http" && connect.getScheme != "https" || connect.getHost == null
+        )("share.connect must be an http or https URL"),
+        key
+          .filter(_.length < MinShareKeyLength)
+          .map(_ => s"share.key must have at least $MinShareKeyLength characters")
+      ).flatten.headOption

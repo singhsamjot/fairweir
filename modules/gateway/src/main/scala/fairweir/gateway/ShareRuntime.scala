@@ -1,0 +1,66 @@
+package fairweir.gateway
+
+import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
+
+/** Starts the quota owner for this process: a local pool, a hosted board, or a join to one. */
+final class ShareRuntime private (
+    val pools: Vector[(PoolConfig, QuotaPool)],
+    val url: Option[String],
+    closeables: Vector[AutoCloseable]
+) extends AutoCloseable:
+  def close(): Unit = closeables.foreach(_.close())
+
+object ShareRuntime:
+  def start(config: GatewayConfig): ShareRuntime =
+    val policies = config.tenants.map(t => t.name -> t.policy).toMap
+    config.share match
+      case ShareSettings.Local =>
+        val pools = config.pools.map(p => p -> Pool(p.name, p.limits, policies))
+        ShareRuntime(pools, None, Vector.empty)
+      case ShareSettings.Host(listen, key, staleAfterMs) =>
+        val hubs = config.pools.map { p =>
+          p.name -> ShareHub(p.name, p.limits, policies, staleAfterMs = staleAfterMs)
+        }.toMap
+        val board = ShareServer(hubs, listen, key)
+        val session = ShareSession(LocalShareLink(hubs), config.pools, policies)
+        ShareRuntime(
+          session.pools,
+          Some(board.server.baseUrl),
+          Vector(session, board) ++ hubs.valuesIterator.map(hub => hub: AutoCloseable)
+        )
+      case ShareSettings.Join(connect, key) =>
+        val link = HttpShareLink(connect.toString, key)
+        val session = ShareSession(link, config.pools, policies)
+        ShareRuntime(session.pools, Some(connect.toString), Vector(session, link))
+
+  /** Joins the board once and keeps the membership alive for every pool on this copy. */
+  private final class ShareSession(
+      link: ShareLink,
+      configs: Vector[PoolConfig],
+      policies: Map[String, fairweir.core.TenantPolicy]
+  ) extends AutoCloseable:
+    val instance: String = UUID.randomUUID().toString
+    link.join(instance)
+    private val closed = AtomicBoolean(false)
+    private val beat = Thread
+      .ofVirtual()
+      .name("share-heartbeat")
+      .start { () =>
+        while !closed.get do
+          try
+            link.heartbeat(instance)
+            Thread.sleep(2_000)
+          catch
+            case _: InterruptedException => closed.set(true)
+            case _: Exception            => Thread.sleep(500)
+      }
+
+    val pools: Vector[(PoolConfig, QuotaPool)] =
+      configs.map(p => p -> SharedPool(p.name, policies, link, instance))
+
+    def close(): Unit =
+      closed.set(true)
+      beat.interrupt()
+      try link.leave(instance)
+      catch case _: Exception => ()
