@@ -1,0 +1,165 @@
+# fairweir
+
+**Share one LLM rate limit fairly between teams, so a batch job can't lock out your live product.**
+
+[Try the lab in your browser](https://singhsamjot.github.io/fairweir/) ·
+[Configuration](docs/configuration.md) ·
+[How it works](docs/how-it-works.md)
+
+LLM providers set rate limits per account, not per team. When a nightly backfill and a chat product share an account, the backfill keeps the quota at zero and the chat requests get `429 Too Many Requests`. Raising the limit only makes the backfill faster.
+
+fairweir is a small gateway that sits in front of any OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share.
+
+![The fairweir lab comparing three ways to share a quota: going direct, one shared queue, and fairweir](docs/images/lab.png)
+
+*A simulation from the [lab](https://singhsamjot.github.io/fairweir/). For numbers measured over HTTP, run the demo below.*
+
+## See it on your machine
+
+You need Java 21 or later (tested on 21). No account or API key is involved.
+
+```bash
+curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.1.0/fairweir.jar
+java -jar fairweir.jar demo
+```
+
+The demo runs a batch job and a chat product against two identical mock providers over real HTTP. One side calls its provider directly, the other goes through the gateway:
+
+```text
+One quota of 600000 tokens per minute, shared for 20 s by:
+  batch  24 workers sending 2,000-token requests without a pause
+  chat   one 2,000-token request per second, a fifth of the quota
+
+                          chat answered  chat p95  batch answered  batch gave up  429s
+straight to the provider        4 of 19     0.5 s             113            998  3249
+through fairweir               19 of 19     0.5 s              94              0     0
+
+429s are refusals sent by the provider. Chat p95 is the full response time.
+```
+
+Your numbers will differ a little from run to run. Both sides got about the same amount of work out of the quota. What changed is who got it.
+
+## Use it
+
+1. Describe your teams and your provider's limit:
+
+```hocon
+upstream {
+  base-url = "https://api.openai.com"
+  api-key = ${OPENAI_API_KEY}
+}
+
+tenants {
+  chat  { api-key = ${CHAT_KEY},  weight = 3 }
+  batch { api-key = ${BATCH_KEY}, weight = 1, max-wait = 10m }
+}
+
+pools {
+  main { models = ["gpt-*"], tokens-per-minute = 200000, requests-per-minute = 500 }
+}
+```
+
+2. Start the gateway. `check` prints what a file means without starting anything.
+
+```bash
+java -jar fairweir.jar check fairweir.conf
+java -jar fairweir.jar serve fairweir.conf
+```
+
+3. Point each team's client at it. Only the URL and the key change:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key=CHAT_KEY)
+```
+
+To try this without an account, run `java -jar fairweir.jar mock` in one terminal and serve [`examples/local-mock.conf`](examples/local-mock.conf) in another. For a self-hosted model server, [`examples/vllm.conf`](examples/vllm.conf) shares a number of concurrent requests instead of a token quota.
+
+### Docker
+
+```bash
+git clone https://github.com/singhsamjot/fairweir.git
+cd fairweir
+docker build -t fairweir .
+docker run --rm fairweir demo
+docker run --rm -p 8080:8080 -v "$PWD:/work" \
+  -e OPENAI_API_KEY -e CHAT_KEY -e BATCH_KEY \
+  fairweir serve examples/fairweir.conf
+```
+
+The image has not been built in CI yet. If something is off, please open an issue.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  chat["Chat product"] -->|chat key| auth
+  batch["Batch job"] -->|batch key| auth
+  subgraph fairweir
+    auth["Check key,<br/>estimate tokens"] --> q1["chat queue"]
+    auth --> q2["batch queue"]
+    q1 --> s["Fair scheduler<br/>lowest use per weight first"]
+    q2 --> s
+    s --> f["Forward and stream"]
+    f -.->|"real usage, 429s,<br/>remaining quota"| s
+  end
+  f --> p["OpenAI-compatible API"]
+```
+
+The scheduler is an immutable value that never reads a clock. The gateway, the simulator and the browser lab (through Scala.js) all run the same code.
+
+| Module | What it holds |
+| --- | --- |
+| [`modules/core`](modules/core) | The scheduler, token buckets and cost estimates, and a deterministic simulator. No dependencies. |
+| [`modules/gateway`](modules/gateway) | HTTP, streaming, configuration, metrics, the mock provider and the demo. JDK HTTP server and client on virtual threads. |
+| [`modules/lab`](modules/lab) | The browser lab. |
+
+## What you get
+
+- **Fair shares by weight**, counted in tokens, with no quota wasted while anyone is waiting.
+- **Limits on tokens per minute, requests per minute and concurrent requests**, in any combination.
+- **Streaming** passed through as it arrives.
+- **Refusals handled once, centrally.** If the provider still sends a 429, the gateway waits as long as it asks and tries again.
+- **Bounded waiting.** Each team has a queue limit and a maximum wait, and the timeout that OpenAI's SDKs announce is respected.
+- **Prometheus metrics** and a JSON status page on a separate port.
+
+## When you don't need it
+
+- **There is enough quota for everyone.** The lab's "Room for everyone" example shows no difference.
+- **Your live requests are much smaller than the batch job's.** Small requests slip through the gaps that large ones leave. Try "Small chat requests" in the lab.
+- **Your provider can separate the traffic.** A second account or project with its own limit, or the provider's batch API, is simpler if you can use it.
+
+## Limits of this version
+
+- It runs as **one process**. Two copies would each spend the whole quota.
+- Output length is unknown until a response ends, so shares are **exact over time, not per request**.
+- A client that disappears while its request is queued is noticed only when the answer is sent. SDK timeouts are handled; a killed process is not.
+- If a stream doesn't report usage, output is estimated from the text. Set `stream_options.include_usage` for exact numbers.
+- It speaks OpenAI-style APIs: chat completions, responses, completions and embeddings. Limits that count input and output separately, as Anthropic's do, are not modelled.
+- There is no TLS. Run it on a private network or behind a proxy that adds it.
+- It has been tested against the bundled mock provider and with OpenAI's Python SDK as the client. It has **not yet been run against a paid provider under load**.
+
+## Alternatives
+
+- [LiteLLM](https://github.com/BerriAI/litellm) is a full gateway with a much wider scope. Its [priority reservation](https://docs.litellm.ai/docs/proxy/dynamic_rate_limit) is an enterprise feature and refuses requests over a share instead of queueing them. Fair queueing has been [requested](https://github.com/BerriAI/litellm/issues/50054) and has open pull requests.
+- [tokengate](https://github.com/vivekkeshava/tokengate) (Java), [Tyr](https://github.com/janbalangue/tyr-admission-controller) (TypeScript) and [Overlaat](https://github.com/tdamsma/overlaat) (Python, beside LiteLLM) work on the same problem in other ways.
+- [ollamaMQ](https://github.com/Chleba/ollamaMQ) (Rust) queues per user in front of Ollama.
+
+The idea of charging tenants by tokens and correcting the charge later comes from [Fairness in Serving Large Language Models](https://www.usenix.org/conference/osdi24/presentation/sheng) (OSDI '24).
+
+## Develop
+
+You need JDK 21 and [sbt](https://www.scala-sbt.org/download/).
+
+```bash
+sbt test                # all tests, on the JVM and in JavaScript
+sbt gateway/assembly    # builds fairweir.jar under modules/gateway/target
+sbt lab/site            # builds the browser lab into site/
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
