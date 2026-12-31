@@ -7732,7 +7732,7 @@ $p.oy = (function(limits, tenants, now_$_lo, now_$_hi) {
   if ((!(!tenants.g()))) {
     throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), "requirement failed: at least one tenant is required");
   }
-  var $x_2 = tenants.gu(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((_$28$2, policy$2) => new $c_Lfairweir_core_FairScheduler$Tenant(policy$2, $m_sci_Queue$EmptyQueue$(), 0.0, 0, 0))));
+  var $x_2 = tenants.gu(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((_$30$2, policy$2) => new $c_Lfairweir_core_FairScheduler$Tenant(policy$2, $m_sci_Queue$EmptyQueue$(), 0.0, 0, 0))));
   var this$6 = limits.fD;
   var $x_1 = (this$6.g() ? $m_s_None$() : new $c_s_Some($m_Lfairweir_core_TokenBucket$().kO((+this$6.a4()), limits.fB, now_$_lo, now_$_hi)));
   var this$8 = limits.fC;
@@ -9465,29 +9465,29 @@ function $p_Lfairweir_core_FairScheduler__charged__J__D($thiz, tokens_$_lo, toke
   return ((4.294967296E9 * tokens_$_hi) + (tokens_$_lo >>> 0.0));
 }
 function $p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler($thiz, name, tenant) {
-  var tenants$6 = $thiz.bD.d8(name, tenant);
-  return new $c_Lfairweir_core_FairScheduler($thiz.c3, tenants$6, $thiz.cC, $thiz.cB, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj);
+  var tenants$7 = $thiz.bD.d8(name, tenant);
+  return new $c_Lfairweir_core_FairScheduler($thiz.c3, tenants$7, $thiz.cC, $thiz.cB, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj);
 }
 function $p_Lfairweir_core_FairScheduler__refill__J__Lfairweir_core_FairScheduler($thiz, now_$_lo, now_$_hi) {
   var this$1 = $thiz.cC;
-  var tokens$7 = (this$1.g() ? $m_s_None$() : new $c_s_Some(this$1.a4().km(now_$_lo, now_$_hi)));
+  var tokens$8 = (this$1.g() ? $m_s_None$() : new $c_s_Some(this$1.a4().km(now_$_lo, now_$_hi)));
   var this$3 = $thiz.cB;
-  var requests$7 = (this$3.g() ? $m_s_None$() : new $c_s_Some(this$3.a4().km(now_$_lo, now_$_hi)));
-  return new $c_Lfairweir_core_FairScheduler($thiz.c3, $thiz.bD, tokens$7, requests$7, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj);
+  var requests$8 = (this$3.g() ? $m_s_None$() : new $c_s_Some(this$3.a4().km(now_$_lo, now_$_hi)));
+  return new $c_Lfairweir_core_FairScheduler($thiz.c3, $thiz.bD, tokens$8, requests$8, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj);
 }
 function $p_Lfairweir_core_FairScheduler__charge__D__Lfairweir_core_FairScheduler($thiz, amount) {
   var this$1 = $thiz.cC;
   if (this$1.g()) {
-    var tokens$8 = $m_s_None$();
+    var tokens$9 = $m_s_None$();
   } else {
     var x0 = this$1.a4();
-    var tokens$8 = new $c_s_Some(((amount >= 0.0) ? x0.jn(amount) : x0.pp((-amount))));
+    var tokens$9 = new $c_s_Some(((amount >= 0.0) ? x0.jn(amount) : x0.pp((-amount))));
   }
-  return new $c_Lfairweir_core_FairScheduler($thiz.c3, $thiz.bD, tokens$8, $thiz.cB, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj);
+  return new $c_Lfairweir_core_FairScheduler($thiz.c3, $thiz.bD, tokens$9, $thiz.cB, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj);
 }
 function $p_Lfairweir_core_FairScheduler__dropExpired__J__T2($thiz, now_$_lo, now_$_hi) {
-  var this$5 = new $c_sc_Iterator$$anon$10(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$17$2) => {
-    var this$2 = _$17$2.c4;
+  var this$5 = new $c_sc_Iterator$$anon$10(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$19$2) => {
+    var this$2 = _$19$2.c4;
     var b = $m_sci_Queue$().X();
     var it = this$2.d();
     while (it.n()) {
@@ -9505,7 +9505,7 @@ function $p_Lfairweir_core_FairScheduler__dropExpired__J__T2($thiz, now_$_lo, no
   if ($f_sc_SeqOps__isEmpty__Z(expired)) {
     return $ct_T2__O__O__(new $c_T2(), $thiz, expired);
   } else {
-    var kept = $thiz.bD.gu(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((_$19$2, t$2) => {
+    var kept = $thiz.bD.gu(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((_$21$2, t$2) => {
       var this$8 = t$2.c4;
       var b$1 = $m_sci_Queue$().X();
       var it$1 = this$8.d();
@@ -9518,14 +9518,14 @@ function $p_Lfairweir_core_FairScheduler__dropExpired__J__T2($thiz, now_$_lo, no
           b$1.aa(elem$1);
         }
       }
-      var queue$5 = b$1.aS();
+      var queue$6 = b$1.aS();
       var $x_5 = t$2.cE;
       var $x_4 = t$2.cV;
       var $x_3 = t$2;
-      return new $c_Lfairweir_core_FairScheduler$Tenant($x_5, queue$5, $x_4, $x_3.e7, $x_3.e8);
+      return new $c_Lfairweir_core_FairScheduler$Tenant($x_5, queue$6, $x_4, $x_3.e7, $x_3.e8);
     })));
-    return $ct_T2__O__O__(new $c_T2(), new $c_Lfairweir_core_FairScheduler($thiz.c3, kept, $thiz.cC, $thiz.cB, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj), $f_sc_SeqOps__sortBy__F1__s_math_Ordering__O(expired, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$21$2) => {
-      var $x_6 = _$21$2;
+    return $ct_T2__O__O__(new $c_T2(), new $c_Lfairweir_core_FairScheduler($thiz.c3, kept, $thiz.cC, $thiz.cB, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj), $f_sc_SeqOps__sortBy__F1__s_math_Ordering__O(expired, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$23$2) => {
+      var $x_6 = _$23$2;
       return $bL($x_6.du, $x_6.dv);
     })), $m_s_math_Ordering$Long$()));
   }
@@ -9538,23 +9538,23 @@ function $p_Lfairweir_core_FairScheduler__admitAll__J__sci_Vector__T3($thiz, now
     var \u03b4this$tailLocal1$3 = \u03b4this$tailLocal1;
     if ((!this$1.g())) {
       var x0 = this$1.a4();
-      var _$22$2 = (x0 | 0);
-      var $x_1 = (\u03b4this$tailLocal1$3.cg.an() >= _$22$2);
+      var _$24$2 = (x0 | 0);
+      var $x_1 = (\u03b4this$tailLocal1$3.cg.an() >= _$24$2);
     } else {
       var $x_1 = false;
     }
     if ($x_1) {
       return new $c_T3(\u03b4this$tailLocal1, admitted$tailLocal1, $m_s_None$());
     } else {
-      var x31 = $p_Lfairweir_core_FairScheduler__nextInLine__s_Option(\u03b4this$tailLocal1);
-      if (($m_s_None$() === x31)) {
+      var x34 = $p_Lfairweir_core_FairScheduler__nextInLine__s_Option(\u03b4this$tailLocal1);
+      if (($m_s_None$() === x34)) {
         return new $c_T3(\u03b4this$tailLocal1, admitted$tailLocal1, $m_s_None$());
       }
-      if ((x31 instanceof $c_s_Some)) {
-        var x33 = x31.cq;
-        if ((x33 !== null)) {
-          var name = x33.J();
-          var tenant = x33.D();
+      if ((x34 instanceof $c_s_Some)) {
+        var x36 = x34.cq;
+        if ((x36 !== null)) {
+          var name = x36.J();
+          var tenant = x36.D();
           var ticket = tenant.c4.w();
           var $x_5 = $m_sci_Vector$();
           var x$1_$_lo = \u03b4this$tailLocal1.ci;
@@ -9594,31 +9594,31 @@ function $p_Lfairweir_core_FairScheduler__admitAll__J__sci_Vector__T3($thiz, now
             return new $c_T3($x_7, $x_6, new $c_s_Some($bL(lo$1, hi$1)));
           } else {
             var $x_10 = \u03b4this$tailLocal1.bD;
-            var queue$6 = tenant.c4.no();
-            var service$5 = (tenant.cV + ($p_Lfairweir_core_FairScheduler__charged__J__D(\u03b4this$tailLocal1, ticket.ds, ticket.dt) / tenant.cE.eV));
+            var queue$7 = tenant.c4.no();
+            var service$6 = (tenant.cV + ($p_Lfairweir_core_FairScheduler__charged__J__D(\u03b4this$tailLocal1, ticket.ds, ticket.dt) / tenant.cE.eV));
             var $x_9 = tenant.cE;
             var $x_8 = tenant;
-            var tenants$9 = $x_10.d8(name, new $c_Lfairweir_core_FairScheduler$Tenant($x_9, queue$6, service$5, $x_8.e7, $x_8.e8));
+            var tenants$10 = $x_10.d8(name, new $c_Lfairweir_core_FairScheduler$Tenant($x_9, queue$7, service$6, $x_8.e7, $x_8.e8));
             var this$17 = \u03b4this$tailLocal1.cC;
             if (this$17.g()) {
-              var tokens$9 = $m_s_None$();
+              var tokens$10 = $m_s_None$();
             } else {
               var $x_11 = this$17.a4();
               var x$3_$_lo = ticket.ds;
               var x$3_$_hi = ticket.dt;
-              var tokens$9 = new $c_s_Some($x_11.jn(((4.294967296E9 * x$3_$_hi) + (x$3_$_lo >>> 0.0))));
+              var tokens$10 = new $c_s_Some($x_11.jn(((4.294967296E9 * x$3_$_hi) + (x$3_$_lo >>> 0.0))));
             }
             var this$20 = \u03b4this$tailLocal1.cB;
-            var requests$9 = (this$20.g() ? $m_s_None$() : new $c_s_Some(this$20.a4().jn(1.0)));
-            var inFlight$9 = \u03b4this$tailLocal1.cg.d8($bL(ticket.du, ticket.dv), ticket);
+            var requests$10 = (this$20.g() ? $m_s_None$() : new $c_s_Some(this$20.a4().jn(1.0)));
+            var inFlight$10 = \u03b4this$tailLocal1.cg.d8($bL(ticket.du, ticket.dv), ticket);
             var x$4 = \u03b4this$tailLocal1.cD;
             var y = tenant.cV;
-            var virtualTime$9 = Math.max(x$4, y);
-            var limits$9 = \u03b4this$tailLocal1.c3;
+            var virtualTime$10 = Math.max(x$4, y);
+            var limits$10 = \u03b4this$tailLocal1.c3;
             var $x_12 = \u03b4this$tailLocal1;
-            var pausedUntil$9_$_lo = $x_12.ci;
-            var pausedUntil$9_$_hi = $x_12.cj;
-            var \u03b4this$tailLocal1$tmp1 = new $c_Lfairweir_core_FairScheduler(limits$9, tenants$9, tokens$9, requests$9, inFlight$9, virtualTime$9, pausedUntil$9_$_lo, pausedUntil$9_$_hi);
+            var pausedUntil$10_$_lo = $x_12.ci;
+            var pausedUntil$10_$_hi = $x_12.cj;
+            var \u03b4this$tailLocal1$tmp1 = new $c_Lfairweir_core_FairScheduler(limits$10, tenants$10, tokens$10, requests$10, inFlight$10, virtualTime$10, pausedUntil$10_$_lo, pausedUntil$10_$_hi);
             var admitted$tailLocal1$tmp1 = admitted$tailLocal1.ft(ticket);
             \u03b4this$tailLocal1 = \u03b4this$tailLocal1$tmp1;
             admitted$tailLocal1 = admitted$tailLocal1$tmp1;
@@ -9626,12 +9626,12 @@ function $p_Lfairweir_core_FairScheduler__admitAll__J__sci_Vector__T3($thiz, now
           }
         }
       }
-      throw new $c_s_MatchError(x31);
+      throw new $c_s_MatchError(x34);
     }
   }
 }
 function $p_Lfairweir_core_FairScheduler__nextInLine__s_Option($thiz) {
-  return $f_sc_IterableOnceOps__minByOption__F1__s_math_Ordering__s_Option(new $c_sc_Iterator$$anon$6(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$26$2) => (!_$26$2.D().c4.g()))), false, $thiz.bD.d()), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((x$1$2) => {
+  return $f_sc_IterableOnceOps__minByOption__F1__s_math_Ordering__s_Option(new $c_sc_Iterator$$anon$6(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$28$2) => (!_$28$2.D().c4.g()))), false, $thiz.bD.d()), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((x$1$2) => {
     var t = x$1$2.D();
     var $x_2 = t.cV;
     var $x_1 = t.c4.w();
@@ -9842,22 +9842,22 @@ $p.qk = (function(id_$_lo, id_$_hi, actualTokens_$_lo, actualTokens_$_hi, now_$_
     var $x_2 = x0;
     var correction = ($x_3 - $p_Lfairweir_core_FairScheduler__charged__J__D(this, $x_2.ds, $x_2.dt));
     var tenant = this.bD.l(x0.dF);
-    var \u03b45$ = $p_Lfairweir_core_FairScheduler__refill__J__Lfairweir_core_FairScheduler(this, now_$_lo, now_$_hi);
-    var inFlight$1 = this.cg.eQ($bL(id_$_lo, id_$_hi));
-    var $x_11 = \u03b45$.c3;
-    var $x_10 = \u03b45$.bD;
-    var $x_9 = \u03b45$.cC;
-    var $x_8 = \u03b45$.cB;
-    var $x_7 = \u03b45$.cD;
-    var $x_6 = \u03b45$;
-    var $x_5 = $p_Lfairweir_core_FairScheduler__charge__D__Lfairweir_core_FairScheduler(new $c_Lfairweir_core_FairScheduler($x_11, $x_10, $x_9, $x_8, inFlight$1, $x_7, $x_6.ci, $x_6.cj), difference);
+    var \u03b46$ = $p_Lfairweir_core_FairScheduler__refill__J__Lfairweir_core_FairScheduler(this, now_$_lo, now_$_hi);
+    var inFlight$2 = this.cg.eQ($bL(id_$_lo, id_$_hi));
+    var $x_11 = \u03b46$.c3;
+    var $x_10 = \u03b46$.bD;
+    var $x_9 = \u03b46$.cC;
+    var $x_8 = \u03b46$.cB;
+    var $x_7 = \u03b46$.cD;
+    var $x_6 = \u03b46$;
+    var $x_5 = $p_Lfairweir_core_FairScheduler__charge__D__Lfairweir_core_FairScheduler(new $c_Lfairweir_core_FairScheduler($x_11, $x_10, $x_9, $x_8, inFlight$2, $x_7, $x_6.ci, $x_6.cj), difference);
     var $x_4 = x0.dF;
-    var service$1 = (tenant.cV + (correction / tenant.cE.eV));
+    var service$2 = (tenant.cV + (correction / tenant.cE.eV));
     var x$1_$_lo = tenant.e7;
     var x$1_$_hi = tenant.e8;
     var lo$1 = ((x$1_$_lo + actualTokens_$_lo) | 0);
     var hi$1 = ((((x$1_$_hi + actualTokens_$_hi) | 0) + (((lo$1 >>> 0) < (x$1_$_lo >>> 0)) | 0)) | 0);
-    return $p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler($x_5, $x_4, new $c_Lfairweir_core_FairScheduler$Tenant(tenant.cE, tenant.c4, service$1, lo$1, hi$1));
+    return $p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler($x_5, $x_4, new $c_Lfairweir_core_FairScheduler$Tenant(tenant.cE, tenant.c4, service$2, lo$1, hi$1));
   }
 });
 $p.q6 = (function(id_$_lo, id_$_hi, now_$_lo, now_$_hi) {
@@ -9887,44 +9887,44 @@ $p.q6 = (function(id_$_lo, id_$_hi, now_$_lo, now_$_hi) {
     while (it.n()) {
       second.aa(it.f());
     }
-    var \u03b47$___1 = first.aS();
-    var \u03b47$___2 = second.aS();
-    var before$2 = \u03b47$___1;
-    var after$2 = \u03b47$___2;
-    var \u03b48$ = $p_Lfairweir_core_FairScheduler__refill__J__Lfairweir_core_FairScheduler(this, now_$_lo, now_$_hi);
-    var inFlight$2 = this.cg.eQ($bL(id_$_lo, id_$_hi));
-    var $x_15 = \u03b48$.c3;
-    var $x_14 = \u03b48$.bD;
-    var $x_13 = \u03b48$.cC;
-    var $x_12 = \u03b48$.cB;
-    var $x_11 = \u03b48$.cD;
-    var $x_10 = \u03b48$;
-    var $x_9 = new $c_Lfairweir_core_FairScheduler($x_15, $x_14, $x_13, $x_12, inFlight$2, $x_11, $x_10.ci, $x_10.cj);
+    var \u03b48$___1 = first.aS();
+    var \u03b48$___2 = second.aS();
+    var before$2 = \u03b48$___1;
+    var after$2 = \u03b48$___2;
+    var \u03b49$ = $p_Lfairweir_core_FairScheduler__refill__J__Lfairweir_core_FairScheduler(this, now_$_lo, now_$_hi);
+    var inFlight$3 = this.cg.eQ($bL(id_$_lo, id_$_hi));
+    var $x_15 = \u03b49$.c3;
+    var $x_14 = \u03b49$.bD;
+    var $x_13 = \u03b49$.cC;
+    var $x_12 = \u03b49$.cB;
+    var $x_11 = \u03b49$.cD;
+    var $x_10 = \u03b49$;
+    var $x_9 = new $c_Lfairweir_core_FairScheduler($x_15, $x_14, $x_13, $x_12, inFlight$3, $x_11, $x_10.ci, $x_10.cj);
     var $x_8 = x0;
     var x$1_$_lo = $x_8.ds;
     var x$1_$_hi = $x_8.dt;
     var $x_7 = $p_Lfairweir_core_FairScheduler__charge__D__Lfairweir_core_FairScheduler($x_9, (-((4.294967296E9 * x$1_$_hi) + (x$1_$_lo >>> 0.0))));
     var $x_6 = x0.dF;
-    var queue$3 = before$2.mI(x0).mo(after$2);
+    var queue$4 = before$2.mI(x0).mo(after$2);
     var $x_3 = tenant.cV;
     var $x_2 = x0;
-    var service$2 = ($x_3 - ($p_Lfairweir_core_FairScheduler__charged__J__D(this, $x_2.ds, $x_2.dt) / tenant.cE.eV));
+    var service$3 = ($x_3 - ($p_Lfairweir_core_FairScheduler__charged__J__D(this, $x_2.ds, $x_2.dt) / tenant.cE.eV));
     var $x_5 = tenant.cE;
     var $x_4 = tenant;
-    return $p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler($x_7, $x_6, new $c_Lfairweir_core_FairScheduler$Tenant($x_5, queue$3, service$2, $x_4.e7, $x_4.e8));
+    return $p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler($x_7, $x_6, new $c_Lfairweir_core_FairScheduler$Tenant($x_5, queue$4, service$3, $x_4.e7, $x_4.e8));
   }
 });
 $p.pY = (function(time_$_lo, time_$_hi) {
   var x_$_lo = this.ci;
   var x_$_hi = this.cj;
   if (((x_$_hi === time_$_hi) ? ((x_$_lo >>> 0) > (time_$_lo >>> 0)) : (x_$_hi > time_$_hi))) {
-    var pausedUntil$4_$_lo = x_$_lo;
-    var pausedUntil$4_$_hi = x_$_hi;
+    var pausedUntil$5_$_lo = x_$_lo;
+    var pausedUntil$5_$_hi = x_$_hi;
   } else {
-    var pausedUntil$4_$_lo = time_$_lo;
-    var pausedUntil$4_$_hi = time_$_hi;
+    var pausedUntil$5_$_lo = time_$_lo;
+    var pausedUntil$5_$_hi = time_$_hi;
   }
-  return new $c_Lfairweir_core_FairScheduler(this.c3, this.bD, this.cC, this.cB, this.cg, this.cD, pausedUntil$4_$_lo, pausedUntil$4_$_hi);
+  return new $c_Lfairweir_core_FairScheduler(this.c3, this.bD, this.cC, this.cB, this.cg, this.cD, pausedUntil$5_$_lo, pausedUntil$5_$_hi);
 });
 function $isArrayOf_Lfairweir_core_FairScheduler(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.b4)));
