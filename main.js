@@ -908,10 +908,10 @@ function $constArrSDiffs_J(len, encoded) {
   return new $ac_J($constTypedArrayS_I((len << 1), encoded, (-1)));
 }
 function $p_Lfairweir_lab_Chart$__describe__Lfairweir_sim_Result__T($thiz, r) {
-  return (((((r.ef.gJ + ": ") + r.aH.df) + " chat requests answered, ") + r.aH.c4) + " failed");
+  return (((((r.ef.gJ + ": ") + r.aH.df) + " chat requests answered, ") + r.aH.c5) + " failed");
 }
 function $p_Lfairweir_lab_Chart$__niceSeconds__J__J($thiz, ms_$_lo, ms_$_hi) {
-  var this$5 = $m_sci_Vector$().dy($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [$bL(4, 0), $bL(10, 0), $bL(20, 0), $bL(40, 0)]));
+  var this$5 = $m_sci_Vector$().dA($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [$bL(4, 0), $bL(10, 0), $bL(20, 0), $bL(40, 0)]));
   _return: {
     var it = this$5.d();
     while (it.n()) {
@@ -963,8 +963,8 @@ function $p_Lfairweir_lab_Chart$__x$1__Lfairweir_sim_Scenario__D__J__D($thiz, sc
   return (46.0 + ((((4.294967296E9 * ms_$_hi) + (ms_$_lo >>> 0.0)) / ((4.294967296E9 * x_$_hi) + (x_$_lo >>> 0.0))) * plot$1));
 }
 function $p_Lfairweir_lab_Chart$__y$1__Lfairweir_lab_Chart$Axes__J__D($thiz, axes$1, ms_$_lo, ms_$_hi) {
-  var x_$_lo = axes$1.g6;
-  var x_$_hi = axes$1.g7;
+  var x_$_lo = axes$1.g8;
+  var x_$_hi = axes$1.g9;
   return (22.0 + (104.0 * (1.0 - (((4.294967296E9 * ms_$_hi) + (ms_$_lo >>> 0.0)) / ((4.294967296E9 * x_$_hi) + (x_$_lo >>> 0.0))))));
 }
 /** @constructor */
@@ -995,17 +995,17 @@ $p.oD = (function(results) {
   var b = new $c_sci_VectorBuilder();
   var it = results.d();
   while (it.n()) {
-    b.gg(it.f().eX);
+    b.gi(it.f().eX);
   }
   var longest = $f_sc_IterableOnceOps__maxOption__s_math_Ordering__s_Option(b.eR().eM(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$2$2) => _$2$2.eW)), false).aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$3$2) => {
     var $x_1 = _$3$2;
-    return $bL($x_1.g8, $x_1.g9);
+    return $bL($x_1.ga, $x_1.gb);
   }))), $m_s_math_Ordering$Long$());
   $m_sci_Vector$();
   var b$1 = new $c_sci_VectorBuilder();
   var it$1 = results.d();
   while (it$1.n()) {
-    b$1.gg(it$1.f().fH);
+    b$1.gi(it$1.f().fJ);
   }
   var busiest = $f_sc_IterableOnceOps__maxOption__s_math_Ordering__s_Option(b$1.eR().aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((s$2) => {
     var $x_2 = s$2;
@@ -1043,11 +1043,11 @@ $p.oD = (function(results) {
 });
 $p.qw = (function(result, scenario, axes, width) {
   var plot = ((width - 46.0) - 10.0);
-  var waitGrid = $m_sci_Vector$().dy($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [0.0, 0.5, 1.0])).aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((share$3) => {
+  var waitGrid = $m_sci_Vector$().dA($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [0.0, 0.5, 1.0])).aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((share$3) => {
     var share$2 = (+share$3);
     var $x_2 = $m_RTLong$();
-    var x_$_lo = axes.g6;
-    var x_$_hi = axes.g7;
+    var x_$_lo = axes.g8;
+    var x_$_hi = axes.g9;
     var $x_1 = $x_2.eb((((4.294967296E9 * x_$_hi) + (x_$_lo >>> 0.0)) * share$2));
     var ms_$_lo = $x_1.l;
     var ms_$_hi = $x_1.h;
@@ -1057,7 +1057,7 @@ $p.qw = (function(result, scenario, axes, width) {
     var $x_5 = p$2;
     var $x_4 = $p_Lfairweir_lab_Chart$__n__D__T(this, $p_Lfairweir_lab_Chart$__x$1__Lfairweir_sim_Scenario__D__J__D(this, scenario, plot, $x_5.fj, $x_5.fk));
     var $x_3 = p$2;
-    return (((("<circle class=\"answered\" cx=\"" + $x_4) + "\" cy=\"") + $p_Lfairweir_lab_Chart$__n__D__T(this, $p_Lfairweir_lab_Chart$__y$1__Lfairweir_lab_Chart$Axes__J__D(this, axes, $x_3.g8, $x_3.g9))) + "\" r=\"4\"/>");
+    return (((("<circle class=\"answered\" cx=\"" + $x_4) + "\" cy=\"") + $p_Lfairweir_lab_Chart$__n__D__T(this, $p_Lfairweir_lab_Chart$__y$1__Lfairweir_lab_Chart$Axes__J__D(this, axes, $x_3.ga, $x_3.gb))) + "\" r=\"4\"/>");
   })));
   var failed = result.eX.eM(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$6$2) => _$6$2.eW)), true).aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((p$2$1) => {
     var $x_6 = p$2$1;
@@ -1067,26 +1067,26 @@ $p.qw = (function(result, scenario, axes, width) {
   var x$1_$_lo = scenario.bO;
   var x$1_$_hi = scenario.bP;
   var barWidth = ((5000.0 * plot) / ((4.294967296E9 * x$1_$_hi) + (x$1_$_lo >>> 0.0)));
-  var bars = result.fH.aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((s$2) => {
+  var bars = result.fJ.aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((s$2) => {
     var $x_7 = s$2;
     var x$2_$_lo = $x_7.fn;
     var x$2_$_hi = $x_7.fo;
-    var x$3_$_lo = axes.g4;
-    var x$3_$_hi = axes.g5;
+    var x$3_$_lo = axes.g6;
+    var x$3_$_hi = axes.g7;
     var chat = ((46.0 * ((4.294967296E9 * x$2_$_hi) + (x$2_$_lo >>> 0.0))) / ((4.294967296E9 * x$3_$_hi) + (x$3_$_lo >>> 0.0)));
     var $x_8 = s$2;
     var x$4_$_lo = $x_8.fl;
     var x$4_$_hi = $x_8.fm;
-    var x$5_$_lo = axes.g4;
-    var x$5_$_hi = axes.g5;
+    var x$5_$_lo = axes.g6;
+    var x$5_$_hi = axes.g7;
     var batch = ((46.0 * ((4.294967296E9 * x$4_$_hi) + (x$4_$_lo >>> 0.0))) / ((4.294967296E9 * x$5_$_hi) + (x$5_$_lo >>> 0.0)));
     var $x_11 = s$2;
-    var $x_10 = $p_Lfairweir_lab_Chart$__bar__D__D__D__D__T__T(this, $p_Lfairweir_lab_Chart$__x$1__Lfairweir_sim_Scenario__D__J__D(this, scenario, plot, $x_11.ga, $x_11.gb), (204.0 - chat), barWidth, chat, "chat");
+    var $x_10 = $p_Lfairweir_lab_Chart$__bar__D__D__D__D__T__T(this, $p_Lfairweir_lab_Chart$__x$1__Lfairweir_sim_Scenario__D__J__D(this, scenario, plot, $x_11.gc, $x_11.gd), (204.0 - chat), barWidth, chat, "chat");
     var $x_9 = s$2;
-    return (("" + $x_10) + $p_Lfairweir_lab_Chart$__bar__D__D__D__D__T__T(this, $p_Lfairweir_lab_Chart$__x$1__Lfairweir_sim_Scenario__D__J__D(this, scenario, plot, $x_9.ga, $x_9.gb), ((204.0 - chat) - batch), barWidth, batch, "batch"));
+    return (("" + $x_10) + $p_Lfairweir_lab_Chart$__bar__D__D__D__D__T__T(this, $p_Lfairweir_lab_Chart$__x$1__Lfairweir_sim_Scenario__D__J__D(this, scenario, plot, $x_9.gc, $x_9.gd), ((204.0 - chat) - batch), barWidth, batch, "batch"));
   })));
   var this$22 = $f_sr_IntegralProxy__to__O__sci_NumericRange$Inclusive(new $c_sr_RichLong(0, 0), $bL(scenario.bO, scenario.bP));
-  var this$23 = this$22.oM(this$22.cx, this$22.f6, $bL(60000, 0));
+  var this$23 = this$22.oM(this$22.cy, this$22.f6, $bL(60000, 0));
   var b = $m_sci_IndexedSeq$().X();
   var it = this$23.d();
   while (it.n()) {
@@ -1170,11 +1170,11 @@ function $p_Lfairweir_lab_Lab$__buildControls__V($thiz) {
       $p_Lfairweir_lab_Lab$__share__Lfairweir_sim_Scenario__V($thiz, preset.gD);
     }));
   })));
-  $p_Lfairweir_lab_Lab$__byId__T__Lorg_scalajs_dom_HTMLElement($thiz, "knobs").innerHTML = $f_sc_IterableOnceOps__mkString__T__T__T__T($m_Lfairweir_lab_Knob$().gC.aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((k$2) => (((((((((("<div class=\"knob\"><label for=\"" + k$2.cn) + "\">") + k$2.gA) + "</label><output id=\"") + k$2.cn) + "-value\" for=\"") + k$2.cn) + "\"></output>") + ((((((("<input type=\"range\" id=\"" + k$2.cn) + "\" min=\"") + k$2.fE) + "\" max=\"") + k$2.fD) + "\" step=\"") + k$2.gB)) + "\"></div>")))), "", "", "");
+  $p_Lfairweir_lab_Lab$__byId__T__Lorg_scalajs_dom_HTMLElement($thiz, "knobs").innerHTML = $f_sc_IterableOnceOps__mkString__T__T__T__T($m_Lfairweir_lab_Knob$().gC.aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((k$2) => (((((((((("<div class=\"knob\"><label for=\"" + k$2.cn) + "\">") + k$2.gA) + "</label><output id=\"") + k$2.cn) + "-value\" for=\"") + k$2.cn) + "\"></output>") + ((((((("<input type=\"range\" id=\"" + k$2.cn) + "\" min=\"") + k$2.fG) + "\" max=\"") + k$2.fF) + "\" step=\"") + k$2.gB)) + "\"></div>")))), "", "", "");
   $m_Lfairweir_lab_Knob$().gC.aX(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((k$3) => {
     var slider = $p_Lfairweir_lab_Lab$__input__T__Lorg_scalajs_dom_HTMLInputElement($thiz, k$3.cn);
     slider.addEventListener("input", ((k$1) => ((_$5$2) => {
-      $p_Lfairweir_lab_Lab$__change__Lfairweir_sim_Scenario__V($thiz, k$1.fF.ah($thiz.ee, ($m_sc_StringOps$(), $m_jl_Integer$().kG(slider.value, 10, 214748364))));
+      $p_Lfairweir_lab_Lab$__change__Lfairweir_sim_Scenario__V($thiz, k$1.fH.ah($thiz.ee, ($m_sc_StringOps$(), $m_jl_Integer$().kG(slider.value, 10, 214748364))));
     }))(k$3));
     slider.addEventListener("change", ((_$6$2) => {
       $p_Lfairweir_lab_Lab$__share__Lfairweir_sim_Scenario__V($thiz, $thiz.ee);
@@ -1187,10 +1187,10 @@ function $p_Lfairweir_lab_Lab$__share__Lfairweir_sim_Scenario__V($thiz, next) {
 }
 function $p_Lfairweir_lab_Lab$__showControls__V($thiz) {
   $m_Lfairweir_lab_Knob$().gC.aX(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((k$3) => {
-    var value = (k$3.fC.l($thiz.ee) | 0);
+    var value = (k$3.fE.l($thiz.ee) | 0);
     $p_Lfairweir_lab_Lab$__input__T__Lorg_scalajs_dom_HTMLInputElement($thiz, k$3.cn).value = ("" + value);
-    $p_Lfairweir_lab_Lab$__input__T__Lorg_scalajs_dom_HTMLInputElement($thiz, k$3.cn).setAttribute("aria-valuetext", k$3.fG.l(value));
-    $p_Lfairweir_lab_Lab$__byId__T__Lorg_scalajs_dom_HTMLElement($thiz, (k$3.cn + "-value")).textContent = k$3.fG.l(value);
+    $p_Lfairweir_lab_Lab$__input__T__Lorg_scalajs_dom_HTMLInputElement($thiz, k$3.cn).setAttribute("aria-valuetext", k$3.fI.l(value));
+    $p_Lfairweir_lab_Lab$__byId__T__Lorg_scalajs_dom_HTMLElement($thiz, (k$3.cn + "-value")).textContent = k$3.fI.l(value);
   })));
   $f_sc_StrictOptimizedIterableOps__zipWithIndex__O($m_Lfairweir_lab_Preset$().ij).aX(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((x$1$3) => {
     var preset = x$1$3.J();
@@ -1211,7 +1211,7 @@ function $p_Lfairweir_lab_Lab$__render__V($thiz) {
   rows.innerHTML = $f_sc_IterableOnceOps__mkString__T__T__T__T(results.aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$7$2) => $p_Lfairweir_lab_Lab$__row__Lfairweir_sim_Result__Lfairweir_lab_Chart$Axes__D__T($thiz, _$7$2, axes, width)))), "", "", "");
 }
 function $p_Lfairweir_lab_Lab$__row__Lfairweir_sim_Result__Lfairweir_lab_Chart$Axes__D__T($thiz, r, axes, width) {
-  var total = ((r.aH.df + r.aH.c4) | 0);
+  var total = ((r.aH.df + r.aH.c5) | 0);
   if ((r.aH.df === 0)) {
     var wait = "none";
   } else {
@@ -1274,10 +1274,10 @@ function $p_Lfairweir_lab_Verdict$__failedOf__I__I__T($thiz, failed, total) {
 function $p_Lfairweir_lab_Verdict$__queueOutcome__Lfairweir_sim_Result__T($thiz, queue) {
   var $x_1 = queue.aH;
   var wait = ("made them wait up to about " + $thiz.kU($x_1.eI, $x_1.eJ));
-  return ((queue.aH.c4 === 0) ? ("answered them all, but " + wait) : ((("failed " + queue.aH.c4) + " and ") + wait));
+  return ((queue.aH.c5 === 0) ? ("answered them all, but " + wait) : ((("failed " + queue.aH.c5) + " and ") + wait));
 }
 function $p_Lfairweir_lab_Verdict$__fairOutcome__Lfairweir_sim_Result__I__T($thiz, fair, total) {
-  var $x_2 = ((fair.aH.c4 === 0) ? (("all " + total) + " were answered") : (fair.aH.df + " were answered"));
+  var $x_2 = ((fair.aH.c5 === 0) ? (("all " + total) + " were answered") : (fair.aH.df + " were answered"));
   var $x_1 = fair.aH;
   return (($x_2 + ", 95% of them within ") + $thiz.kU($x_1.eI, $x_1.eJ));
 }
@@ -1295,13 +1295,13 @@ $p.pS = (function(results) {
   var direct = by.l($s_Lfairweir_sim_Strategy$__Direct__Lfairweir_sim_Strategy());
   var queue = by.l($s_Lfairweir_sim_Strategy$__SharedQueue__Lfairweir_sim_Strategy());
   var fair = by.l($s_Lfairweir_sim_Strategy$__Fair__Lfairweir_sim_Strategy());
-  var total = ((direct.aH.df + direct.aH.c4) | 0);
+  var total = ((direct.aH.df + direct.aH.c5) | 0);
   if ((total === 0)) {
     return "No chat requests arrived in this run.";
-  } else if ((fair.aH.c4 > ((total / 10) | 0))) {
-    return (((("The chat product alone wants more than its share. Even with fairweir, " + fair.aH.c4) + " of ") + total) + " chat requests failed. Sharing cannot replace quota: raise it or the chat weight.");
+  } else if ((fair.aH.c5 > ((total / 10) | 0))) {
+    return (((("The chat product alone wants more than its share. Even with fairweir, " + fair.aH.c5) + " of ") + total) + " chat requests failed. Sharing cannot replace quota: raise it or the chat weight.");
   } else {
-    if ((direct.aH.c4 === 0)) {
+    if ((direct.aH.c5 === 0)) {
       var $x_2 = queue.aH;
       var x_$_lo = $x_2.eI;
       var x_$_hi = $x_2.eJ;
@@ -1312,7 +1312,7 @@ $p.pS = (function(results) {
     if ($x_1) {
       return "There is enough quota for everyone here, so you do not need fairweir for this traffic.";
     } else {
-      return ((direct.aH.c4 <= ((total / 10) | 0)) ? (("Going direct works here: " + $p_Lfairweir_lab_Verdict$__failedOf__I__I__T(this, direct.aH.c4, total)) + ". Small requests slip through the gaps that large batch requests leave.") : (((((("Straight to the provider, " + direct.aH.c4) + " of ") + total) + " chat requests failed. One shared ") + ((("queue " + $p_Lfairweir_lab_Verdict$__queueOutcome__Lfairweir_sim_Result__T(this, queue)) + ". With fairweir, ") + $p_Lfairweir_lab_Verdict$__fairOutcome__Lfairweir_sim_Result__I__T(this, fair, total))) + "."));
+      return ((direct.aH.c5 <= ((total / 10) | 0)) ? (("Going direct works here: " + $p_Lfairweir_lab_Verdict$__failedOf__I__I__T(this, direct.aH.c5, total)) + ". Small requests slip through the gaps that large batch requests leave.") : (((((("Straight to the provider, " + direct.aH.c5) + " of ") + total) + " chat requests failed. One shared ") + ((("queue " + $p_Lfairweir_lab_Verdict$__queueOutcome__Lfairweir_sim_Result__T(this, queue)) + ". With fairweir, ") + $p_Lfairweir_lab_Verdict$__fairOutcome__Lfairweir_sim_Result__I__T(this, fair, total))) + "."));
     }
   }
 });
@@ -1423,7 +1423,7 @@ function $h_Lfairweir_sim_Simulation$() {
 $h_Lfairweir_sim_Simulation$.prototype = $p;
 $p.oH = (function(scenario) {
   var this$1 = $m_s_Predef$().qF($m_Lfairweir_sim_Strategy$().qE());
-  return $m_sci_Vector$().dy(this$1).aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$1$2) => this.qc(scenario, _$1$2))));
+  return $m_sci_Vector$().dA(this$1).aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$1$2) => this.qc(scenario, _$1$2))));
 });
 $p.qc = (function(scenario, strategy) {
   return new $c_Lfairweir_sim_Simulation$Run(scenario, strategy).qa();
@@ -1473,16 +1473,16 @@ function $p_Lfairweir_sim_Simulation$Run__handle__J__Lfairweir_sim_Simulation$Ev
     var id_$_lo = x60.fp;
     var id_$_hi = x60.fq;
     var tenant = $p_Lfairweir_sim_Simulation$Run__lane__T__T($thiz, x60.cp);
-    var $x_2 = $thiz.cg;
-    var x$1_$_lo = $x_2.cK;
-    var x$1_$_hi = $x_2.cL;
+    var $x_2 = $thiz.ch;
+    var x$1_$_lo = $x_2.cL;
+    var x$1_$_hi = $x_2.cM;
     var lo = ((now_$_lo + x$1_$_lo) | 0);
     var hi = ((((now_$_hi + x$1_$_hi) | 0) + (((lo >>> 0) < (now_$_lo >>> 0)) | 0)) | 0);
     var ticket = new $c_Lfairweir_core_Ticket(id_$_lo, id_$_hi, tenant, cost_$_lo, cost_$_hi, now_$_lo, now_$_hi, lo, hi);
-    var this$5 = $thiz.dE.pT(ticket);
+    var this$5 = $thiz.dG.pT(ticket);
     if ((this$5 instanceof $c_s_util_Right)) {
       var b = this$5.hO;
-      $thiz.dE = b;
+      $thiz.dG = b;
     }
     $p_Lfairweir_sim_Simulation$Run__dispatch__J__V($thiz, now_$_lo, now_$_hi);
     return (void 0);
@@ -1498,11 +1498,11 @@ function $p_Lfairweir_sim_Simulation$Run__handle__J__Lfairweir_sim_Simulation$Ev
     if ((!((x$3 === null) ? (x$4 === null) : (x$3 === x$4)))) {
       var model = $thiz.he.l(x50.cp);
       $thiz.he = $thiz.he.d8(x50.cp, model.pR(x50.eG, x50.eH, new $c_Lfairweir_core_Usage(x50.eG, x50.eH, x50.fr, x50.fs)));
-      var $x_5 = $thiz.dE;
+      var $x_5 = $thiz.dG;
       var $x_4_$_lo = x50.fp;
       var $x_4_$_hi = x50.fq;
       var $x_3 = x50.ih();
-      $thiz.dE = $x_5.qk($x_4_$_lo, $x_4_$_hi, $x_3.l, $x_3.h, now_$_lo, now_$_hi);
+      $thiz.dG = $x_5.qk($x_4_$_lo, $x_4_$_hi, $x_3.l, $x_3.h, now_$_lo, now_$_hi);
       $p_Lfairweir_sim_Simulation$Run__dispatch__J__V($thiz, now_$_lo, now_$_hi);
     }
     if ((x50.cp === "batch")) {
@@ -1537,7 +1537,7 @@ function $p_Lfairweir_sim_Simulation$Run__callDirectly__J__Lfairweir_sim_Simulat
       $p_Lfairweir_sim_Simulation$Run__failed__J__Lfairweir_sim_Simulation$Request__V($thiz, now_$_lo, now_$_hi, request);
       return (void 0);
     }
-    var $x_1 = $uJ(x61.cX);
+    var $x_1 = $uJ(x61.cq);
     var retryAfter_$_lo = $x_1.l;
     var retryAfter_$_hi = $x_1.h;
     var $x_2 = $m_RTLong$().eb((((4.294967296E9 * retryAfter_$_hi) + (retryAfter_$_lo >>> 0.0)) * $thiz.l2.mt(1.0, 1.25)));
@@ -1553,7 +1553,7 @@ function $p_Lfairweir_sim_Simulation$Run__callDirectly__J__Lfairweir_sim_Simulat
 function $p_Lfairweir_sim_Simulation$Run__dispatch__J__V($thiz, now_$_lo, now_$_hi) {
   matchResult36: {
     var \u03b44$;
-    var x66 = $thiz.dE.pZ(now_$_lo, now_$_hi);
+    var x66 = $thiz.dG.pZ(now_$_lo, now_$_hi);
     if ((x66 !== null)) {
       x66.J();
       x66.D();
@@ -1564,16 +1564,16 @@ function $p_Lfairweir_sim_Simulation$Run__dispatch__J__V($thiz, now_$_lo, now_$_
   }
   var next$2 = \u03b44$.J();
   var poll$2 = \u03b44$.D();
-  $thiz.dE = next$2;
+  $thiz.dG = next$2;
   poll$2.h8.aX(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((t$3) => {
     var $x_2 = $thiz.ip;
     var $x_1 = t$3;
-    $p_Lfairweir_sim_Simulation$Run__failed__J__Lfairweir_sim_Simulation$Request__V($thiz, now_$_lo, now_$_hi, $x_2.l($bL($x_1.ds, $x_1.dt)));
+    $p_Lfairweir_sim_Simulation$Run__failed__J__Lfairweir_sim_Simulation$Request__V($thiz, now_$_lo, now_$_hi, $x_2.l($bL($x_1.du, $x_1.dv)));
   })));
   poll$2.h7.aX(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((ticket$3) => {
     var $x_4 = $thiz.ip;
     var $x_3 = ticket$3;
-    var request = $x_4.l($bL($x_3.ds, $x_3.dt));
+    var request = $x_4.l($bL($x_3.du, $x_3.dv));
     matchResult37: {
       var x69 = $p_Lfairweir_sim_Simulation$Run__providerAccepts__J__Lfairweir_sim_Simulation$Request__s_Option($thiz, now_$_lo, now_$_hi, request);
       if (($m_s_None$() === x69)) {
@@ -1581,31 +1581,31 @@ function $p_Lfairweir_sim_Simulation$Run__dispatch__J__V($thiz, now_$_lo, now_$_
         break matchResult37;
       }
       if ((x69 instanceof $c_s_Some)) {
-        var $x_5 = $uJ(x69.cX);
+        var $x_5 = $uJ(x69.cq);
         var retryAfter_$_lo = $x_5.l;
         var retryAfter_$_hi = $x_5.h;
-        var $x_8 = $thiz.dE;
+        var $x_8 = $thiz.dG;
         var $x_7 = ticket$3;
-        var $x_6 = $x_8.q6($x_7.ds, $x_7.dt, now_$_lo, now_$_hi);
+        var $x_6 = $x_8.q6($x_7.du, $x_7.dv, now_$_lo, now_$_hi);
         var lo = ((now_$_lo + retryAfter_$_lo) | 0);
         var hi = ((((now_$_hi + retryAfter_$_hi) | 0) + (((lo >>> 0) < (now_$_lo >>> 0)) | 0)) | 0);
-        $thiz.dE = $x_6.pY(lo, hi);
+        $thiz.dG = $x_6.pY(lo, hi);
         break matchResult37;
       }
       throw new $c_s_MatchError(x69);
     }
   })));
-  var $x_9 = $thiz.dE;
-  var x$1_$_lo = $x_9.ch;
-  var x$1_$_hi = $x_9.ci;
+  var $x_9 = $thiz.dG;
+  var x$1_$_lo = $x_9.ci;
+  var x$1_$_hi = $x_9.cj;
   var cond = ((x$1_$_hi === now_$_hi) ? ((x$1_$_lo >>> 0) > (now_$_lo >>> 0)) : (x$1_$_hi > now_$_hi));
   if (cond) {
-    var $x_10 = $thiz.dE;
-    var retryAt = new $c_s_Some($bL($x_10.ch, $x_10.ci));
+    var $x_10 = $thiz.dG;
+    var retryAt = new $c_s_Some($bL($x_10.ci, $x_10.cj));
   } else {
     var retryAt = $m_s_None$();
   }
-  var this$8 = $f_sc_IterableOnceOps__minOption__s_math_Ordering__s_Option($m_s_Option$().pU(poll$2.h9).gi(retryAt), $m_s_math_Ordering$Long$());
+  var this$8 = $f_sc_IterableOnceOps__minOption__s_math_Ordering__s_Option($m_s_Option$().pU(poll$2.h9).gk(retryAt), $m_s_math_Ordering$Long$());
   if (this$8.g()) {
     var $x_11 = true;
   } else {
@@ -1688,9 +1688,9 @@ function $p_Lfairweir_sim_Simulation$Run__accepted__J__Lfairweir_sim_Simulation$
     var this$15 = $thiz.iq;
     matchResult4$1: {
       var $x_2;
-      var x5 = this$15.ck($bL(lo$2, hi$2));
+      var x5 = this$15.cl($bL(lo$2, hi$2));
       if ((x5 instanceof $c_s_Some)) {
-        var $x_2 = x5.cX;
+        var $x_2 = x5.cq;
         break matchResult4$1;
       }
       if (($m_s_None$() === x5)) {
@@ -1760,34 +1760,34 @@ function $p_Lfairweir_sim_Simulation$Run__failed__J__Lfairweir_sim_Simulation$Re
   }
 }
 function $p_Lfairweir_sim_Simulation$Run__startBatch__J__V($thiz, now_$_lo, now_$_hi) {
-  var $x_1 = $thiz.cg;
+  var $x_1 = $thiz.ch;
   var x_$_lo = $x_1.bO;
   var x_$_hi = $x_1.bP;
   if (((now_$_hi === x_$_hi) ? ((now_$_lo >>> 0) < (x_$_lo >>> 0)) : (now_$_hi < x_$_hi))) {
-    $p_Lfairweir_sim_Simulation$Run__at__J__Lfairweir_sim_Simulation$Event__V($thiz, now_$_lo, now_$_hi, new $c_Lfairweir_sim_Simulation$Event$Arrive($p_Lfairweir_sim_Simulation$Run__request__T__J__I__D__Lfairweir_sim_Simulation$Request($thiz, "batch", now_$_lo, now_$_hi, $thiz.cg.da, 0.8)));
+    $p_Lfairweir_sim_Simulation$Run__at__J__Lfairweir_sim_Simulation$Event__V($thiz, now_$_lo, now_$_hi, new $c_Lfairweir_sim_Simulation$Event$Arrive($p_Lfairweir_sim_Simulation$Run__request__T__J__I__D__Lfairweir_sim_Simulation$Request($thiz, "batch", now_$_lo, now_$_hi, $thiz.ch.da, 0.8)));
   }
 }
 function $p_Lfairweir_sim_Simulation$Run__chatArrivals__sci_Vector($thiz) {
-  if (($thiz.cg.cF <= 0)) {
+  if (($thiz.ch.cG <= 0)) {
     $m_sci_Vector$();
     return $m_sci_Vector0$();
   } else {
-    var $x_1 = $thiz.cg;
-    var x_$_lo = $x_1.cM;
-    var x_$_hi = $x_1.cN;
+    var $x_1 = $thiz.ch;
+    var x_$_lo = $x_1.cN;
+    var x_$_hi = $x_1.cO;
     var lo = ((2 + x_$_lo) | 0);
     var hi = ((x_$_hi + (((lo >>> 0) < 2) | 0)) | 0);
     var gaps = new $c_Lfairweir_sim_Rng(lo, hi);
     var this$10 = new $c_sc_Iterator$$anon$9(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((time$3) => {
       var $x_2 = $m_RTLong$().eb((+time$3));
-      return $p_Lfairweir_sim_Simulation$Run__request__T__J__I__D__Lfairweir_sim_Simulation$Request($thiz, "chat", $x_2.l, $x_2.h, $thiz.cg.dd, 0.6);
+      return $p_Lfairweir_sim_Simulation$Run__request__T__J__I__D__Lfairweir_sim_Simulation$Request($thiz, "chat", $x_2.l, $x_2.h, $thiz.ch.dd, 0.6);
     })), new $c_sc_Iterator$$anon$11(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$5$3) => {
-      var $x_3 = $thiz.cg;
+      var $x_3 = $thiz.ch;
       var x$1_$_lo = $x_3.bO;
       var x$1_$_hi = $x_3.bP;
       return ((+_$5$3) < ((4.294967296E9 * x$1_$_hi) + (x$1_$_lo >>> 0.0)));
-    })), new $c_sc_Iterator$$anon$26(gaps.mP((60000.0 / $thiz.cg.cF)), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$4$3) => ((+_$4$3) + gaps.mP((60000.0 / $thiz.cg.cF))))))));
-    return $m_sci_Vector$().dy(this$10);
+    })), new $c_sc_Iterator$$anon$26(gaps.mP((60000.0 / $thiz.ch.cG)), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$4$3) => ((+_$4$3) + gaps.mP((60000.0 / $thiz.ch.cG))))))));
+    return $m_sci_Vector$().dA(this$10);
   }
 }
 function $p_Lfairweir_sim_Simulation$Run__request__T__J__I__D__Lfairweir_sim_Simulation$Request($thiz, tenant, now_$_lo, now_$_hi, tokens, inputShare) {
@@ -1835,11 +1835,11 @@ function $p_Lfairweir_sim_Simulation$Run__at__J__Lfairweir_sim_Simulation$Event_
 }
 function $p_Lfairweir_sim_Simulation$Run__summarize__sci_Vector__Lfairweir_sim_Result($thiz, all) {
   var this$1 = $thiz.iq;
-  var served = $m_sci_Vector$().dy(this$1).eM(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$6$2) => {
+  var served = $m_sci_Vector$().dA(this$1).eM(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$6$2) => {
     var $x_4 = $uJ(_$6$2.J());
     var x_$_lo = $x_4.l;
     var x_$_hi = $x_4.h;
-    var $x_5 = $thiz.cg;
+    var $x_5 = $thiz.ch;
     var x$1_$_lo = $x_5.bO;
     var x$1_$_hi = $x_5.bP;
     return ((x_$_hi === x$1_$_hi) ? ((x_$_lo >>> 0) < (x$1_$_lo >>> 0)) : (x_$_hi < x$1_$_hi));
@@ -1857,11 +1857,11 @@ function $p_Lfairweir_sim_Simulation$Run__summarize__sci_Vector__Lfairweir_sim_R
     }
     throw new $c_s_MatchError(x$1$2);
   })));
-  var $x_7 = $thiz.cg.co;
-  var $x_6 = $thiz.cg;
+  var $x_7 = $thiz.ch.co;
+  var $x_6 = $thiz.ch;
   var x$2_$_lo = $x_6.bO;
   var x$2_$_hi = $x_6.bP;
-  var offered = ((($x_7 / 60000.0) * ((4.294967296E9 * x$2_$_hi) + (x$2_$_lo >>> 0.0))) + (($thiz.cg.co * $thiz.cg.cE) / 60.0));
+  var offered = ((($x_7 / 60000.0) * ((4.294967296E9 * x$2_$_hi) + (x$2_$_lo >>> 0.0))) + (($thiz.ch.co * $thiz.ch.cF) / 60.0));
   var $x_14 = $thiz.hf;
   var $x_13 = $p_Lfairweir_sim_Simulation$Run__tenantResult__sci_Vector__Lfairweir_sim_TenantResult($thiz, all.eM(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$7$2) => (_$7$2.eg.cp === "chat"))), false));
   var $x_12 = $p_Lfairweir_sim_Simulation$Run__tenantResult__sci_Vector__Lfairweir_sim_TenantResult($thiz, all.eM(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$8$2) => (_$8$2.eg.cp === "batch"))), false));
@@ -1884,16 +1884,16 @@ function $p_Lfairweir_sim_Simulation$Run__summarize__sci_Vector__Lfairweir_sim_R
     var $x_16_$_lo = $x_17.eE;
     var $x_16_$_hi = $x_17.eF;
     var $x_15 = o$2;
-    return new $c_Lfairweir_sim_ChatPoint($x_16_$_lo, $x_16_$_hi, $x_15.gc, $x_15.gd, o$2.fI);
+    return new $c_Lfairweir_sim_ChatPoint($x_16_$_lo, $x_16_$_hi, $x_15.ge, $x_15.gf, o$2.fK);
   }))), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$10$2) => {
     var $x_18 = _$10$2;
     return $bL($x_18.fj, $x_18.fk);
   })), $m_s_math_Ordering$Long$()), served);
 }
 function $p_Lfairweir_sim_Simulation$Run__tenantResult__sci_Vector__Lfairweir_sim_TenantResult($thiz, outcomes) {
-  var waits = $f_sc_SeqOps__sorted__s_math_Ordering__O(outcomes.eM(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$11$2) => _$11$2.fI)), false).aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$12$2) => {
+  var waits = $f_sc_SeqOps__sorted__s_math_Ordering__O(outcomes.eM(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$11$2) => _$11$2.fK)), false).aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$12$2) => {
     var $x_1 = _$12$2;
-    return $bL($x_1.gc, $x_1.gd);
+    return $bL($x_1.ge, $x_1.gf);
   }))), $m_s_math_Ordering$Long$());
   var $x_6 = waits.k();
   var $x_5 = outcomes.k();
@@ -1904,7 +1904,7 @@ function $p_Lfairweir_sim_Simulation$Run__tenantResult__sci_Vector__Lfairweir_si
 }
 /** @constructor */
 function $c_Lfairweir_sim_Simulation$Run(scenario, strategy) {
-  this.cg = null;
+  this.ch = null;
   this.hf = null;
   this.l3 = null;
   this.l2 = null;
@@ -1921,19 +1921,19 @@ function $c_Lfairweir_sim_Simulation$Run(scenario, strategy) {
   this.iq = null;
   this.ip = null;
   this.he = null;
-  this.dE = null;
-  this.cg = scenario;
+  this.dG = null;
+  this.ch = scenario;
   this.hf = strategy;
-  this.l3 = new $c_Lfairweir_sim_Rng(scenario.cM, scenario.cN);
-  var x_$_lo = scenario.cM;
-  var x_$_hi = scenario.cN;
+  this.l3 = new $c_Lfairweir_sim_Rng(scenario.cN, scenario.cO);
+  var x_$_lo = scenario.cN;
+  var x_$_hi = scenario.cO;
   var lo = ((1 + x_$_lo) | 0);
   var hi = ((x_$_hi + ((lo === 0) | 0)) | 0);
   this.l2 = new $c_Lfairweir_sim_Rng(lo, hi);
   $m_s_math_Ordering$();
   var f = new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((e$2) => {
     var $x_2 = $uJ(e$2.eh);
-    var $x_1 = $uJ(e$2.fJ);
+    var $x_1 = $uJ(e$2.fL);
     return new $c_T2$mcJJ$sp($x_2.l, $x_2.h, $x_1.l, $x_1.h);
   }));
   this.il = new $c_scm_PriorityQueue(new $c_s_math_Ordering$Reverse(new $c_s_math_Ordering$$anon$7(($m_s_math_Ordering$(), new $c_s_math_Ordering$Tuple2Ordering($m_s_math_Ordering$Long$(), $m_s_math_Ordering$Long$())), f)));
@@ -1943,13 +1943,13 @@ function $c_Lfairweir_sim_Simulation$Run(scenario, strategy) {
   this.hW = 2147483647;
   this.iY = 0;
   this.iZ = 0;
-  this.gI = $m_Lfairweir_core_TokenBucket$().kO(scenario.co, scenario.cE, 0, 0);
+  this.gI = $m_Lfairweir_core_TokenBucket$().kO(scenario.co, scenario.cF, 0, 0);
   this.io = 0;
   this.im = ($m_sci_Vector$(), new $c_sci_VectorBuilder());
   this.iq = $ct_scm_TreeMap__s_math_Ordering__(new $c_scm_TreeMap(), $m_s_math_Ordering$Long$());
   this.ip = $ct_scm_HashMap__(new $c_scm_HashMap());
   this.he = $f_sci_Map__withDefaultValue__O__sci_Map($m_sci_Map$EmptyMap$(), new $c_Lfairweir_core_CostModel(1.0, $m_s_None$()));
-  this.dE = $m_Lfairweir_core_FairScheduler$().oy(new $c_Lfairweir_core_Limits(new $c_s_Some(scenario.co), $m_s_None$(), $m_s_None$(), scenario.cE, 0.1), $m_sci_Map$().jd($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [$ct_T2__O__O__(new $c_T2(), $p_Lfairweir_sim_Simulation$Run__lane__T__T(this, "chat"), new $c_Lfairweir_core_TenantPolicy(scenario.de, 2147483647, scenario.cK, scenario.cL)), $ct_T2__O__O__(new $c_T2(), $p_Lfairweir_sim_Simulation$Run__lane__T__T(this, "batch"), new $c_Lfairweir_core_TenantPolicy(scenario.db, 2147483647, scenario.cK, scenario.cL))])), 0, 0);
+  this.dG = $m_Lfairweir_core_FairScheduler$().oy(new $c_Lfairweir_core_Limits(new $c_s_Some(scenario.co), $m_s_None$(), $m_s_None$(), scenario.cF, 0.1), $m_sci_Map$().jd($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [$ct_T2__O__O__(new $c_T2(), $p_Lfairweir_sim_Simulation$Run__lane__T__T(this, "chat"), new $c_Lfairweir_core_TenantPolicy(scenario.de, 2147483647, scenario.cL, scenario.cM)), $ct_T2__O__O__(new $c_T2(), $p_Lfairweir_sim_Simulation$Run__lane__T__T(this, "batch"), new $c_Lfairweir_core_TenantPolicy(scenario.db, 2147483647, scenario.cL, scenario.cM))])), 0, 0);
 }
 $p = $c_Lfairweir_sim_Simulation$Run.prototype = new $h_O();
 $p.constructor = $c_Lfairweir_sim_Simulation$Run;
@@ -1962,7 +1962,7 @@ $p.qa = (function() {
     var $x_1 = r$3;
     $p_Lfairweir_sim_Simulation$Run__at__J__Lfairweir_sim_Simulation$Event__V(this, $x_1.eE, $x_1.eF, new $c_Lfairweir_sim_Simulation$Event$Arrive(r$3));
   })));
-  var end = this.cg.dc;
+  var end = this.ch.dc;
   if ((!(end < 1))) {
     var i = 1;
     while (true) {
@@ -1985,7 +1985,7 @@ $p.qa = (function() {
       throw new $c_s_MatchError(x43);
     }
     var $x_2 = $uJ(\u03b42$.eh);
-    $p_Lfairweir_sim_Simulation$Run__handle__J__Lfairweir_sim_Simulation$Event__V(this, $x_2.l, $x_2.h, \u03b42$.fK);
+    $p_Lfairweir_sim_Simulation$Run__handle__J__Lfairweir_sim_Simulation$Event__V(this, $x_2.l, $x_2.h, \u03b42$.fM);
   }
   return $p_Lfairweir_sim_Simulation$Run__summarize__sci_Vector__Lfairweir_sim_Result(this, this.im.aS());
 });
@@ -2160,7 +2160,7 @@ $p.ni = (function(a) {
   var ops = $m_ju_internal_GenericArrayOps$IntArrayOps$();
   var end = a.a.length;
   if ((end > 16)) {
-    this.cS(a, new $ac_I(a.a.length), 0, end, comparator, ops);
+    this.cT(a, new $ac_I(a.a.length), 0, end, comparator, ops);
   } else {
     this.d6(a, 0, end, comparator, ops);
   }
@@ -2172,7 +2172,7 @@ $p.qo = (function(a, fromIndex, toIndex) {
     throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), (((("fromIndex(" + fromIndex) + ") > toIndex(") + toIndex) + ")"));
   }
   if ((((toIndex - fromIndex) | 0) > 16)) {
-    this.cS(a, new $ac_I(a.a.length), fromIndex, toIndex, comparator, ops);
+    this.cT(a, new $ac_I(a.a.length), fromIndex, toIndex, comparator, ops);
   } else {
     this.d6(a, fromIndex, toIndex, comparator, ops);
   }
@@ -2182,7 +2182,7 @@ $p.nj = (function(a) {
   var ops = $m_ju_internal_GenericArrayOps$LongArrayOps$();
   var end = ((a.a.length >>> 1) | 0);
   if ((end > 16)) {
-    this.cS(a, new $ac_J(((a.a.length >>> 1) | 0)), 0, end, comparator, ops);
+    this.cT(a, new $ac_J(((a.a.length >>> 1) | 0)), 0, end, comparator, ops);
   } else {
     this.d6(a, 0, end, comparator, ops);
   }
@@ -2194,7 +2194,7 @@ $p.qp = (function(a, fromIndex, toIndex) {
     throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), (((("fromIndex(" + fromIndex) + ") > toIndex(") + toIndex) + ")"));
   }
   if ((((toIndex - fromIndex) | 0) > 16)) {
-    this.cS(a, new $ac_J(((a.a.length >>> 1) | 0)), fromIndex, toIndex, comparator, ops);
+    this.cT(a, new $ac_J(((a.a.length >>> 1) | 0)), fromIndex, toIndex, comparator, ops);
   } else {
     this.d6(a, fromIndex, toIndex, comparator, ops);
   }
@@ -2204,7 +2204,7 @@ $p.nk = (function(a) {
   var ops = $m_ju_internal_GenericArrayOps$ShortArrayOps$();
   var end = a.a.length;
   if ((end > 16)) {
-    this.cS(a, new $ac_S(a.a.length), 0, end, comparator, ops);
+    this.cT(a, new $ac_S(a.a.length), 0, end, comparator, ops);
   } else {
     this.d6(a, 0, end, comparator, ops);
   }
@@ -2216,7 +2216,7 @@ $p.qq = (function(a, fromIndex, toIndex) {
     throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), (((("fromIndex(" + fromIndex) + ") > toIndex(") + toIndex) + ")"));
   }
   if ((((toIndex - fromIndex) | 0) > 16)) {
-    this.cS(a, new $ac_S(a.a.length), fromIndex, toIndex, comparator, ops);
+    this.cT(a, new $ac_S(a.a.length), fromIndex, toIndex, comparator, ops);
   } else {
     this.d6(a, fromIndex, toIndex, comparator, ops);
   }
@@ -2226,7 +2226,7 @@ $p.nh = (function(a) {
   var ops = $m_ju_internal_GenericArrayOps$CharArrayOps$();
   var end = a.a.length;
   if ((end > 16)) {
-    this.cS(a, new $ac_C(a.a.length), 0, end, comparator, ops);
+    this.cT(a, new $ac_C(a.a.length), 0, end, comparator, ops);
   } else {
     this.d6(a, 0, end, comparator, ops);
   }
@@ -2238,7 +2238,7 @@ $p.qn = (function(a, fromIndex, toIndex) {
     throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), (((("fromIndex(" + fromIndex) + ") > toIndex(") + toIndex) + ")"));
   }
   if ((((toIndex - fromIndex) | 0) > 16)) {
-    this.cS(a, new $ac_C(a.a.length), fromIndex, toIndex, comparator, ops);
+    this.cT(a, new $ac_C(a.a.length), fromIndex, toIndex, comparator, ops);
   } else {
     this.d6(a, fromIndex, toIndex, comparator, ops);
   }
@@ -2248,7 +2248,7 @@ $p.ng = (function(a) {
   var ops = $m_ju_internal_GenericArrayOps$ByteArrayOps$();
   var end = a.a.length;
   if ((end > 16)) {
-    this.cS(a, new $ac_B(a.a.length), 0, end, comparator, ops);
+    this.cT(a, new $ac_B(a.a.length), 0, end, comparator, ops);
   } else {
     this.d6(a, 0, end, comparator, ops);
   }
@@ -2260,7 +2260,7 @@ $p.qm = (function(a, fromIndex, toIndex) {
     throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), (((("fromIndex(" + fromIndex) + ") > toIndex(") + toIndex) + ")"));
   }
   if ((((toIndex - fromIndex) | 0) > 16)) {
-    this.cS(a, new $ac_B(a.a.length), fromIndex, toIndex, comparator, ops);
+    this.cT(a, new $ac_B(a.a.length), fromIndex, toIndex, comparator, ops);
   } else {
     this.d6(a, fromIndex, toIndex, comparator, ops);
   }
@@ -2270,7 +2270,7 @@ $p.h4 = (function(array, comparator) {
   var ops = $m_ju_internal_GenericArrayOps$ReusableAnyRefArrayOps$();
   var end = array.a.length;
   if ((end > 16)) {
-    this.cS(array, $objectGetClass(array).P.Q().P.U(array.a.length), 0, end, comparator$1, ops);
+    this.cT(array, $objectGetClass(array).P.Q().P.U(array.a.length), 0, end, comparator$1, ops);
   } else {
     this.d6(array, 0, end, comparator$1, ops);
   }
@@ -2282,26 +2282,26 @@ $p.qr = (function(array, fromIndex, toIndex, comparator) {
     throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), (((("fromIndex(" + fromIndex) + ") > toIndex(") + toIndex) + ")"));
   }
   if ((((toIndex - fromIndex) | 0) > 16)) {
-    this.cS(array, $objectGetClass(array).P.Q().P.U(array.a.length), fromIndex, toIndex, comparator$1, ops);
+    this.cT(array, $objectGetClass(array).P.Q().P.U(array.a.length), fromIndex, toIndex, comparator$1, ops);
   } else {
     this.d6(array, fromIndex, toIndex, comparator$1, ops);
   }
 });
-$p.cS = (function(a, temp, start, end, comparator, ops) {
+$p.cT = (function(a, temp, start, end, comparator, ops) {
   var length = ((end - start) | 0);
   if ((length > 16)) {
     var middle = ((start + (((length + ((length >>> 31) | 0)) | 0) >> 1)) | 0);
-    this.cS(a, temp, start, middle, comparator, ops);
-    this.cS(a, temp, middle, end, comparator, ops);
+    this.cT(a, temp, start, middle, comparator, ops);
+    this.cT(a, temp, middle, end, comparator, ops);
     var outIndex = start;
     var leftInIndex = start;
     var rightInIndex = middle;
     while ((outIndex < end)) {
-      if (((leftInIndex < middle) && ((rightInIndex >= end) || (comparator.B(ops.cj(a, leftInIndex), ops.cj(a, rightInIndex)) <= 0)))) {
-        ops.dS(temp, outIndex, ops.cj(a, leftInIndex));
+      if (((leftInIndex < middle) && ((rightInIndex >= end) || (comparator.B(ops.ck(a, leftInIndex), ops.ck(a, rightInIndex)) <= 0)))) {
+        ops.dS(temp, outIndex, ops.ck(a, leftInIndex));
         leftInIndex = ((1 + leftInIndex) | 0);
       } else {
-        ops.dS(temp, outIndex, ops.cj(a, rightInIndex));
+        ops.dS(temp, outIndex, ops.ck(a, rightInIndex));
         rightInIndex = ((1 + rightInIndex) | 0);
       }
       outIndex = ((1 + outIndex) | 0);
@@ -2314,30 +2314,30 @@ $p.cS = (function(a, temp, start, end, comparator, ops) {
 $p.d6 = (function(a, start, end, comparator, ops) {
   var n = ((end - start) | 0);
   if ((n >= 2)) {
-    var aStart = ops.cj(a, start);
-    var aStartPlusOne = ops.cj(a, ((1 + start) | 0));
+    var aStart = ops.ck(a, start);
+    var aStartPlusOne = ops.ck(a, ((1 + start) | 0));
     if ((comparator.B(aStart, aStartPlusOne) > 0)) {
       ops.dS(a, start, aStartPlusOne);
       ops.dS(a, ((1 + start) | 0), aStart);
     }
     var m = 2;
     while ((m < n)) {
-      var next = ops.cj(a, ((start + m) | 0));
-      if ((comparator.B(next, ops.cj(a, ((((start + m) | 0) - 1) | 0))) < 0)) {
+      var next = ops.ck(a, ((start + m) | 0));
+      if ((comparator.B(next, ops.ck(a, ((((start + m) | 0) - 1) | 0))) < 0)) {
         var iA = start;
         var iB = ((((start + m) | 0) - 1) | 0);
         while ((((iB - iA) | 0) > 1)) {
           var ix = ((((iA + iB) | 0) >>> 1) | 0);
-          if ((comparator.B(next, ops.cj(a, ix)) < 0)) {
+          if ((comparator.B(next, ops.ck(a, ix)) < 0)) {
             iB = ix;
           } else {
             iA = ix;
           }
         }
-        var ix$2 = ((iA + ((comparator.B(next, ops.cj(a, iA)) >= 0) | 0)) | 0);
+        var ix$2 = ((iA + ((comparator.B(next, ops.ck(a, iA)) >= 0) | 0)) | 0);
         var i = ((start + m) | 0);
         while ((i > ix$2)) {
-          ops.dS(a, i, ops.cj(a, ((i - 1) | 0)));
+          ops.dS(a, i, ops.ck(a, ((i - 1) | 0)));
           i = ((i - 1) | 0);
         }
         ops.dS(a, ix$2, next);
@@ -2658,7 +2658,7 @@ function $p_ju_regex_PatternCompiler__literal__T__T($thiz, s) {
   return result;
 }
 function $p_ju_regex_PatternCompiler__literal__I__T($thiz, cp) {
-  var s = $m_ju_regex_PatternCompiler$().gl(cp);
+  var s = $m_ju_regex_PatternCompiler$().gn(cp);
   if ((cp < 128)) {
     switch (cp) {
       case 94:
@@ -2679,7 +2679,7 @@ function $p_ju_regex_PatternCompiler__literal__I__T($thiz, cp) {
         break;
       }
       default: {
-        return (((66 & $thiz.ac) !== 2) ? s : (((((cp - 65) | 0) >>> 0) <= 25) ? ((("[" + s) + $m_ju_regex_PatternCompiler$().gl(((32 + cp) | 0))) + "]") : (((((cp - 97) | 0) >>> 0) <= 25) ? ((("[" + $m_ju_regex_PatternCompiler$().gl(((cp - 32) | 0))) + s) + "]") : s)));
+        return (((66 & $thiz.ac) !== 2) ? s : (((((cp - 65) | 0) >>> 0) <= 25) ? ((("[" + s) + $m_ju_regex_PatternCompiler$().gn(((32 + cp) | 0))) + "]") : (((((cp - 97) | 0) >>> 0) <= 25) ? ((("[" + $m_ju_regex_PatternCompiler$().gn(((cp - 32) | 0))) + s) + "]") : s)));
       }
     }
   } else {
@@ -2791,13 +2791,13 @@ function $p_ju_regex_PatternCompiler__parseBaseRepeater__C__T($thiz, repeaterDis
   return pattern.substring(startOfRepeater, $thiz.b);
 }
 function $p_ju_regex_PatternCompiler__buildPossessiveQuantifier__I__T__T__T($thiz, compiledGroupCountBeforeThisToken, compiledToken, baseRepeater) {
-  var end = ($thiz.cW.length | 0);
+  var end = ($thiz.cX.length | 0);
   var i = 0;
   while ((i < end)) {
     var value = i;
-    var mapped = ($thiz.cW[value] | 0);
+    var mapped = ($thiz.cX[value] | 0);
     if ((mapped > compiledGroupCountBeforeThisToken)) {
-      $thiz.cW[value] = ((1 + mapped) | 0);
+      $thiz.cX[value] = ((1 + mapped) | 0);
     }
     i = ((1 + i) | 0);
   }
@@ -2811,7 +2811,7 @@ function $p_ju_regex_PatternCompiler__buildPossessiveQuantifier__I__T__T__T($thi
       return ((groupNumber > compiledGroupCountBeforeThisToken) ? (("" + arg2$2) + ((1 + groupNumber) | 0)) : arg1$2);
     }
   }));
-  $thiz.cV = ((1 + $thiz.cV) | 0);
+  $thiz.cW = ((1 + $thiz.cW) | 0);
   var myGroupNumber = ((1 + compiledGroupCountBeforeThisToken) | 0);
   return ((((("(?:(?=(" + amendedToken) + baseRepeater) + "))\\") + myGroupNumber) + ")");
 }
@@ -2924,7 +2924,7 @@ function $p_ju_regex_PatternCompiler__compileEscape__T($thiz) {
       while (true) {
         if (((end !== len) && ((((pattern.charCodeAt(end) - 48) | 0) >>> 0) <= 9))) {
           var s = pattern.substring(start, ((1 + end) | 0));
-          var $x_1 = ((parseInt(s, 10) | 0) <= ((($thiz.cW.length | 0) - 1) | 0));
+          var $x_1 = ((parseInt(s, 10) | 0) <= ((($thiz.cX.length | 0) - 1) | 0));
         } else {
           var $x_1 = false;
         }
@@ -2936,10 +2936,10 @@ function $p_ju_regex_PatternCompiler__compileEscape__T($thiz) {
       }
       var groupString = pattern.substring(start, end);
       var groupNumber = (parseInt(groupString, 10) | 0);
-      if ((groupNumber > ((($thiz.cW.length | 0) - 1) | 0))) {
+      if ((groupNumber > ((($thiz.cX.length | 0) - 1) | 0))) {
         $p_ju_regex_PatternCompiler__parseError__T__E($thiz, (("numbered capturing group <" + groupNumber) + "> does not exist"));
       }
-      var compiledGroupNumber = ($thiz.cW[groupNumber] | 0);
+      var compiledGroupNumber = ($thiz.cX[groupNumber] | 0);
       $thiz.b = end;
       return (("(?:\\" + compiledGroupNumber) + ")");
       break;
@@ -2956,7 +2956,7 @@ function $p_ju_regex_PatternCompiler__compileEscape__T($thiz) {
         $p_ju_regex_PatternCompiler__parseError__T__E($thiz, (("named capturing group <" + groupName) + "> does not exit"));
       }
       var groupNumber$2 = (dict[groupName] | 0);
-      var compiledGroupNumber$2 = ($thiz.cW[groupNumber$2] | 0);
+      var compiledGroupNumber$2 = ($thiz.cX[groupNumber$2] | 0);
       $thiz.b = ((1 + $thiz.b) | 0);
       return (("(?:\\" + compiledGroupNumber$2) + ")");
       break;
@@ -3315,8 +3315,8 @@ function $p_ju_regex_PatternCompiler__compileGroup__T($thiz) {
   var start = $thiz.b;
   if (((((1 + start) | 0) === len) || (pattern.charCodeAt(((1 + start) | 0)) !== 63))) {
     $thiz.b = ((1 + start) | 0);
-    $thiz.cV = ((1 + $thiz.cV) | 0);
-    $thiz.cW.push($thiz.cV);
+    $thiz.cW = ((1 + $thiz.cW) | 0);
+    $thiz.cX.push($thiz.cW);
     return (("(" + $thiz.ic(true)) + ")");
   } else {
     if ((((2 + start) | 0) === len)) {
@@ -3340,10 +3340,10 @@ function $p_ju_regex_PatternCompiler__compileGroup__T($thiz) {
         if ((!(!$m_jl_Utils$Cache$().hg.call(dict, name)))) {
           $p_ju_regex_PatternCompiler__parseError__T__E($thiz, (("named capturing group <" + name) + "> is already defined"));
         }
-        $thiz.cV = ((1 + $thiz.cV) | 0);
-        $thiz.cW.push($thiz.cV);
+        $thiz.cW = ((1 + $thiz.cW) | 0);
+        $thiz.cX.push($thiz.cW);
         var dict$1 = $thiz.hh;
-        var value = ((($thiz.cW.length | 0) - 1) | 0);
+        var value = ((($thiz.cX.length | 0) - 1) | 0);
         dict$1[name] = value;
         $thiz.b = ((1 + $thiz.b) | 0);
         return (("(" + $thiz.ic(true)) + ")");
@@ -3355,8 +3355,8 @@ function $p_ju_regex_PatternCompiler__compileGroup__T($thiz) {
       }
     } else if ((c1 === 62)) {
       $thiz.b = ((3 + start) | 0);
-      $thiz.cV = ((1 + $thiz.cV) | 0);
-      var groupNumber = $thiz.cV;
+      $thiz.cW = ((1 + $thiz.cW) | 0);
+      var groupNumber = $thiz.cW;
       return (((("(?:(?=(" + $thiz.ic(true)) + "))\\") + groupNumber) + ")");
     } else {
       $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Embedded flag expression in the middle of a pattern is not supported");
@@ -3420,15 +3420,15 @@ function $c_ju_regex_PatternCompiler(pattern, flags) {
   this.ac = 0;
   this.is = false;
   this.b = 0;
-  this.cV = 0;
-  this.cW = null;
+  this.cW = 0;
+  this.cX = null;
   this.hh = null;
   this.bk = pattern;
   this.ac = flags;
   this.is = false;
   this.b = 0;
-  this.cV = 0;
-  this.cW = [0];
+  this.cW = 0;
+  this.cX = [0];
   this.hh = ({});
 }
 $p = $c_ju_regex_PatternCompiler.prototype = new $h_O();
@@ -3465,7 +3465,7 @@ $p.oL = (function() {
   }
   var baseJSFlags = ($m_ju_regex_PatternCompiler$().ju ? "us" : "u");
   var jsFlags = (((66 & this.ac) === 66) ? (baseJSFlags + "i") : baseJSFlags);
-  return new $c_ju_regex_Pattern(this.bk, this.ac, jsPattern, jsFlags, this.is, (((this.cW.length | 0) - 1) | 0), this.cW, this.hh);
+  return new $c_ju_regex_Pattern(this.bk, this.ac, jsPattern, jsFlags, this.is, (((this.cX.length | 0) - 1) | 0), this.cX, this.hh);
 });
 $p.h1 = (function(purpose, es) {
   $p_ju_regex_PatternCompiler__parseError__T__E(this, (((((((purpose + " is not supported because it requires RegExp features of ECMAScript ") + es) + ".\n") + ((("If you only target environments with ES" + es) + "+, you can enable ES") + es)) + " features with\n") + ("  scalaJSLinkerConfig ~= { _.withESFeatures(_.withESVersion(ESVersion.ES" + es)) + ")) }\nor an equivalent configuration depending on your build tool."));
@@ -3518,11 +3518,11 @@ $p.ic = (function(insideGroup) {
         case 42:
         case 43:
         case 123: {
-          $p_ju_regex_PatternCompiler__parseError__T__E(this, (("Dangling meta character '" + $m_ju_regex_PatternCompiler$().gl(dispatchCP)) + "'"));
+          $p_ju_regex_PatternCompiler__parseError__T__E(this, (("Dangling meta character '" + $m_ju_regex_PatternCompiler$().gn(dispatchCP)) + "'"));
           break;
         }
       }
-      var compiledGroupCountBeforeThisToken = this.cV;
+      var compiledGroupCountBeforeThisToken = this.cW;
       switch (dispatchCP) {
         case 92: {
           var compiledToken = $p_ju_regex_PatternCompiler__compileEscape__T(this);
@@ -3703,7 +3703,7 @@ $p.mZ = (function(c) {
 $p.jh = (function(characters) {
   return ((characters !== "") ? (("[^" + characters) + "]") : ($m_ju_regex_PatternCompiler$().ju ? "." : "[\\d\\D]"));
 });
-$p.gl = (function(codePoint) {
+$p.gn = (function(codePoint) {
   return String.fromCodePoint(codePoint);
 });
 var $d_ju_regex_PatternCompiler$ = new $TypeData().i($c_ju_regex_PatternCompiler$, "java.util.regex.PatternCompiler$", ({
@@ -3732,7 +3732,7 @@ function $p_ju_regex_PatternCompiler$CharacterClassBuilder__conjunctResult__T($t
   }
 }
 function $p_ju_regex_PatternCompiler$CharacterClassBuilder__literalCodePoint__I__T($thiz, codePoint) {
-  var s = $m_ju_regex_PatternCompiler$().gl(codePoint);
+  var s = $m_ju_regex_PatternCompiler$().gn(codePoint);
   return (((((((codePoint - 92) | 0) >>> 0) <= 1) || (codePoint === 45)) || (codePoint === 94)) ? ("\\" + s) : s);
 }
 /** @constructor */
@@ -3805,9 +3805,9 @@ $p.j6 = (function(codePoint) {
   }
   if (this.jw) {
     if (((((codePoint - 65) | 0) >>> 0) <= 25)) {
-      this.au = (("" + this.au) + $m_ju_regex_PatternCompiler$().gl(((32 + codePoint) | 0)));
+      this.au = (("" + this.au) + $m_ju_regex_PatternCompiler$().gn(((32 + codePoint) | 0)));
     } else if (((((codePoint - 97) | 0) >>> 0) <= 25)) {
-      this.au = (("" + this.au) + $m_ju_regex_PatternCompiler$().gl(((codePoint - 32) | 0)));
+      this.au = (("" + this.au) + $m_ju_regex_PatternCompiler$().gn(((codePoint - 32) | 0)));
     }
   }
 });
@@ -4232,7 +4232,7 @@ function $p_s_Array$__slowcopy__O__I__O__I__I__V($thiz, src, srcPos, dest, destP
   var j = destPos;
   var srcUntil = ((srcPos + length) | 0);
   while ((i < srcUntil)) {
-    $m_sr_ScalaRunTime$().dv(dest, j, $m_sr_ScalaRunTime$().aR(src, i));
+    $m_sr_ScalaRunTime$().dx(dest, j, $m_sr_ScalaRunTime$().aR(src, i));
     i = ((1 + i) | 0);
     j = ((1 + j) | 0);
   }
@@ -4258,7 +4258,7 @@ $p.mT = (function(it, evidence$1) {
     var iterator = it.d();
     var i = 0;
     while ((i < n)) {
-      $m_sr_ScalaRunTime$().dv(elements, i, iterator.f());
+      $m_sr_ScalaRunTime$().dx(elements, i, iterator.f());
       i = ((1 + i) | 0);
     }
     return elements;
@@ -4425,7 +4425,7 @@ function $h_s_Option$() {
 }
 $h_s_Option$.prototype = $p;
 $p.pU = (function(xo) {
-  return (xo.g() ? $m_sc_Iterable$().cb() : ($m_sc_Iterable$(), new $c_sc_Iterable$$anon$1(xo.a4())));
+  return (xo.g() ? $m_sc_Iterable$().cc() : ($m_sc_Iterable$(), new $c_sc_Iterable$$anon$1(xo.a4())));
 });
 var $d_s_Option$ = new $TypeData().i($c_s_Option$, "scala.Option$", ({
   dS: 1
@@ -4439,7 +4439,7 @@ function $m_s_Option$() {
 }
 function $f_s_Proxy__toString__T($thiz) {
   var $x_1 = $thiz;
-  return $s_RTLong__toString__I__I__T($x_1.ge, $x_1.gf);
+  return $s_RTLong__toString__I__I__T($x_1.gg, $x_1.gh);
 }
 function $ps_sc_ArrayOps$__boxed$1__I__O__s_math_Ordering__O(len$1, \u03b4this$2, ord$1) {
   if ((len$1 < 300)) {
@@ -4553,7 +4553,7 @@ $p.constructor = $c_sc_Hashing$;
 function $h_sc_Hashing$() {
 }
 $h_sc_Hashing$.prototype = $p;
-$p.cz = (function(hcode) {
+$p.cA = (function(hcode) {
   var h = ((hcode + (~(hcode << 9))) | 0);
   h = (h ^ ((h >>> 14) | 0));
   h = ((h + (h << 4)) | 0);
@@ -4657,7 +4657,7 @@ function $f_sc_IterableOnceOps__copyToArray__O__I__I__I($thiz, dest, start, n) {
   var total = ((capacity < limit) ? capacity : limit);
   var end = ((start + ((total < 0) ? 0 : total)) | 0);
   while (((i < end) && it.n())) {
-    $m_sr_ScalaRunTime$().dv(dest, i, it.f());
+    $m_sr_ScalaRunTime$().dx(dest, i, it.f());
     i = ((1 + i) | 0);
   }
   return ((i - start) | 0);
@@ -4665,12 +4665,12 @@ function $f_sc_IterableOnceOps__copyToArray__O__I__I__I($thiz, dest, start, n) {
 function $f_sc_IterableOnceOps__sum__s_math_Numeric__O($thiz, num) {
   var x32 = $thiz.q();
   if ((x32 === (-1))) {
-    return $thiz.dQ(num.bY(0), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((x$2, y$2) => num.ce(x$2, y$2))));
+    return $thiz.dQ(num.bY(0), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((x$2, y$2) => num.cf(x$2, y$2))));
   }
   if ((x32 === 0)) {
     return num.bY(0);
   }
-  return $thiz.ec(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((x$2$1, y$2$1) => num.ce(x$2$1, y$2$1))));
+  return $thiz.ec(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((x$2$1, y$2$1) => num.cf(x$2$1, y$2$1))));
 }
 function $f_sc_IterableOnceOps__minOption__s_math_Ordering__s_Option($thiz, ord) {
   var x35 = $thiz.q();
@@ -4739,10 +4739,10 @@ function $f_sc_IterableOnceOps__minByOption__F1__s_math_Ordering__s_Option($thiz
   return (($thiz.q() === 0) ? $m_s_None$() : $thiz.dQ(new $c_sc_IterableOnceOps$Maximized("minBy", f, new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((x$2, y$2) => ord.bz(x$2, y$2)))), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((m$2, a$2) => m$2.mr(m$2, a$2)))).qz());
 }
 function $f_sc_IterableOnceOps__mkString__T__T__T__T($thiz, start, sep, end) {
-  return (($thiz.q() === 0) ? (("" + start) + end) : $thiz.e9($ct_scm_StringBuilder__(new $c_scm_StringBuilder()), start, sep, end).cJ.v);
+  return (($thiz.q() === 0) ? (("" + start) + end) : $thiz.e9($ct_scm_StringBuilder__(new $c_scm_StringBuilder()), start, sep, end).cK.v);
 }
 function $f_sc_IterableOnceOps__addString__scm_StringBuilder__T__T__T__scm_StringBuilder($thiz, b, start, sep, end) {
-  var jsb = b.cJ;
+  var jsb = b.cK;
   if ((start.length !== 0)) {
     jsb.v = (("" + jsb.v) + start);
   }
@@ -5114,13 +5114,13 @@ $h_sci_Node$.prototype = $p;
 $p.dR = (function(hash, shift) {
   return (31 & ((hash >>> shift) | 0));
 });
-$p.dw = (function(mask) {
+$p.dy = (function(mask) {
   return (1 << mask);
 });
 $p.pt = (function(bitmap, bitpos) {
-  return $m_jl_Integer$().ca((bitmap & ((bitpos - 1) | 0)));
+  return $m_jl_Integer$().cb((bitmap & ((bitpos - 1) | 0)));
 });
-$p.cR = (function(bitmap, mask, bitpos) {
+$p.cS = (function(bitmap, mask, bitpos) {
   return ((bitmap === (-1)) ? mask : this.pt(bitmap, bitpos));
 });
 var $d_sci_Node$ = new $TypeData().i($c_sci_Node$, "scala.collection.immutable.Node$", ({
@@ -5134,10 +5134,10 @@ function $m_sci_Node$() {
   return $n_sci_Node$;
 }
 function $p_sci_NumericRange$__bigDecimalCheckUnderflow__O__O__O__s_math_Integral__V($thiz, start, end, step, num) {
-  if ((!$m_sr_BoxesRunTime$().o(num.dA(num.ce(start, step), start), step))) {
+  if ((!$m_sr_BoxesRunTime$().o(num.dC(num.cf(start, step), start), step))) {
     $p_sci_NumericRange$__FAIL$1__O__O__V($thiz, start, step);
   }
-  if ((!$m_sr_BoxesRunTime$().o(num.dA(end, num.dA(end, step)), step))) {
+  if ((!$m_sr_BoxesRunTime$().o(num.dC(end, num.dC(end, step)), step))) {
     $p_sci_NumericRange$__FAIL$1__O__O__V($thiz, end, step);
   }
 }
@@ -5228,24 +5228,24 @@ $p.oW = (function(start, end, step, isInclusive, num) {
     var startside = num.h2(start);
     var endside = num.h2(end);
     if ($f_s_math_Ordering__gteq__O__O__Z(num, num.eS(startside, endside), zero)) {
-      var diff = num.dA(end, start);
+      var diff = num.dC(end, start);
       var quotient = $p_sci_NumericRange$__check$1__s_math_Integral__O__O__O(this, num, limit, num.fw(diff, step));
-      var remainder = num.dA(diff, num.eS(quotient, step));
-      var $x_1 = (((!isInclusive) && $m_sr_BoxesRunTime$().o(zero, remainder)) ? quotient : $p_sci_NumericRange$__check$1__s_math_Integral__O__O__O(this, num, limit, num.ce(quotient, one)));
+      var remainder = num.dC(diff, num.eS(quotient, step));
+      var $x_1 = (((!isInclusive) && $m_sr_BoxesRunTime$().o(zero, remainder)) ? quotient : $p_sci_NumericRange$__check$1__s_math_Integral__O__O__O(this, num, limit, num.cf(quotient, one)));
     } else {
       var negone = num.bY((-1));
       var startlim = (posStep ? negone : one);
-      var startdiff = (((posStep && $f_s_math_Ordering__lt__O__O__Z(num, startlim, start)) || ((!posStep) && $f_s_math_Ordering__gt__O__O__Z(num, startlim, start))) ? start : num.dA(startlim, start));
+      var startdiff = (((posStep && $f_s_math_Ordering__lt__O__O__Z(num, startlim, start)) || ((!posStep) && $f_s_math_Ordering__gt__O__O__Z(num, startlim, start))) ? start : num.dC(startlim, start));
       var startq = $p_sci_NumericRange$__check$1__s_math_Integral__O__O__O(this, num, limit, num.fw(startdiff, step));
-      var waypointA = ($m_sr_BoxesRunTime$().o(startq, zero) ? start : num.ce(start, num.eS(startq, step)));
-      var waypointB = num.ce(waypointA, step);
+      var waypointA = ($m_sr_BoxesRunTime$().o(startq, zero) ? start : num.cf(start, num.eS(startq, step)));
+      var waypointB = num.cf(waypointA, step);
       if (($f_s_math_Ordering__lt__O__O__Z(num, waypointB, end) !== upward)) {
-        var $x_2 = ((isInclusive && $m_sr_BoxesRunTime$().o(waypointB, end)) ? num.ce(startq, num.bY(2)) : num.ce(startq, one));
+        var $x_2 = ((isInclusive && $m_sr_BoxesRunTime$().o(waypointB, end)) ? num.cf(startq, num.bY(2)) : num.cf(startq, one));
       } else {
-        var enddiff = num.dA(end, waypointB);
+        var enddiff = num.dC(end, waypointB);
         var endq = $p_sci_NumericRange$__check$1__s_math_Integral__O__O__O(this, num, limit, num.fw(enddiff, step));
-        var last = ($m_sr_BoxesRunTime$().o(endq, zero) ? waypointB : num.ce(waypointB, num.eS(endq, step)));
-        var $x_2 = num.ce(startq, num.ce(endq, (((!isInclusive) && $m_sr_BoxesRunTime$().o(last, end)) ? one : num.bY(2))));
+        var last = ($m_sr_BoxesRunTime$().o(endq, zero) ? waypointB : num.cf(waypointB, num.eS(endq, step)));
+        var $x_2 = num.cf(startq, num.cf(endq, (((!isInclusive) && $m_sr_BoxesRunTime$().o(last, end)) ? one : num.bY(2))));
       }
       var $x_1 = $p_sci_NumericRange$__check$1__s_math_Integral__O__O__O(this, num, limit, $x_2);
     }
@@ -5267,14 +5267,14 @@ function $c_sci_VectorStatics$() {
   this.k1 = null;
   this.ar = null;
   this.bN = null;
-  this.dK = null;
+  this.dM = null;
   this.hC = null;
   this.k2 = null;
   $n_sci_VectorStatics$ = this;
   this.k1 = new $ac_O(0);
   this.ar = new ($d_O.r().r().C)(0);
   this.bN = new ($d_O.r().r().r().C)(0);
-  this.dK = new ($d_O.r().r().r().r().C)(0);
+  this.dM = new ($d_O.r().r().r().r().C)(0);
   this.hC = new ($d_O.r().r().r().r().r().C)(0);
   this.k2 = new ($d_O.r().r().r().r().r().r().C)(0);
 }
@@ -5326,7 +5326,7 @@ $p.jb = (function(level, a, f) {
     }
   }
 });
-$p.dz = (function(a, f) {
+$p.dB = (function(a, f) {
   var i = 0;
   while ((i < a.a.length)) {
     var v1 = a.a[i];
@@ -5353,7 +5353,7 @@ $p.pG = (function(a, f, at, v2) {
 });
 $p.aP = (function(n, a, f) {
   if ((n === 1)) {
-    return this.dz(a, f);
+    return this.dB(a, f);
   } else {
     var i = 0;
     while ((i < a.a.length)) {
@@ -5443,7 +5443,7 @@ $p.jm = (function(runtimeClass, a) {
     var result$2 = runtimeClass.P.U(len);
     var i$2 = 0;
     while ((i$2 !== len)) {
-      $m_sr_ScalaRunTime$().dv(result$2, i$2, a[i$2]);
+      $m_sr_ScalaRunTime$().dx(result$2, i$2, a[i$2]);
       i$2 = ((1 + i$2) | 0);
     }
     return result$2;
@@ -5488,7 +5488,7 @@ $p.kv = (function(k, h) {
     }
   }
 });
-$p.dx = (function(f) {
+$p.dz = (function(f) {
   var \u03b4this$tailLocal3 = this;
   while (true) {
     f.ah(\u03b4this$tailLocal3.fd, \u03b4this$tailLocal3.dp);
@@ -5573,11 +5573,11 @@ function $p_scm_RedBlackTree$__fixAfterInsert__scm_RedBlackTree$Tree__scm_RedBla
         if ((x$proxy19 === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        x$proxy19.cI = false;
+        x$proxy19.cJ = false;
         if ((y === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        y.cI = false;
+        y.cJ = false;
         var x$proxy20 = z.y;
         if ((x$proxy20 === null)) {
           $m_sr_Scala3RunTime$().A();
@@ -5586,7 +5586,7 @@ function $p_scm_RedBlackTree$__fixAfterInsert__scm_RedBlackTree$Tree__scm_RedBla
         if ((x$proxy21 === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        x$proxy21.cI = true;
+        x$proxy21.cJ = true;
         var x$proxy22 = z.y;
         if ((x$proxy22 === null)) {
           $m_sr_Scala3RunTime$().A();
@@ -5614,7 +5614,7 @@ function $p_scm_RedBlackTree$__fixAfterInsert__scm_RedBlackTree$Tree__scm_RedBla
         if ((x$proxy27 === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        x$proxy27.cI = false;
+        x$proxy27.cJ = false;
         var x$proxy28 = z.y;
         if ((x$proxy28 === null)) {
           $m_sr_Scala3RunTime$().A();
@@ -5623,7 +5623,7 @@ function $p_scm_RedBlackTree$__fixAfterInsert__scm_RedBlackTree$Tree__scm_RedBla
         if ((x$proxy29 === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        x$proxy29.cI = true;
+        x$proxy29.cJ = true;
         var x$proxy30 = z.y;
         if ((x$proxy30 === null)) {
           $m_sr_Scala3RunTime$().A();
@@ -5649,11 +5649,11 @@ function $p_scm_RedBlackTree$__fixAfterInsert__scm_RedBlackTree$Tree__scm_RedBla
         if ((x$proxy34 === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        x$proxy34.cI = false;
+        x$proxy34.cJ = false;
         if ((y$2 === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        y$2.cI = false;
+        y$2.cJ = false;
         var x$proxy35 = z.y;
         if ((x$proxy35 === null)) {
           $m_sr_Scala3RunTime$().A();
@@ -5662,7 +5662,7 @@ function $p_scm_RedBlackTree$__fixAfterInsert__scm_RedBlackTree$Tree__scm_RedBla
         if ((x$proxy36 === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        x$proxy36.cI = true;
+        x$proxy36.cJ = true;
         var x$proxy37 = z.y;
         if ((x$proxy37 === null)) {
           $m_sr_Scala3RunTime$().A();
@@ -5690,7 +5690,7 @@ function $p_scm_RedBlackTree$__fixAfterInsert__scm_RedBlackTree$Tree__scm_RedBla
         if ((x$proxy42 === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        x$proxy42.cI = false;
+        x$proxy42.cJ = false;
         var x$proxy43 = z.y;
         if ((x$proxy43 === null)) {
           $m_sr_Scala3RunTime$().A();
@@ -5699,7 +5699,7 @@ function $p_scm_RedBlackTree$__fixAfterInsert__scm_RedBlackTree$Tree__scm_RedBla
         if ((x$proxy44 === null)) {
           $m_sr_Scala3RunTime$().A();
         }
-        x$proxy44.cI = true;
+        x$proxy44.cJ = true;
         var x$proxy45 = z.y;
         if ((x$proxy45 === null)) {
           $m_sr_Scala3RunTime$().A();
@@ -5712,11 +5712,11 @@ function $p_scm_RedBlackTree$__fixAfterInsert__scm_RedBlackTree$Tree__scm_RedBla
       }
     }
   }
-  var x$proxy47 = tree.dM;
+  var x$proxy47 = tree.dO;
   if ((x$proxy47 === null)) {
     $m_sr_Scala3RunTime$().A();
   }
-  x$proxy47.cI = false;
+  x$proxy47.cJ = false;
 }
 function $p_scm_RedBlackTree$__rotateLeft__scm_RedBlackTree$Tree__scm_RedBlackTree$Node__V($thiz, tree, x) {
   if ((x !== null)) {
@@ -5730,7 +5730,7 @@ function $p_scm_RedBlackTree$__rotateLeft__scm_RedBlackTree$Tree__scm_RedBlackTr
     }
     x$proxy113.y = x.y;
     if ((x.y === null)) {
-      tree.dM = x$proxy113;
+      tree.dO = x$proxy113;
     } else {
       var x$proxy117 = x.y;
       if ((x$proxy117 === null)) {
@@ -5758,7 +5758,7 @@ function $p_scm_RedBlackTree$__rotateRight__scm_RedBlackTree$Tree__scm_RedBlackT
     }
     x$proxy118.y = x.y;
     if ((x.y === null)) {
-      tree.dM = x$proxy118;
+      tree.dO = x$proxy118;
     } else if ((x === x.y.bp)) {
       x.y.bp = x$proxy118;
     } else {
@@ -5794,13 +5794,13 @@ function $h_scm_RedBlackTree$() {
 }
 $h_scm_RedBlackTree$.prototype = $p;
 $p.kF = (function(node) {
-  return ((node !== null) && node.cI);
+  return ((node !== null) && node.cJ);
 });
 $p.px = (function(tree) {
-  return (tree.dM === null);
+  return (tree.dO === null);
 });
 $p.pn = (function(tree, key, evidence$1) {
-  var x1 = $p_scm_RedBlackTree$__getNode__scm_RedBlackTree$Node__O__s_math_Ordering__scm_RedBlackTree$Node(this, tree.dM, key, evidence$1);
+  var x1 = $p_scm_RedBlackTree$__getNode__scm_RedBlackTree$Node__O__s_math_Ordering__scm_RedBlackTree$Node(this, tree.dO, key, evidence$1);
   if ((x1 === null)) {
     return $m_s_None$();
   }
@@ -5836,7 +5836,7 @@ $p.qi = (function(node, key, ord) {
 });
 $p.pw = (function(tree, key, value, ord) {
   var y = null;
-  var x = tree.dM;
+  var x = tree.dO;
   var cmp = 1;
   while (((x !== null) && (cmp !== 0))) {
     y = x;
@@ -5852,7 +5852,7 @@ $p.pw = (function(tree, key, value, ord) {
   } else {
     var z = new $c_scm_RedBlackTree$Node(key, value, true, null, null, y);
     if ((y === null)) {
-      tree.dM = z;
+      tree.dO = z;
     } else if ((cmp < 0)) {
       y.bo = z;
     } else {
@@ -5890,7 +5890,7 @@ $p.nf = (function(node) {
   }
 });
 $p.pc = (function(tree, f) {
-  var r = tree.dM;
+  var r = tree.dO;
   if ((r !== null)) {
     $p_scm_RedBlackTree$__g$2__F2__scm_RedBlackTree$Node__V(this, f, r);
   }
@@ -5909,13 +5909,13 @@ function $m_scm_RedBlackTree$() {
 function $c_scm_RedBlackTree$Node(key, value, red, left, right, parent) {
   this.fe = null;
   this.gV = null;
-  this.cI = false;
+  this.cJ = false;
   this.bo = null;
   this.bp = null;
   this.y = null;
   this.fe = key;
   this.gV = value;
-  this.cI = red;
+  this.cJ = red;
   this.bo = left;
   this.bp = right;
   this.y = parent;
@@ -5927,16 +5927,16 @@ function $h_scm_RedBlackTree$Node() {
 }
 $h_scm_RedBlackTree$Node.prototype = $p;
 $p.t = (function() {
-  return (((((((((("Node(" + String(this.fe)) + ", ") + String(this.gV)) + ", ") + this.cI) + ", ") + this.bo) + ", ") + this.bp) + ")");
+  return (((((((((("Node(" + String(this.fe)) + ", ") + String(this.gV)) + ", ") + this.cJ) + ", ") + this.bo) + ", ") + this.bp) + ")");
 });
 var $d_scm_RedBlackTree$Node = new $TypeData().i($c_scm_RedBlackTree$Node, "scala.collection.mutable.RedBlackTree$Node", ({
   g2: 1
 }));
 /** @constructor */
 function $c_scm_RedBlackTree$Tree(root, size) {
-  this.dM = null;
+  this.dO = null;
   this.iP = 0;
-  this.dM = root;
+  this.dO = root;
   this.iP = size;
 }
 $p = $c_scm_RedBlackTree$Tree.prototype = new $h_O();
@@ -5968,10 +5968,10 @@ function $h_s_math_Numeric$NumericOps() {
 }
 $h_s_math_Numeric$NumericOps.prototype = $p;
 $p.mg = (function(rhs) {
-  return this.hH.ce(this.hI, rhs);
+  return this.hH.cf(this.hI, rhs);
 });
 $p.o9 = (function(rhs) {
-  return this.hH.dA(this.hI, rhs);
+  return this.hH.dC(this.hI, rhs);
 });
 $p.oa = (function(rhs) {
   return this.hH.eS(this.hI, rhs);
@@ -6169,8 +6169,8 @@ $p.p2 = (function(this$_$_lo, this$_$_hi, x$0) {
       var x$0$2_$_hi = $x_1.h;
     } else {
       var $x_2 = x$0;
-      var x$0$2_$_lo = $x_2.ge;
-      var x$0$2_$_hi = $x_2.gf;
+      var x$0$2_$_lo = $x_2.gg;
+      var x$0$2_$_hi = $x_2.gh;
     }
     return (((this$_$_lo ^ x$0$2_$_lo) | (this$_$_hi ^ x$0$2_$_hi)) === 0);
   } else {
@@ -6256,7 +6256,7 @@ $p.aR = (function(xs, idx) {
   }
   throw new $c_s_MatchError(xs);
 });
-$p.dv = (function(xs, idx, value) {
+$p.dx = (function(xs, idx, value) {
   if ((xs instanceof $ac_O)) {
     xs.a[idx] = value;
     return (void 0);
@@ -6386,7 +6386,7 @@ $p.oC = (function(h0) {
 $p.aF = (function(lv_$_lo, lv_$_hi) {
   return ((lv_$_hi === (lv_$_lo >> 31)) ? lv_$_lo : (lv_$_lo ^ lv_$_hi));
 });
-$p.cP = (function(dv) {
+$p.cQ = (function(dv) {
   var iv = $doubleToInt(dv);
   if ((iv === dv)) {
     return iv;
@@ -6414,7 +6414,7 @@ $p.u = (function(x) {
   if ((x === null)) {
     return 0;
   } else if (((typeof x) === "number")) {
-    return this.cP((+x));
+    return this.cQ((+x));
   } else if ((x instanceof $Long)) {
     var $x_1 = $uJ(x);
     return this.aF($x_1.l, $x_1.h);
@@ -6448,8 +6448,8 @@ $p.aZ = (function(a, i0, iN, ord) {
   }
   if ((ord.B($m_sr_ScalaRunTime$().aR(a, i0), $m_sr_ScalaRunTime$().aR(a, ((1 + i0) | 0))) > 0)) {
     var temp = $m_sr_ScalaRunTime$().aR(a, i0);
-    $m_sr_ScalaRunTime$().dv(a, i0, $m_sr_ScalaRunTime$().aR(a, ((1 + i0) | 0)));
-    $m_sr_ScalaRunTime$().dv(a, ((1 + i0) | 0), temp);
+    $m_sr_ScalaRunTime$().dx(a, i0, $m_sr_ScalaRunTime$().aR(a, ((1 + i0) | 0)));
+    $m_sr_ScalaRunTime$().dx(a, ((1 + i0) | 0), temp);
   }
   var m = 2;
   while ((m < n)) {
@@ -6468,10 +6468,10 @@ $p.aZ = (function(a, i0, iN, ord) {
       var ix$2 = ((iA + ((ord.B(next, $m_sr_ScalaRunTime$().aR(a, iA)) >= 0) | 0)) | 0);
       var i = ((i0 + m) | 0);
       while ((i > ix$2)) {
-        $m_sr_ScalaRunTime$().dv(a, i, $m_sr_ScalaRunTime$().aR(a, ((i - 1) | 0)));
+        $m_sr_ScalaRunTime$().dx(a, i, $m_sr_ScalaRunTime$().aR(a, ((i - 1) | 0)));
         i = ((i - 1) | 0);
       }
-      $m_sr_ScalaRunTime$().dv(a, ix$2, next);
+      $m_sr_ScalaRunTime$().dx(a, ix$2, next);
     }
     m = ((1 + m) | 0);
   }
@@ -6493,7 +6493,7 @@ $p.b0 = (function(a, i0, iK, iN, ord, scratch) {
     var jN = ((iK - i0) | 0);
     var j = 0;
     while ((i < iK)) {
-      $m_sr_ScalaRunTime$().dv(scratch, j, $m_sr_ScalaRunTime$().aR(a, i));
+      $m_sr_ScalaRunTime$().dx(scratch, j, $m_sr_ScalaRunTime$().aR(a, i));
       i = ((1 + i) | 0);
       j = ((1 + j) | 0);
     }
@@ -6501,16 +6501,16 @@ $p.b0 = (function(a, i0, iK, iN, ord, scratch) {
     j = 0;
     while (((i < iN) && (j < jN))) {
       if ((ord.B($m_sr_ScalaRunTime$().aR(a, i), $m_sr_ScalaRunTime$().aR(scratch, j)) < 0)) {
-        $m_sr_ScalaRunTime$().dv(a, k, $m_sr_ScalaRunTime$().aR(a, i));
+        $m_sr_ScalaRunTime$().dx(a, k, $m_sr_ScalaRunTime$().aR(a, i));
         i = ((1 + i) | 0);
       } else {
-        $m_sr_ScalaRunTime$().dv(a, k, $m_sr_ScalaRunTime$().aR(scratch, j));
+        $m_sr_ScalaRunTime$().dx(a, k, $m_sr_ScalaRunTime$().aR(scratch, j));
         j = ((1 + j) | 0);
       }
       k = ((1 + k) | 0);
     }
     while ((j < jN)) {
-      $m_sr_ScalaRunTime$().dv(a, k, $m_sr_ScalaRunTime$().aR(scratch, j));
+      $m_sr_ScalaRunTime$().dx(a, k, $m_sr_ScalaRunTime$().aR(scratch, j));
       j = ((1 + j) | 0);
       k = ((1 + k) | 0);
     }
@@ -7135,7 +7135,7 @@ $p.kG = (function(s, radix, overflowBarrier) {
   }
   return (((java$lang$IntFloatBits$Int32Box$$value ^ sign) - sign) | 0);
 });
-$p.ca = (function(i) {
+$p.cb = (function(i) {
   var t1 = ((i - (1431655765 & (i >> 1))) | 0);
   var t2 = (((858993459 & t1) + (858993459 & (t1 >> 2))) | 0);
   return (Math.imul(16843009, (252645135 & ((t2 + (t2 >> 4)) | 0))) >> 24);
@@ -7282,7 +7282,7 @@ $h_ju_internal_GenericArrayOps$ReusableAnyRefArrayOps$.prototype = $p;
 $p.dS = (function(a, i, v) {
   a.a[i] = v;
 });
-$p.cj = (function(a, i) {
+$p.ck = (function(a, i) {
   return a.a[i];
 });
 var $d_ju_internal_GenericArrayOps$ReusableAnyRefArrayOps$ = new $TypeData().i($c_ju_internal_GenericArrayOps$ReusableAnyRefArrayOps$, "java.util.internal.GenericArrayOps$ReusableAnyRefArrayOps$", ({
@@ -7655,7 +7655,7 @@ $p.constructor = $c_s_util_hashing_MurmurHash3$;
 function $h_s_util_hashing_MurmurHash3$() {
 }
 $h_s_util_hashing_MurmurHash3$.prototype = $p;
-$p.dB = (function(x, y) {
+$p.dD = (function(x, y) {
   return this.ns($m_sr_Statics$().u(x), $m_sr_Statics$().u(y), (-889275714));
 });
 $p.kV = (function(xs) {
@@ -7667,7 +7667,7 @@ $p.pI = (function(xs) {
   } else {
     var accum = new $c_s_util_hashing_MurmurHash3$accum$1();
     var h = this.eB;
-    xs.dx(accum);
+    xs.dz(accum);
     h = this.e(h, accum.iU);
     h = this.e(h, accum.iV);
     h = this.eO(h, accum.iW);
@@ -7706,7 +7706,7 @@ $p.t = (function() {
   return "<function2>";
 });
 $p.oz = (function(k, v) {
-  var h = $m_s_util_hashing_MurmurHash3$().dB(k, v);
+  var h = $m_s_util_hashing_MurmurHash3$().dD(k, v);
   this.iU = ((this.iU + h) | 0);
   this.iV = (this.iV ^ h);
   this.iW = Math.imul(this.iW, (1 | h));
@@ -7732,10 +7732,10 @@ $p.oy = (function(limits, tenants, now_$_lo, now_$_hi) {
   if ((!(!tenants.g()))) {
     throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), "requirement failed: at least one tenant is required");
   }
-  var $x_2 = tenants.gs(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((_$28$2, policy$2) => new $c_Lfairweir_core_FairScheduler$Tenant(policy$2, $m_sci_Queue$EmptyQueue$(), 0.0, 0, 0))));
-  var this$6 = limits.gy;
+  var $x_2 = tenants.gu(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((_$28$2, policy$2) => new $c_Lfairweir_core_FairScheduler$Tenant(policy$2, $m_sci_Queue$EmptyQueue$(), 0.0, 0, 0))));
+  var this$6 = limits.fD;
   var $x_1 = (this$6.g() ? $m_s_None$() : new $c_s_Some($m_Lfairweir_core_TokenBucket$().kO((+this$6.a4()), limits.fB, now_$_lo, now_$_hi)));
-  var this$8 = limits.gx;
+  var this$8 = limits.fC;
   return new $c_Lfairweir_core_FairScheduler(limits, $x_2, $x_1, (this$8.g() ? $m_s_None$() : new $c_s_Some($m_Lfairweir_core_TokenBucket$().kO((+this$8.a4()), limits.fB, now_$_lo, now_$_hi))), $m_sci_Map$EmptyMap$(), 0.0, now_$_lo, now_$_hi);
 });
 var $d_Lfairweir_core_FairScheduler$ = new $TypeData().i($c_Lfairweir_core_FairScheduler$, "fairweir.core.FairScheduler$", ({
@@ -7816,11 +7816,11 @@ function $m_Lfairweir_core_TokenBucket$() {
 function $c_Lfairweir_lab_Knob$() {
   this.gC = null;
   $n_Lfairweir_lab_Knob$ = this;
-  this.gC = $m_sci_Vector$().dy($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [($m_Lfairweir_lab_Knob$(), new $c_Lfairweir_lab_Knob("quota", "Provider quota", 30000, 600000, 10000, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$1$2) => _$1$2.co)), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((s$3, v$3) => {
-    var $x_12 = s$3.cE;
+  this.gC = $m_sci_Vector$().dA($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [($m_Lfairweir_lab_Knob$(), new $c_Lfairweir_lab_Knob("quota", "Provider quota", 30000, 600000, 10000, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$1$2) => _$1$2.co)), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((s$3, v$3) => {
+    var $x_12 = s$3.cF;
     var $x_11 = s$3.dc;
     var $x_10 = s$3.da;
-    var $x_9 = s$3.cF;
+    var $x_9 = s$3.cG;
     var $x_8 = s$3.dd;
     var $x_7 = s$3.de;
     var $x_6 = s$3.db;
@@ -7828,16 +7828,16 @@ function $c_Lfairweir_lab_Knob$() {
     var $x_4_$_lo = $x_5.bO;
     var $x_4_$_hi = $x_5.bP;
     var $x_3 = s$3;
-    var $x_2_$_lo = $x_3.cK;
-    var $x_2_$_hi = $x_3.cL;
+    var $x_2_$_lo = $x_3.cL;
+    var $x_2_$_hi = $x_3.cM;
     var $x_1 = s$3;
-    return new $c_Lfairweir_sim_Scenario((v$3 | 0), $x_12, $x_11, $x_10, $x_9, $x_8, $x_7, $x_6, $x_4_$_lo, $x_4_$_hi, $x_2_$_lo, $x_2_$_hi, $x_1.cM, $x_1.cN);
+    return new $c_Lfairweir_sim_Scenario((v$3 | 0), $x_12, $x_11, $x_10, $x_9, $x_8, $x_7, $x_6, $x_4_$_lo, $x_4_$_hi, $x_2_$_lo, $x_2_$_hi, $x_1.cN, $x_1.cO);
   })), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v$3$1) => ((((v$3$1 | 0) / 1000) | 0) + "k tokens/min"))))), ($m_Lfairweir_lab_Knob$(), new $c_Lfairweir_lab_Knob("workers", "Batch workers", 0, 60, 1, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$2$2) => _$2$2.dc)), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((s$3$1, v$3$2) => {
     var v$2$2 = (v$3$2 | 0);
     var $x_24 = s$3$1.co;
-    var $x_23 = s$3$1.cE;
+    var $x_23 = s$3$1.cF;
     var $x_22 = s$3$1.da;
-    var $x_21 = s$3$1.cF;
+    var $x_21 = s$3$1.cG;
     var $x_20 = s$3$1.dd;
     var $x_19 = s$3$1.de;
     var $x_18 = s$3$1.db;
@@ -7845,19 +7845,19 @@ function $c_Lfairweir_lab_Knob$() {
     var $x_16_$_lo = $x_17.bO;
     var $x_16_$_hi = $x_17.bP;
     var $x_15 = s$3$1;
-    var $x_14_$_lo = $x_15.cK;
-    var $x_14_$_hi = $x_15.cL;
+    var $x_14_$_lo = $x_15.cL;
+    var $x_14_$_hi = $x_15.cM;
     var $x_13 = s$3$1;
-    return new $c_Lfairweir_sim_Scenario($x_24, $x_23, v$2$2, $x_22, $x_21, $x_20, $x_19, $x_18, $x_16_$_lo, $x_16_$_hi, $x_14_$_lo, $x_14_$_hi, $x_13.cM, $x_13.cN);
+    return new $c_Lfairweir_sim_Scenario($x_24, $x_23, v$2$2, $x_22, $x_21, $x_20, $x_19, $x_18, $x_16_$_lo, $x_16_$_hi, $x_14_$_lo, $x_14_$_hi, $x_13.cN, $x_13.cO);
   })), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v$3$3) => {
     var v$2$3 = (v$3$3 | 0);
     return ((v$2$3 === 1) ? "1 at a time" : (v$2$3 + " at a time"));
   })))), ($m_Lfairweir_lab_Knob$(), new $c_Lfairweir_lab_Knob("batch", "Batch request size", 200, 6000, 100, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$3$2) => _$3$2.da)), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((s$3$2, v$3$4) => {
     var v$2$4 = (v$3$4 | 0);
     var $x_36 = s$3$2.co;
-    var $x_35 = s$3$2.cE;
+    var $x_35 = s$3$2.cF;
     var $x_34 = s$3$2.dc;
-    var $x_33 = s$3$2.cF;
+    var $x_33 = s$3$2.cG;
     var $x_32 = s$3$2.dd;
     var $x_31 = s$3$2.de;
     var $x_30 = s$3$2.db;
@@ -7865,14 +7865,14 @@ function $c_Lfairweir_lab_Knob$() {
     var $x_28_$_lo = $x_29.bO;
     var $x_28_$_hi = $x_29.bP;
     var $x_27 = s$3$2;
-    var $x_26_$_lo = $x_27.cK;
-    var $x_26_$_hi = $x_27.cL;
+    var $x_26_$_lo = $x_27.cL;
+    var $x_26_$_hi = $x_27.cM;
     var $x_25 = s$3$2;
-    return new $c_Lfairweir_sim_Scenario($x_36, $x_35, $x_34, v$2$4, $x_33, $x_32, $x_31, $x_30, $x_28_$_lo, $x_28_$_hi, $x_26_$_lo, $x_26_$_hi, $x_25.cM, $x_25.cN);
-  })), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v$3$5) => (("~" + (v$3$5 | 0)) + " tokens"))))), ($m_Lfairweir_lab_Knob$(), new $c_Lfairweir_lab_Knob("rate", "Chat requests", 1, 60, 1, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$4$2) => _$4$2.cF)), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((s$3$3, v$3$6) => {
+    return new $c_Lfairweir_sim_Scenario($x_36, $x_35, $x_34, v$2$4, $x_33, $x_32, $x_31, $x_30, $x_28_$_lo, $x_28_$_hi, $x_26_$_lo, $x_26_$_hi, $x_25.cN, $x_25.cO);
+  })), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v$3$5) => (("~" + (v$3$5 | 0)) + " tokens"))))), ($m_Lfairweir_lab_Knob$(), new $c_Lfairweir_lab_Knob("rate", "Chat requests", 1, 60, 1, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$4$2) => _$4$2.cG)), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((s$3$3, v$3$6) => {
     var v$2$6 = (v$3$6 | 0);
     var $x_48 = s$3$3.co;
-    var $x_47 = s$3$3.cE;
+    var $x_47 = s$3$3.cF;
     var $x_46 = s$3$3.dc;
     var $x_45 = s$3$3.da;
     var $x_44 = s$3$3.dd;
@@ -7882,45 +7882,45 @@ function $c_Lfairweir_lab_Knob$() {
     var $x_40_$_lo = $x_41.bO;
     var $x_40_$_hi = $x_41.bP;
     var $x_39 = s$3$3;
-    var $x_38_$_lo = $x_39.cK;
-    var $x_38_$_hi = $x_39.cL;
+    var $x_38_$_lo = $x_39.cL;
+    var $x_38_$_hi = $x_39.cM;
     var $x_37 = s$3$3;
-    return new $c_Lfairweir_sim_Scenario($x_48, $x_47, $x_46, $x_45, v$2$6, $x_44, $x_43, $x_42, $x_40_$_lo, $x_40_$_hi, $x_38_$_lo, $x_38_$_hi, $x_37.cM, $x_37.cN);
+    return new $c_Lfairweir_sim_Scenario($x_48, $x_47, $x_46, $x_45, v$2$6, $x_44, $x_43, $x_42, $x_40_$_lo, $x_40_$_hi, $x_38_$_lo, $x_38_$_hi, $x_37.cN, $x_37.cO);
   })), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v$3$7) => ((v$3$7 | 0) + " a minute"))))), ($m_Lfairweir_lab_Knob$(), new $c_Lfairweir_lab_Knob("chat", "Chat request size", 200, 6000, 100, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$5$2) => _$5$2.dd)), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((s$3$4, v$3$8) => {
     var v$2$8 = (v$3$8 | 0);
     var $x_60 = s$3$4.co;
-    var $x_59 = s$3$4.cE;
+    var $x_59 = s$3$4.cF;
     var $x_58 = s$3$4.dc;
     var $x_57 = s$3$4.da;
-    var $x_56 = s$3$4.cF;
+    var $x_56 = s$3$4.cG;
     var $x_55 = s$3$4.de;
     var $x_54 = s$3$4.db;
     var $x_53 = s$3$4;
     var $x_52_$_lo = $x_53.bO;
     var $x_52_$_hi = $x_53.bP;
     var $x_51 = s$3$4;
-    var $x_50_$_lo = $x_51.cK;
-    var $x_50_$_hi = $x_51.cL;
+    var $x_50_$_lo = $x_51.cL;
+    var $x_50_$_hi = $x_51.cM;
     var $x_49 = s$3$4;
-    return new $c_Lfairweir_sim_Scenario($x_60, $x_59, $x_58, $x_57, $x_56, v$2$8, $x_55, $x_54, $x_52_$_lo, $x_52_$_hi, $x_50_$_lo, $x_50_$_hi, $x_49.cM, $x_49.cN);
+    return new $c_Lfairweir_sim_Scenario($x_60, $x_59, $x_58, $x_57, $x_56, v$2$8, $x_55, $x_54, $x_52_$_lo, $x_52_$_hi, $x_50_$_lo, $x_50_$_hi, $x_49.cN, $x_49.cO);
   })), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v$3$9) => (("~" + (v$3$9 | 0)) + " tokens"))))), ($m_Lfairweir_lab_Knob$(), new $c_Lfairweir_lab_Knob("weight", "Chat weight in fairweir", 1, 8, 1, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$6$2) => $doubleToInt(_$6$2.de))), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((s$3$5, v$3$10) => {
     var v$2$10 = (v$3$10 | 0);
     var chatWeight$1$1 = v$2$10;
     var $x_72 = s$3$5.co;
-    var $x_71 = s$3$5.cE;
+    var $x_71 = s$3$5.cF;
     var $x_70 = s$3$5.dc;
     var $x_69 = s$3$5.da;
-    var $x_68 = s$3$5.cF;
+    var $x_68 = s$3$5.cG;
     var $x_67 = s$3$5.dd;
     var $x_66 = s$3$5.db;
     var $x_65 = s$3$5;
     var $x_64_$_lo = $x_65.bO;
     var $x_64_$_hi = $x_65.bP;
     var $x_63 = s$3$5;
-    var $x_62_$_lo = $x_63.cK;
-    var $x_62_$_hi = $x_63.cL;
+    var $x_62_$_lo = $x_63.cL;
+    var $x_62_$_hi = $x_63.cM;
     var $x_61 = s$3$5;
-    return new $c_Lfairweir_sim_Scenario($x_72, $x_71, $x_70, $x_69, $x_68, $x_67, chatWeight$1$1, $x_66, $x_64_$_lo, $x_64_$_hi, $x_62_$_lo, $x_62_$_hi, $x_61.cM, $x_61.cN);
+    return new $c_Lfairweir_sim_Scenario($x_72, $x_71, $x_70, $x_69, $x_68, $x_67, chatWeight$1$1, $x_66, $x_64_$_lo, $x_64_$_hi, $x_62_$_lo, $x_62_$_hi, $x_61.cN, $x_61.cO);
   })), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v$3$11) => ((v$3$11 | 0) + " : 1")))))]));
 }
 $p = $c_Lfairweir_lab_Knob$.prototype = new $h_O();
@@ -7930,7 +7930,7 @@ function $h_Lfairweir_lab_Knob$() {
 }
 $h_Lfairweir_lab_Knob$.prototype = $p;
 $p.qy = (function(scenario) {
-  return $f_sc_IterableOnceOps__mkString__T__T__T__T(this.gC.aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((k$2) => ((k$2.cn + "=") + String(k$2.fC.l(scenario)))))), "#", "&", "");
+  return $f_sc_IterableOnceOps__mkString__T__T__T__T(this.gC.aO(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((k$2) => ((k$2.cn + "=") + String(k$2.fE.l(scenario)))))), "#", "&", "");
 });
 $p.mW = (function(hash) {
   var xs = $m_sc_StringOps$().nm($m_sc_StringOps$().qv(hash, "#"), 38);
@@ -7963,10 +7963,10 @@ $p.mW = (function(hash) {
           } else {
             var x0$1 = this$15.a4();
             var v$2 = (x0$1 | 0);
-            var $x_1 = x0.fF;
-            var that = x0.fE;
+            var $x_1 = x0.fH;
+            var that = x0.fG;
             var x$1 = ((v$2 > that) ? v$2 : that);
-            var that$1 = x0.fD;
+            var that$1 = x0.fF;
             var change = new $c_s_Some($x_1.ah(scenario$2, ((x$1 < that$1) ? x$1 : that$1)));
           }
         }
@@ -8023,7 +8023,7 @@ function $m_Lfairweir_lab_Knob$() {
 function $c_Lfairweir_lab_Preset$() {
   this.ij = null;
   $n_Lfairweir_lab_Preset$ = this;
-  this.ij = $m_sci_Vector$().dy($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Batch flood", new $c_Lfairweir_sim_Scenario(120000, 10.0, 24, 2000, 12, 2000, 1.0, 1.0, 180000, 0, 60000, 0, 7, 0))), ($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Flood, chat weighted 4 : 1", new $c_Lfairweir_sim_Scenario(120000, 10.0, 24, 2000, 12, 2000, 4.0, 1.0, 180000, 0, 60000, 0, 7, 0))), ($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Small chat requests", new $c_Lfairweir_sim_Scenario(120000, 10.0, 24, 3000, 12, 600, 1.0, 1.0, 180000, 0, 60000, 0, 7, 0))), ($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Room for everyone", new $c_Lfairweir_sim_Scenario(240000, 10.0, 2, 2000, 12, 2000, 1.0, 1.0, 180000, 0, 60000, 0, 7, 0))), ($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Too much chat", new $c_Lfairweir_sim_Scenario(90000, 10.0, 24, 2000, 60, 2000, 1.0, 1.0, 180000, 0, 60000, 0, 7, 0)))]));
+  this.ij = $m_sci_Vector$().dA($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Batch flood", new $c_Lfairweir_sim_Scenario(120000, 10.0, 24, 2000, 12, 2000, 1.0, 1.0, 180000, 0, 60000, 0, 7, 0))), ($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Flood, chat weighted 4 : 1", new $c_Lfairweir_sim_Scenario(120000, 10.0, 24, 2000, 12, 2000, 4.0, 1.0, 180000, 0, 60000, 0, 7, 0))), ($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Small chat requests", new $c_Lfairweir_sim_Scenario(120000, 10.0, 24, 3000, 12, 600, 1.0, 1.0, 180000, 0, 60000, 0, 7, 0))), ($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Room for everyone", new $c_Lfairweir_sim_Scenario(240000, 10.0, 2, 2000, 12, 2000, 1.0, 1.0, 180000, 0, 60000, 0, 7, 0))), ($m_Lfairweir_lab_Preset$(), new $c_Lfairweir_lab_Preset("Too much chat", new $c_Lfairweir_sim_Scenario(90000, 10.0, 24, 2000, 60, 2000, 1.0, 1.0, 180000, 0, 60000, 0, 7, 0)))]));
 }
 $p = $c_Lfairweir_lab_Preset$.prototype = new $h_O();
 $p.constructor = $c_Lfairweir_lab_Preset$;
@@ -8186,11 +8186,11 @@ function $f_s_Product3__productElement__I__O($thiz, n) {
       break;
     }
     case 1: {
-      return $thiz.fJ;
+      return $thiz.fL;
       break;
     }
     case 2: {
-      return $thiz.fK;
+      return $thiz.fM;
       break;
     }
     default: {
@@ -8212,7 +8212,7 @@ $p.constructor = $c_sc_ClassTagIterableFactory$AnyIterableDelegate;
 function $h_sc_ClassTagIterableFactory$AnyIterableDelegate() {
 }
 $h_sc_ClassTagIterableFactory$AnyIterableDelegate.prototype = $p;
-$p.cb = (function() {
+$p.cc = (function() {
   return this.hl.mG($m_s_reflect_ManifestFactory$AnyManifest$());
 });
 $p.aM = (function(it) {
@@ -8222,12 +8222,12 @@ $p.X = (function() {
   return this.hl.ji($m_s_reflect_ManifestFactory$AnyManifest$());
 });
 function $ct_sc_IterableFactory$Delegate__sc_IterableFactory__($thiz, delegate) {
-  $thiz.fM = delegate;
+  $thiz.fO = delegate;
   return $thiz;
 }
 /** @constructor */
 function $c_sc_IterableFactory$Delegate() {
-  this.fM = null;
+  this.fO = null;
 }
 $p = $c_sc_IterableFactory$Delegate.prototype = new $h_O();
 $p.constructor = $c_sc_IterableFactory$Delegate;
@@ -8235,14 +8235,14 @@ $p.constructor = $c_sc_IterableFactory$Delegate;
 function $h_sc_IterableFactory$Delegate() {
 }
 $h_sc_IterableFactory$Delegate.prototype = $p;
-$p.cb = (function() {
-  return this.fM.cb();
+$p.cc = (function() {
+  return this.fO.cc();
 });
 $p.aM = (function(it) {
-  return this.fM.aM(it);
+  return this.fO.aM(it);
 });
 $p.X = (function() {
-  return this.fM.X();
+  return this.fO.X();
 });
 /** @constructor */
 function $c_sc_IterableOnceOps$Maximized(descriptor, f, cmp) {
@@ -8351,7 +8351,7 @@ $p.X = (function() {
 $p.aM = (function(source) {
   return source.d();
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return this.C;
 });
 var $d_sc_Iterator$ = new $TypeData().i($c_sc_Iterator$, "scala.collection.Iterator$", ({
@@ -8404,7 +8404,7 @@ $p.X = (function() {
 $p.aM = (function(source) {
   return this.mU(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return $m_sc_View$Empty$();
 });
 var $d_sc_View$ = new $TypeData().i($c_sc_View$, "scala.collection.View$", ({
@@ -8446,10 +8446,10 @@ $p.an = (function() {
 $p.ea = (function() {
   return this.bS;
 });
-$p.cy = (function(index) {
+$p.cz = (function(index) {
   return this.ao.a[(index << 1)];
 });
-$p.cl = (function(index) {
+$p.cm = (function(index) {
   return this.ao.a[((1 + (index << 1)) | 0)];
 });
 $p.kA = (function(index) {
@@ -8458,77 +8458,77 @@ $p.kA = (function(index) {
 $p.eN = (function(index) {
   return this.bG.a[index];
 });
-$p.cQ = (function(index) {
+$p.cR = (function(index) {
   return this.ao.a[((((this.ao.a.length - 1) | 0) - index) | 0)];
 });
 $p.kl = (function(key, originalHash, keyHash, shift) {
   var mask = $m_sci_Node$().dR(keyHash, shift);
-  var bitpos = $m_sci_Node$().dw(mask);
+  var bitpos = $m_sci_Node$().dy(mask);
   if (((this.K & bitpos) !== 0)) {
-    var index = $m_sci_Node$().cR(this.K, mask, bitpos);
-    if ($m_sr_BoxesRunTime$().o(key, this.cy(index))) {
-      return this.cl(index);
+    var index = $m_sci_Node$().cS(this.K, mask, bitpos);
+    if ($m_sr_BoxesRunTime$().o(key, this.cz(index))) {
+      return this.cm(index);
     } else {
       throw new $c_ju_NoSuchElementException(("key not found: " + String(key)));
     }
   } else if (((this.V & bitpos) !== 0)) {
-    return this.cQ($m_sci_Node$().cR(this.V, mask, bitpos)).kl(key, originalHash, keyHash, ((5 + shift) | 0));
+    return this.cR($m_sci_Node$().cS(this.V, mask, bitpos)).kl(key, originalHash, keyHash, ((5 + shift) | 0));
   } else {
     throw new $c_ju_NoSuchElementException(("key not found: " + String(key)));
   }
 });
 $p.je = (function(key, originalHash, keyHash, shift) {
   var mask = $m_sci_Node$().dR(keyHash, shift);
-  var bitpos = $m_sci_Node$().dw(mask);
+  var bitpos = $m_sci_Node$().dy(mask);
   if (((this.K & bitpos) !== 0)) {
-    var index = $m_sci_Node$().cR(this.K, mask, bitpos);
-    return ($m_sr_BoxesRunTime$().o(key, this.cy(index)) ? new $c_s_Some(this.cl(index)) : $m_s_None$());
+    var index = $m_sci_Node$().cS(this.K, mask, bitpos);
+    return ($m_sr_BoxesRunTime$().o(key, this.cz(index)) ? new $c_s_Some(this.cm(index)) : $m_s_None$());
   } else {
-    return (((this.V & bitpos) !== 0) ? this.cQ($m_sci_Node$().cR(this.V, mask, bitpos)).je(key, originalHash, keyHash, ((5 + shift) | 0)) : $m_s_None$());
+    return (((this.V & bitpos) !== 0) ? this.cR($m_sci_Node$().cS(this.V, mask, bitpos)).je(key, originalHash, keyHash, ((5 + shift) | 0)) : $m_s_None$());
   }
 });
 $p.kz = (function(key, originalHash, keyHash, shift, f) {
   var mask = $m_sci_Node$().dR(keyHash, shift);
-  var bitpos = $m_sci_Node$().dw(mask);
+  var bitpos = $m_sci_Node$().dy(mask);
   if (((this.K & bitpos) !== 0)) {
-    var index = $m_sci_Node$().cR(this.K, mask, bitpos);
-    return ($m_sr_BoxesRunTime$().o(key, this.cy(index)) ? this.cl(index) : f.b6());
+    var index = $m_sci_Node$().cS(this.K, mask, bitpos);
+    return ($m_sr_BoxesRunTime$().o(key, this.cz(index)) ? this.cm(index) : f.b6());
   } else {
-    return (((this.V & bitpos) !== 0) ? this.cQ($m_sci_Node$().cR(this.V, mask, bitpos)).kz(key, originalHash, keyHash, ((5 + shift) | 0), f) : f.b6());
+    return (((this.V & bitpos) !== 0) ? this.cR($m_sci_Node$().cS(this.V, mask, bitpos)).kz(key, originalHash, keyHash, ((5 + shift) | 0), f) : f.b6());
   }
 });
 $p.j8 = (function(key, originalHash, keyHash, shift) {
   var mask = $m_sci_Node$().dR(keyHash, shift);
-  var bitpos = $m_sci_Node$().dw(mask);
+  var bitpos = $m_sci_Node$().dy(mask);
   if (((this.K & bitpos) !== 0)) {
-    var index = $m_sci_Node$().cR(this.K, mask, bitpos);
-    return ((this.bG.a[index] === originalHash) && $m_sr_BoxesRunTime$().o(key, this.cy(index)));
+    var index = $m_sci_Node$().cS(this.K, mask, bitpos);
+    return ((this.bG.a[index] === originalHash) && $m_sr_BoxesRunTime$().o(key, this.cz(index)));
   } else {
-    return (((this.V & bitpos) !== 0) && this.cQ($m_sci_Node$().cR(this.V, mask, bitpos)).j8(key, originalHash, keyHash, ((5 + shift) | 0)));
+    return (((this.V & bitpos) !== 0) && this.cR($m_sci_Node$().cS(this.V, mask, bitpos)).j8(key, originalHash, keyHash, ((5 + shift) | 0)));
   }
 });
 $p.nu = (function(key, value, originalHash, keyHash, shift, replaceValue) {
   var mask = $m_sci_Node$().dR(keyHash, shift);
-  var bitpos = $m_sci_Node$().dw(mask);
+  var bitpos = $m_sci_Node$().dy(mask);
   if (((this.K & bitpos) !== 0)) {
-    var index = $m_sci_Node$().cR(this.K, mask, bitpos);
-    var key0 = this.cy(index);
+    var index = $m_sci_Node$().cS(this.K, mask, bitpos);
+    var key0 = this.cz(index);
     var key0UnimprovedHash = this.eN(index);
     if (((key0UnimprovedHash === originalHash) && $m_sr_BoxesRunTime$().o(key0, key))) {
       if (replaceValue) {
-        var value0 = this.cl(index);
+        var value0 = this.cm(index);
         return ((Object.is(key0, key) && Object.is(value0, value)) ? this : this.oR(bitpos, key, value));
       } else {
         return this;
       }
     } else {
-      var value0$2 = this.cl(index);
-      var key0Hash = $m_sc_Hashing$().cz(key0UnimprovedHash);
+      var value0$2 = this.cm(index);
+      var key0Hash = $m_sc_Hashing$().cA(key0UnimprovedHash);
       return this.oO(bitpos, key0Hash, this.kK(key0, value0$2, key0UnimprovedHash, key0Hash, key, value, originalHash, keyHash, ((5 + shift) | 0)));
     }
   } else if (((this.V & bitpos) !== 0)) {
-    var index$2 = $m_sci_Node$().cR(this.V, mask, bitpos);
-    var subNode = this.cQ(index$2);
+    var index$2 = $m_sci_Node$().cS(this.V, mask, bitpos);
+    var subNode = this.cR(index$2);
     var subNodeNew$2 = subNode.nv(key, value, originalHash, keyHash, ((5 + shift) | 0), replaceValue);
     return ((subNodeNew$2 === subNode) ? this : this.mx(bitpos, subNode, subNodeNew$2));
   } else {
@@ -8537,14 +8537,14 @@ $p.nu = (function(key, value, originalHash, keyHash, shift, replaceValue) {
 });
 $p.n6 = (function(key, originalHash, keyHash, shift) {
   var mask = $m_sci_Node$().dR(keyHash, shift);
-  var bitpos = $m_sci_Node$().dw(mask);
+  var bitpos = $m_sci_Node$().dy(mask);
   if (((this.K & bitpos) !== 0)) {
-    var index = $m_sci_Node$().cR(this.K, mask, bitpos);
-    if ($m_sr_BoxesRunTime$().o(this.cy(index), key)) {
-      if ((($m_jl_Integer$().ca(this.K) === 2) && ($m_jl_Integer$().ca(this.V) === 0))) {
-        var newDataMap = ((shift === 0) ? (this.K ^ bitpos) : $m_sci_Node$().dw($m_sci_Node$().dR(keyHash, 0)));
+    var index = $m_sci_Node$().cS(this.K, mask, bitpos);
+    if ($m_sr_BoxesRunTime$().o(this.cz(index), key)) {
+      if ((($m_jl_Integer$().cb(this.K) === 2) && ($m_jl_Integer$().cb(this.V) === 0))) {
+        var newDataMap = ((shift === 0) ? (this.K ^ bitpos) : $m_sci_Node$().dy($m_sci_Node$().dR(keyHash, 0)));
         if ((index === 0)) {
-          var xs = $ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [this.cy(1), this.cl(1)]);
+          var xs = $ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [this.cz(1), this.cm(1)]);
           var array$1 = new $ac_O(xs.k());
           var iterator = $ct_sc_IndexedSeqView$IndexedSeqViewIterator__sc_IndexedSeqView__(new $c_sc_IndexedSeqView$IndexedSeqViewIterator(), new $c_sc_IndexedSeqView$Id(xs));
           var i$2 = 0;
@@ -8552,9 +8552,9 @@ $p.n6 = (function(key, originalHash, keyHash, shift) {
             array$1.a[i$2] = iterator.f();
             i$2 = ((1 + i$2) | 0);
           }
-          return new $c_sci_BitmapIndexedMapNode(newDataMap, 0, array$1, new $ac_I(new Int32Array([this.bG.a[1]])), 1, $m_sc_Hashing$().cz(this.eN(1)));
+          return new $c_sci_BitmapIndexedMapNode(newDataMap, 0, array$1, new $ac_I(new Int32Array([this.bG.a[1]])), 1, $m_sc_Hashing$().cA(this.eN(1)));
         } else {
-          var xs$1 = $ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [this.cy(0), this.cl(0)]);
+          var xs$1 = $ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [this.cz(0), this.cm(0)]);
           var array$3 = new $ac_O(xs$1.k());
           var iterator$1 = $ct_sc_IndexedSeqView$IndexedSeqViewIterator__sc_IndexedSeqView__(new $c_sc_IndexedSeqView$IndexedSeqViewIterator(), new $c_sc_IndexedSeqView$Id(xs$1));
           var i$3 = 0;
@@ -8562,7 +8562,7 @@ $p.n6 = (function(key, originalHash, keyHash, shift) {
             array$3.a[i$3] = iterator$1.f();
             i$3 = ((1 + i$3) | 0);
           }
-          return new $c_sci_BitmapIndexedMapNode(newDataMap, 0, array$3, new $ac_I(new Int32Array([this.bG.a[0]])), 1, $m_sc_Hashing$().cz(this.eN(0)));
+          return new $c_sci_BitmapIndexedMapNode(newDataMap, 0, array$3, new $ac_I(new Int32Array([this.bG.a[0]])), 1, $m_sc_Hashing$().cA(this.eN(0)));
         }
       } else {
         return this.oQ(bitpos, keyHash);
@@ -8571,8 +8571,8 @@ $p.n6 = (function(key, originalHash, keyHash, shift) {
       return this;
     }
   } else if (((this.V & bitpos) !== 0)) {
-    var index$2 = $m_sci_Node$().cR(this.V, mask, bitpos);
-    var subNode = this.cQ(index$2);
+    var index$2 = $m_sci_Node$().cS(this.V, mask, bitpos);
+    var subNode = this.cR(index$2);
     var subNodeNew = subNode.n7(key, originalHash, keyHash, ((5 + shift) | 0));
     if ((subNodeNew === subNode)) {
       return this;
@@ -8585,13 +8585,13 @@ $p.n6 = (function(key, originalHash, keyHash, shift) {
 });
 $p.kK = (function(key0, value0, originalHash0, keyHash0, key1, value1, originalHash1, keyHash1, shift) {
   if ((shift >= 32)) {
-    return new $c_sci_HashCollisionMapNode(originalHash0, keyHash0, $m_sci_Vector$().dy($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [$ct_T2__O__O__(new $c_T2(), key0, value0), $ct_T2__O__O__(new $c_T2(), key1, value1)])));
+    return new $c_sci_HashCollisionMapNode(originalHash0, keyHash0, $m_sci_Vector$().dA($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [$ct_T2__O__O__(new $c_T2(), key0, value0), $ct_T2__O__O__(new $c_T2(), key1, value1)])));
   } else {
     var mask0 = $m_sci_Node$().dR(keyHash0, shift);
     var mask1 = $m_sci_Node$().dR(keyHash1, shift);
     var newCachedHash = ((keyHash0 + keyHash1) | 0);
     if ((mask0 !== mask1)) {
-      var dataMap = ($m_sci_Node$().dw(mask0) | $m_sci_Node$().dw(mask1));
+      var dataMap = ($m_sci_Node$().dy(mask0) | $m_sci_Node$().dy(mask1));
       if ((mask0 < mask1)) {
         var xs = $ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [key0, value0, key1, value1]);
         var array$2 = new $ac_O(xs.k());
@@ -8614,7 +8614,7 @@ $p.kK = (function(key0, value0, originalHash0, keyHash0, key1, value1, originalH
         return new $c_sci_BitmapIndexedMapNode(dataMap, 0, array$4, new $ac_I(new Int32Array([originalHash1, originalHash0])), 2, newCachedHash);
       }
     } else {
-      var nodeMap = $m_sci_Node$().dw(mask0);
+      var nodeMap = $m_sci_Node$().dy(mask0);
       var node = this.kK(key0, value0, originalHash0, keyHash0, key1, value1, originalHash1, keyHash1, ((5 + shift) | 0));
       var xs$2 = $ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [node]);
       var array$6 = new $ac_O(xs$2.k());
@@ -8632,22 +8632,22 @@ $p.kC = (function() {
   return (this.V !== 0);
 });
 $p.kM = (function() {
-  return $m_jl_Integer$().ca(this.V);
+  return $m_jl_Integer$().cb(this.V);
 });
 $p.jg = (function() {
   return (this.K !== 0);
 });
 $p.kN = (function() {
-  return $m_jl_Integer$().ca(this.K);
+  return $m_jl_Integer$().cb(this.K);
 });
-$p.gk = (function(bitpos) {
-  return $m_jl_Integer$().ca((this.K & ((bitpos - 1) | 0)));
+$p.gm = (function(bitpos) {
+  return $m_jl_Integer$().cb((this.K & ((bitpos - 1) | 0)));
 });
 $p.jj = (function(bitpos) {
-  return $m_jl_Integer$().ca((this.V & ((bitpos - 1) | 0)));
+  return $m_jl_Integer$().cb((this.V & ((bitpos - 1) | 0)));
 });
 $p.oR = (function(bitpos, newKey, newValue) {
-  var dataIx = this.gk(bitpos);
+  var dataIx = this.gm(bitpos);
   var idx = (dataIx << 1);
   var src = this.ao;
   var dst = new $ac_O(src.a.length);
@@ -8666,7 +8666,7 @@ $p.mx = (function(bitpos, oldNode, newNode) {
   return new $c_sci_BitmapIndexedMapNode(this.K, this.V, dst, this.bG, ((((this.b7 - oldNode.an()) | 0) + newNode.an()) | 0), ((((this.bS - oldNode.ea()) | 0) + newNode.ea()) | 0));
 });
 $p.oN = (function(bitpos, key, originalHash, keyHash, value) {
-  var dataIx = this.gk(bitpos);
+  var dataIx = this.gm(bitpos);
   var idx = (dataIx << 1);
   var src = this.ao;
   var dst = new $ac_O(((2 + src.a.length) | 0));
@@ -8680,7 +8680,7 @@ $p.oN = (function(bitpos, key, originalHash, keyHash, value) {
   return new $c_sci_BitmapIndexedMapNode((this.K | bitpos), this.V, dst, dstHashes, ((1 + this.b7) | 0), ((this.bS + keyHash) | 0));
 });
 $p.oQ = (function(bitpos, keyHash) {
-  var dataIx = this.gk(bitpos);
+  var dataIx = this.gm(bitpos);
   var idx = (dataIx << 1);
   var src = this.ao;
   var dst = new $ac_O(((src.a.length - 2) | 0));
@@ -8692,7 +8692,7 @@ $p.oQ = (function(bitpos, keyHash) {
   return new $c_sci_BitmapIndexedMapNode((this.K ^ bitpos), this.V, dst, dstHashes, ((this.b7 - 1) | 0), ((this.bS - keyHash) | 0));
 });
 $p.pJ = (function(bitpos, keyHash, node) {
-  var dataIx = this.gk(bitpos);
+  var dataIx = this.gm(bitpos);
   var idxOld = (dataIx << 1);
   var idxNew = ((((this.ao.a.length - 2) | 0) - this.jj(bitpos)) | 0);
   var src = this.ao;
@@ -8716,7 +8716,7 @@ $p.pJ = (function(bitpos, keyHash, node) {
   return this;
 });
 $p.oO = (function(bitpos, keyHash, node) {
-  var dataIx = this.gk(bitpos);
+  var dataIx = this.gm(bitpos);
   var idxOld = (dataIx << 1);
   var idxNew = ((((this.ao.a.length - 2) | 0) - this.jj(bitpos)) | 0);
   var src = this.ao;
@@ -8735,10 +8735,10 @@ $p.oO = (function(bitpos, keyHash, node) {
 });
 $p.oP = (function(bitpos, oldNode, node) {
   var idxOld = ((((this.ao.a.length - 1) | 0) - this.jj(bitpos)) | 0);
-  var dataIxNew = this.gk(bitpos);
+  var dataIxNew = this.gm(bitpos);
   var idxNew = (dataIxNew << 1);
-  var key = node.cy(0);
-  var value = node.cl(0);
+  var key = node.cz(0);
+  var value = node.cm(0);
   var src = this.ao;
   var dst = new $ac_O(((1 + src.a.length) | 0));
   src.r(0, dst, 0, idxNew);
@@ -8756,56 +8756,56 @@ $p.oP = (function(bitpos, oldNode, node) {
   return new $c_sci_BitmapIndexedMapNode((this.K | bitpos), (this.V ^ bitpos), dst, dstHashes, ((1 + ((this.b7 - oldNode.an()) | 0)) | 0), ((((this.bS - oldNode.ea()) | 0) + node.ea()) | 0));
 });
 $p.aX = (function(f) {
-  var iN = $m_jl_Integer$().ca(this.K);
+  var iN = $m_jl_Integer$().cb(this.K);
   var i$1 = 0;
   while ((i$1 < iN)) {
     f.l(this.kA(i$1));
     i$1 = ((1 + i$1) | 0);
   }
-  var jN = $m_jl_Integer$().ca(this.V);
+  var jN = $m_jl_Integer$().cb(this.V);
   var j = 0;
   while ((j < jN)) {
-    this.cQ(j).aX(f);
+    this.cR(j).aX(f);
     j = ((1 + j) | 0);
   }
 });
-$p.dx = (function(f) {
-  var iN = $m_jl_Integer$().ca(this.K);
+$p.dz = (function(f) {
+  var iN = $m_jl_Integer$().cb(this.K);
   var i$1 = 0;
   while ((i$1 < iN)) {
-    f.ah(this.cy(i$1), this.cl(i$1));
+    f.ah(this.cz(i$1), this.cm(i$1));
     i$1 = ((1 + i$1) | 0);
   }
-  var jN = $m_jl_Integer$().ca(this.V);
+  var jN = $m_jl_Integer$().cb(this.V);
   var j = 0;
   while ((j < jN)) {
-    this.cQ(j).dx(f);
+    this.cR(j).dz(f);
     j = ((1 + j) | 0);
   }
 });
 $p.kw = (function(f) {
   var i = 0;
-  var iN = $m_jl_Integer$().ca(this.K);
+  var iN = $m_jl_Integer$().cb(this.K);
   while ((i < iN)) {
-    f.mq(this.cy(i), this.cl(i), this.eN(i));
+    f.mq(this.cz(i), this.cm(i), this.eN(i));
     i = ((1 + i) | 0);
   }
-  var jN = $m_jl_Integer$().ca(this.V);
+  var jN = $m_jl_Integer$().cb(this.V);
   var j = 0;
   while ((j < jN)) {
-    this.cQ(j).kw(f);
+    this.cR(j).kw(f);
     j = ((1 + j) | 0);
   }
 });
 $p.nq = (function(f) {
   var newContent = null;
-  var iN = $m_jl_Integer$().ca(this.K);
-  var jN = $m_jl_Integer$().ca(this.V);
+  var iN = $m_jl_Integer$().cb(this.K);
+  var jN = $m_jl_Integer$().cb(this.V);
   var newContentLength = this.ao.a.length;
   var i$2 = 0;
   while ((i$2 < iN)) {
-    var key = this.cy(i$2);
-    var value = this.cl(i$2);
+    var key = this.cz(i$2);
+    var value = this.cm(i$2);
     var newValue = f.ah(key, value);
     if ((newContent === null)) {
       if ((!Object.is(newValue, value))) {
@@ -8819,7 +8819,7 @@ $p.nq = (function(f) {
   }
   var j = 0;
   while ((j < jN)) {
-    var node = this.cQ(j);
+    var node = this.cR(j);
     var newNode = node.nr(f);
     if ((newContent === null)) {
       if ((newNode !== node)) {
@@ -8870,7 +8870,7 @@ $p.mv = (function() {
   var this$1 = this.ao;
   var contentClone = this$1.i();
   var contentLength = contentClone.a.length;
-  var i$1 = ($m_jl_Integer$().ca(this.K) << 1);
+  var i$1 = ($m_jl_Integer$().cb(this.K) << 1);
   while ((i$1 < contentLength)) {
     contentClone.a[i$1] = contentClone.a[i$1].mw();
     i$1 = ((1 + i$1) | 0);
@@ -8878,7 +8878,7 @@ $p.mv = (function() {
   return new $c_sci_BitmapIndexedMapNode(this.K, this.V, contentClone, this.bG.i(), this.b7, this.bS);
 });
 $p.ky = (function(index) {
-  return this.cQ(index);
+  return this.cR(index);
 });
 $p.nv = (function(key, value, originalHash, hash, shift, replaceValue) {
   return this.nu(key, value, originalHash, hash, shift, replaceValue);
@@ -8958,7 +8958,7 @@ $p.j8 = (function(key, originalHash, hash, shift) {
 });
 $p.nv = (function(key, value, originalHash, hash, shift, replaceValue) {
   var index = this.h0(key);
-  return ((index >= 0) ? (replaceValue ? (Object.is(this.av.s(index).D(), value) ? this : new $c_sci_HashCollisionMapNode(originalHash, hash, this.av.fy(index, $ct_T2__O__O__(new $c_T2(), key, value)))) : this) : new $c_sci_HashCollisionMapNode(originalHash, hash, this.av.c9($ct_T2__O__O__(new $c_T2(), key, value))));
+  return ((index >= 0) ? (replaceValue ? (Object.is(this.av.s(index).D(), value) ? this : new $c_sci_HashCollisionMapNode(originalHash, hash, this.av.fy(index, $ct_T2__O__O__(new $c_T2(), key, value)))) : this) : new $c_sci_HashCollisionMapNode(originalHash, hash, this.av.ca($ct_T2__O__O__(new $c_T2(), key, value))));
 });
 $p.n7 = (function(key, originalHash, hash, shift) {
   if ((!this.j8(key, originalHash, hash, shift))) {
@@ -8972,7 +8972,7 @@ $p.n7 = (function(key, originalHash, hash, shift) {
       var \u03b48$ = x37;
       var k$2 = \u03b48$.J();
       var v$2 = \u03b48$.D();
-      var $x_1 = $m_sci_Node$().dw($m_sci_Node$().dR(hash, 0));
+      var $x_1 = $m_sci_Node$().dy($m_sci_Node$().dR(hash, 0));
       var xs = $ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [k$2, v$2]);
       var array$1 = new $ac_O(xs.k());
       var iterator = $ct_sc_IndexedSeqView$IndexedSeqViewIterator__sc_IndexedSeqView__(new $c_sc_IndexedSeqView$IndexedSeqViewIterator(), new $c_sc_IndexedSeqView$Id(xs));
@@ -8993,7 +8993,7 @@ $p.kC = (function() {
 $p.kM = (function() {
   return 0;
 });
-$p.cQ = (function(index) {
+$p.cR = (function(index) {
   throw $ct_jl_IndexOutOfBoundsException__T__(new $c_jl_IndexOutOfBoundsException(), "No sub-nodes present in hash-collision leaf node.");
 });
 $p.jg = (function() {
@@ -9002,10 +9002,10 @@ $p.jg = (function() {
 $p.kN = (function() {
   return this.av.k();
 });
-$p.cy = (function(index) {
+$p.cz = (function(index) {
   return this.av.s(index).J();
 });
-$p.cl = (function(index) {
+$p.cm = (function(index) {
   return this.av.s(index).D();
 });
 $p.kA = (function(index) {
@@ -9017,7 +9017,7 @@ $p.eN = (function(index) {
 $p.aX = (function(f) {
   this.av.aX(f);
 });
-$p.dx = (function(f) {
+$p.dz = (function(f) {
   this.av.aX(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((x$1$2) => {
     var k = x$1$2.J();
     var v = x$1$2.D();
@@ -9086,7 +9086,7 @@ $p.ea = (function() {
   return Math.imul(this.av.k(), this.en);
 });
 $p.ky = (function(index) {
-  return this.cQ(index);
+  return this.cR(index);
 });
 $p.nr = (function(f) {
   return this.qA(f);
@@ -9351,7 +9351,7 @@ $p.at = (function() {
 $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, 1717261116);
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.eU));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.eU));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fA));
   return $m_sr_Statics$().L(acc, 2);
 });
@@ -9415,27 +9415,27 @@ $p.pR = (function(inputGuess_$_lo, inputGuess_$_hi, usage) {
   if (((inputGuess_$_hi === 0) ? (inputGuess_$_lo === 0) : (inputGuess_$_hi < 0))) {
     var $x_4 = true;
   } else {
-    var x_$_lo = usage.g0;
-    var x_$_hi = usage.g1;
+    var x_$_lo = usage.g2;
+    var x_$_hi = usage.g3;
     var $x_4 = ((x_$_hi === 0) ? (x_$_lo === 0) : (x_$_hi < 0));
   }
   if ($x_4) {
     var $x_3 = this.eU;
   } else {
     var $x_5 = this.eU;
-    var x$1_$_lo = usage.g0;
-    var x$1_$_hi = usage.g1;
+    var x$1_$_lo = usage.g2;
+    var x$1_$_hi = usage.g3;
     var $x_3 = $p_Lfairweir_core_CostModel__blend__D__D__D(this, $x_5, Math.min(Math.max((((4.294967296E9 * x$1_$_hi) + (x$1_$_lo >>> 0.0)) / ((4.294967296E9 * inputGuess_$_hi) + (inputGuess_$_lo >>> 0.0))), 0.1), 10.0));
   }
   var this$13 = this.fA;
   if (this$13.g()) {
-    var x$4_$_lo = usage.g2;
-    var x$4_$_hi = usage.g3;
+    var x$4_$_lo = usage.g4;
+    var x$4_$_hi = usage.g5;
     var $x_1 = ((4.294967296E9 * x$4_$_hi) + (x$4_$_lo >>> 0.0));
   } else {
     var $x_2 = this$13.a4();
-    var x$5_$_lo = usage.g2;
-    var x$5_$_hi = usage.g3;
+    var x$5_$_lo = usage.g4;
+    var x$5_$_hi = usage.g5;
     var $x_1 = $p_Lfairweir_core_CostModel__blend__D__D__D(this, (+$x_2), ((4.294967296E9 * x$5_$_hi) + (x$5_$_lo >>> 0.0)));
   }
   return new $c_Lfairweir_core_CostModel($x_3, new $c_s_Some($x_1));
@@ -9449,30 +9449,45 @@ var $d_Lfairweir_core_CostModel = new $TypeData().i($c_Lfairweir_core_CostModel,
   q: 1,
   a: 1
 }));
+function $p_Lfairweir_core_FairScheduler__charged__J__D($thiz, tokens_$_lo, tokens_$_hi) {
+  var _1 = $thiz.c3.fD;
+  var _2 = $thiz.c3.fC;
+  if ((_1 instanceof $c_s_Some)) {
+    var perMinute = (+_1.cq);
+    if ((_2 instanceof $c_s_Some)) {
+      var requests = (+_2.cq);
+      return Math.max(((4.294967296E9 * tokens_$_hi) + (tokens_$_lo >>> 0.0)), (perMinute / requests));
+    }
+  }
+  if ((($m_s_None$() === _1) && (_2 instanceof $c_s_Some))) {
+    return 1.0;
+  }
+  return ((4.294967296E9 * tokens_$_hi) + (tokens_$_lo >>> 0.0));
+}
 function $p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler($thiz, name, tenant) {
   var tenants$6 = $thiz.bD.d8(name, tenant);
-  return new $c_Lfairweir_core_FairScheduler($thiz.cm, tenants$6, $thiz.cB, $thiz.cA, $thiz.cf, $thiz.cC, $thiz.ch, $thiz.ci);
+  return new $c_Lfairweir_core_FairScheduler($thiz.c3, tenants$6, $thiz.cC, $thiz.cB, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj);
 }
 function $p_Lfairweir_core_FairScheduler__refill__J__Lfairweir_core_FairScheduler($thiz, now_$_lo, now_$_hi) {
-  var this$1 = $thiz.cB;
+  var this$1 = $thiz.cC;
   var tokens$7 = (this$1.g() ? $m_s_None$() : new $c_s_Some(this$1.a4().km(now_$_lo, now_$_hi)));
-  var this$3 = $thiz.cA;
+  var this$3 = $thiz.cB;
   var requests$7 = (this$3.g() ? $m_s_None$() : new $c_s_Some(this$3.a4().km(now_$_lo, now_$_hi)));
-  return new $c_Lfairweir_core_FairScheduler($thiz.cm, $thiz.bD, tokens$7, requests$7, $thiz.cf, $thiz.cC, $thiz.ch, $thiz.ci);
+  return new $c_Lfairweir_core_FairScheduler($thiz.c3, $thiz.bD, tokens$7, requests$7, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj);
 }
 function $p_Lfairweir_core_FairScheduler__charge__D__Lfairweir_core_FairScheduler($thiz, amount) {
-  var this$1 = $thiz.cB;
+  var this$1 = $thiz.cC;
   if (this$1.g()) {
     var tokens$8 = $m_s_None$();
   } else {
     var x0 = this$1.a4();
     var tokens$8 = new $c_s_Some(((amount >= 0.0) ? x0.jn(amount) : x0.pp((-amount))));
   }
-  return new $c_Lfairweir_core_FairScheduler($thiz.cm, $thiz.bD, tokens$8, $thiz.cA, $thiz.cf, $thiz.cC, $thiz.ch, $thiz.ci);
+  return new $c_Lfairweir_core_FairScheduler($thiz.c3, $thiz.bD, tokens$8, $thiz.cB, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj);
 }
 function $p_Lfairweir_core_FairScheduler__dropExpired__J__T2($thiz, now_$_lo, now_$_hi) {
   var this$5 = new $c_sc_Iterator$$anon$10(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$17$2) => {
-    var this$2 = _$17$2.c3;
+    var this$2 = _$17$2.c4;
     var b = $m_sci_Queue$().X();
     var it = this$2.d();
     while (it.n()) {
@@ -9486,12 +9501,12 @@ function $p_Lfairweir_core_FairScheduler__dropExpired__J__T2($thiz, now_$_lo, no
     }
     return b.aS();
   })), $thiz.bD.fz());
-  var expired = $m_sci_Vector$().dy(this$5);
+  var expired = $m_sci_Vector$().dA(this$5);
   if ($f_sc_SeqOps__isEmpty__Z(expired)) {
     return $ct_T2__O__O__(new $c_T2(), $thiz, expired);
   } else {
-    var kept = $thiz.bD.gs(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((_$19$2, t$2) => {
-      var this$8 = t$2.c3;
+    var kept = $thiz.bD.gu(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((_$19$2, t$2) => {
+      var this$8 = t$2.c4;
       var b$1 = $m_sci_Queue$().X();
       var it$1 = this$8.d();
       while (it$1.n()) {
@@ -9504,14 +9519,14 @@ function $p_Lfairweir_core_FairScheduler__dropExpired__J__T2($thiz, now_$_lo, no
         }
       }
       var queue$5 = b$1.aS();
-      var $x_5 = t$2.cD;
-      var $x_4 = t$2.cU;
+      var $x_5 = t$2.cE;
+      var $x_4 = t$2.cV;
       var $x_3 = t$2;
       return new $c_Lfairweir_core_FairScheduler$Tenant($x_5, queue$5, $x_4, $x_3.e7, $x_3.e8);
     })));
-    return $ct_T2__O__O__(new $c_T2(), new $c_Lfairweir_core_FairScheduler($thiz.cm, kept, $thiz.cB, $thiz.cA, $thiz.cf, $thiz.cC, $thiz.ch, $thiz.ci), $f_sc_SeqOps__sortBy__F1__s_math_Ordering__O(expired, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$21$2) => {
+    return $ct_T2__O__O__(new $c_T2(), new $c_Lfairweir_core_FairScheduler($thiz.c3, kept, $thiz.cC, $thiz.cB, $thiz.cg, $thiz.cD, $thiz.ci, $thiz.cj), $f_sc_SeqOps__sortBy__F1__s_math_Ordering__O(expired, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$21$2) => {
       var $x_6 = _$21$2;
-      return $bL($x_6.ds, $x_6.dt);
+      return $bL($x_6.du, $x_6.dv);
     })), $m_s_math_Ordering$Long$()));
   }
 }
@@ -9519,34 +9534,34 @@ function $p_Lfairweir_core_FairScheduler__admitAll__J__sci_Vector__T3($thiz, now
   var \u03b4this$tailLocal1 = $thiz;
   var admitted$tailLocal1 = admitted;
   while (true) {
-    var this$1 = \u03b4this$tailLocal1.cm.gw;
+    var this$1 = \u03b4this$tailLocal1.c3.gy;
     var \u03b4this$tailLocal1$3 = \u03b4this$tailLocal1;
     if ((!this$1.g())) {
       var x0 = this$1.a4();
       var _$22$2 = (x0 | 0);
-      var $x_1 = (\u03b4this$tailLocal1$3.cf.an() >= _$22$2);
+      var $x_1 = (\u03b4this$tailLocal1$3.cg.an() >= _$22$2);
     } else {
       var $x_1 = false;
     }
     if ($x_1) {
       return new $c_T3(\u03b4this$tailLocal1, admitted$tailLocal1, $m_s_None$());
     } else {
-      var x20 = $p_Lfairweir_core_FairScheduler__nextInLine__s_Option(\u03b4this$tailLocal1);
-      if (($m_s_None$() === x20)) {
+      var x31 = $p_Lfairweir_core_FairScheduler__nextInLine__s_Option(\u03b4this$tailLocal1);
+      if (($m_s_None$() === x31)) {
         return new $c_T3(\u03b4this$tailLocal1, admitted$tailLocal1, $m_s_None$());
       }
-      if ((x20 instanceof $c_s_Some)) {
-        var x22 = x20.cX;
-        if ((x22 !== null)) {
-          var name = x22.J();
-          var tenant = x22.D();
-          var ticket = tenant.c3.w();
+      if ((x31 instanceof $c_s_Some)) {
+        var x33 = x31.cq;
+        if ((x33 !== null)) {
+          var name = x33.J();
+          var tenant = x33.D();
+          var ticket = tenant.c4.w();
           var $x_5 = $m_sci_Vector$();
-          var x$1_$_lo = \u03b4this$tailLocal1.ch;
-          var x$1_$_hi = \u03b4this$tailLocal1.ci;
+          var x$1_$_lo = \u03b4this$tailLocal1.ci;
+          var x$1_$_hi = \u03b4this$tailLocal1.cj;
           var lo = ((x$1_$_lo - now_$_lo) | 0);
           var hi = ((((x$1_$_hi - now_$_hi) | 0) - (((lo >>> 0) > (x$1_$_lo >>> 0)) | 0)) | 0);
-          var this$5 = \u03b4this$tailLocal1.cA;
+          var this$5 = \u03b4this$tailLocal1.cB;
           if (this$5.g()) {
             var x1_$_lo = 0;
             var x1_$_hi = 0;
@@ -9555,20 +9570,20 @@ function $p_Lfairweir_core_FairScheduler__admitAll__J__sci_Vector__T3($thiz, now
             var x1_$_lo = $x_3.l;
             var x1_$_hi = $x_3.h;
           }
-          var this$6 = \u03b4this$tailLocal1.cB;
+          var this$6 = \u03b4this$tailLocal1.cC;
           var \u03b4this$tailLocal1$2 = \u03b4this$tailLocal1;
           if (this$6.g()) {
             var x2_$_lo = 0;
             var x2_$_hi = 0;
           } else {
             var x0$2 = this$6.a4();
-            var x$2_$_lo = ticket.dN;
-            var x$2_$_hi = ticket.dO;
-            var $x_4 = x0$2.kL((((4.294967296E9 * x$2_$_hi) + (x$2_$_lo >>> 0.0)) + (\u03b4this$tailLocal1$2.cm.gv * x0$2.d9)));
+            var x$2_$_lo = ticket.ds;
+            var x$2_$_hi = ticket.dt;
+            var $x_4 = x0$2.kL((((4.294967296E9 * x$2_$_hi) + (x$2_$_lo >>> 0.0)) + (\u03b4this$tailLocal1$2.c3.gx * x0$2.d9)));
             var x2_$_lo = $x_4.l;
             var x2_$_hi = $x_4.h;
           }
-          var $x_2 = $uJ($f_sc_IterableOnceOps__max__s_math_Ordering__O($x_5.dy($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [$bL(lo, hi), $bL(x1_$_lo, x1_$_hi), $bL(x2_$_lo, x2_$_hi)])), $m_s_math_Ordering$Long$()));
+          var $x_2 = $uJ($f_sc_IterableOnceOps__max__s_math_Ordering__O($x_5.dA($ct_sjsr_WrappedVarArgs__sjs_js_Array__(new $c_sjsr_WrappedVarArgs(), [$bL(lo, hi), $bL(x1_$_lo, x1_$_hi), $bL(x2_$_lo, x2_$_hi)])), $m_s_math_Ordering$Long$()));
           var wait_$_lo = $x_2.l;
           var wait_$_hi = $x_2.h;
           if (((wait_$_hi === 0) ? (wait_$_lo !== 0) : (wait_$_hi > 0))) {
@@ -9578,34 +9593,31 @@ function $p_Lfairweir_core_FairScheduler__admitAll__J__sci_Vector__T3($thiz, now
             var hi$1 = ((((now_$_hi + wait_$_hi) | 0) + (((lo$1 >>> 0) < (now_$_lo >>> 0)) | 0)) | 0);
             return new $c_T3($x_7, $x_6, new $c_s_Some($bL(lo$1, hi$1)));
           } else {
-            var $x_11 = \u03b4this$tailLocal1.bD;
-            var queue$6 = tenant.c3.no();
-            var $x_8 = tenant.cU;
-            var x$3_$_lo = ticket.dN;
-            var x$3_$_hi = ticket.dO;
-            var service$5 = ($x_8 + (((4.294967296E9 * x$3_$_hi) + (x$3_$_lo >>> 0.0)) / tenant.cD.eV));
-            var $x_10 = tenant.cD;
-            var $x_9 = tenant;
-            var tenants$9 = $x_11.d8(name, new $c_Lfairweir_core_FairScheduler$Tenant($x_10, queue$6, service$5, $x_9.e7, $x_9.e8));
-            var this$18 = \u03b4this$tailLocal1.cB;
-            if (this$18.g()) {
+            var $x_10 = \u03b4this$tailLocal1.bD;
+            var queue$6 = tenant.c4.no();
+            var service$5 = (tenant.cV + ($p_Lfairweir_core_FairScheduler__charged__J__D(\u03b4this$tailLocal1, ticket.ds, ticket.dt) / tenant.cE.eV));
+            var $x_9 = tenant.cE;
+            var $x_8 = tenant;
+            var tenants$9 = $x_10.d8(name, new $c_Lfairweir_core_FairScheduler$Tenant($x_9, queue$6, service$5, $x_8.e7, $x_8.e8));
+            var this$17 = \u03b4this$tailLocal1.cC;
+            if (this$17.g()) {
               var tokens$9 = $m_s_None$();
             } else {
-              var $x_12 = this$18.a4();
-              var x$4_$_lo = ticket.dN;
-              var x$4_$_hi = ticket.dO;
-              var tokens$9 = new $c_s_Some($x_12.jn(((4.294967296E9 * x$4_$_hi) + (x$4_$_lo >>> 0.0))));
+              var $x_11 = this$17.a4();
+              var x$3_$_lo = ticket.ds;
+              var x$3_$_hi = ticket.dt;
+              var tokens$9 = new $c_s_Some($x_11.jn(((4.294967296E9 * x$3_$_hi) + (x$3_$_lo >>> 0.0))));
             }
-            var this$21 = \u03b4this$tailLocal1.cA;
-            var requests$9 = (this$21.g() ? $m_s_None$() : new $c_s_Some(this$21.a4().jn(1.0)));
-            var inFlight$9 = \u03b4this$tailLocal1.cf.d8($bL(ticket.ds, ticket.dt), ticket);
-            var x$5 = \u03b4this$tailLocal1.cC;
-            var y = tenant.cU;
-            var virtualTime$9 = Math.max(x$5, y);
-            var limits$9 = \u03b4this$tailLocal1.cm;
-            var $x_13 = \u03b4this$tailLocal1;
-            var pausedUntil$9_$_lo = $x_13.ch;
-            var pausedUntil$9_$_hi = $x_13.ci;
+            var this$20 = \u03b4this$tailLocal1.cB;
+            var requests$9 = (this$20.g() ? $m_s_None$() : new $c_s_Some(this$20.a4().jn(1.0)));
+            var inFlight$9 = \u03b4this$tailLocal1.cg.d8($bL(ticket.du, ticket.dv), ticket);
+            var x$4 = \u03b4this$tailLocal1.cD;
+            var y = tenant.cV;
+            var virtualTime$9 = Math.max(x$4, y);
+            var limits$9 = \u03b4this$tailLocal1.c3;
+            var $x_12 = \u03b4this$tailLocal1;
+            var pausedUntil$9_$_lo = $x_12.ci;
+            var pausedUntil$9_$_hi = $x_12.cj;
             var \u03b4this$tailLocal1$tmp1 = new $c_Lfairweir_core_FairScheduler(limits$9, tenants$9, tokens$9, requests$9, inFlight$9, virtualTime$9, pausedUntil$9_$_lo, pausedUntil$9_$_hi);
             var admitted$tailLocal1$tmp1 = admitted$tailLocal1.ft(ticket);
             \u03b4this$tailLocal1 = \u03b4this$tailLocal1$tmp1;
@@ -9614,36 +9626,36 @@ function $p_Lfairweir_core_FairScheduler__admitAll__J__sci_Vector__T3($thiz, now
           }
         }
       }
-      throw new $c_s_MatchError(x20);
+      throw new $c_s_MatchError(x31);
     }
   }
 }
 function $p_Lfairweir_core_FairScheduler__nextInLine__s_Option($thiz) {
-  return $f_sc_IterableOnceOps__minByOption__F1__s_math_Ordering__s_Option(new $c_sc_Iterator$$anon$6(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$26$2) => (!_$26$2.D().c3.g()))), false, $thiz.bD.d()), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((x$1$2) => {
+  return $f_sc_IterableOnceOps__minByOption__F1__s_math_Ordering__s_Option(new $c_sc_Iterator$$anon$6(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$26$2) => (!_$26$2.D().c4.g()))), false, $thiz.bD.d()), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((x$1$2) => {
     var t = x$1$2.D();
-    var $x_2 = t.cU;
-    var $x_1 = t.c3.w();
-    return $ct_T2__O__O__(new $c_T2(), $x_2, $bL($x_1.ds, $x_1.dt));
+    var $x_2 = t.cV;
+    var $x_1 = t.c4.w();
+    return $ct_T2__O__O__(new $c_T2(), $x_2, $bL($x_1.du, $x_1.dv));
   })), ($m_s_math_Ordering$(), new $c_s_math_Ordering$Tuple2Ordering($m_s_math_Ordering$DeprecatedDoubleOrdering$(), $m_s_math_Ordering$Long$())));
 }
 /** @constructor */
 function $c_Lfairweir_core_FairScheduler(limits, tenants, tokens, requests, inFlight, virtualTime, pausedUntil_$_lo, pausedUntil_$_hi) {
-  this.cm = null;
+  this.c3 = null;
   this.bD = null;
+  this.cC = null;
   this.cB = null;
-  this.cA = null;
-  this.cf = null;
-  this.cC = 0.0;
-  this.ch = 0;
+  this.cg = null;
+  this.cD = 0.0;
   this.ci = 0;
-  this.cm = limits;
+  this.cj = 0;
+  this.c3 = limits;
   this.bD = tenants;
-  this.cB = tokens;
-  this.cA = requests;
-  this.cf = inFlight;
-  this.cC = virtualTime;
-  this.ch = pausedUntil_$_lo;
-  this.ci = pausedUntil_$_hi;
+  this.cC = tokens;
+  this.cB = requests;
+  this.cg = inFlight;
+  this.cD = virtualTime;
+  this.ci = pausedUntil_$_lo;
+  this.cj = pausedUntil_$_hi;
 }
 $p = $c_Lfairweir_core_FairScheduler.prototype = new $h_O();
 $p.constructor = $c_Lfairweir_core_FairScheduler;
@@ -9657,32 +9669,32 @@ $p.at = (function() {
 $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, 1786970583);
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.cm));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.c3));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.bD));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.cC));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.cB));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.cA));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.cf));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.cC));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.ch, this.ci));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.cg));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.cD));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.ci, this.cj));
   return $m_sr_Statics$().L(acc, 7);
 });
 $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lfairweir_core_FairScheduler)) {
-    if ((this.cC === x$0.cC)) {
-      var x_$_lo = this.ch;
-      var x_$_hi = this.ci;
+    if ((this.cD === x$0.cD)) {
+      var x_$_lo = this.ci;
+      var x_$_hi = this.cj;
       var $x_6 = x$0;
-      var x$1_$_lo = $x_6.ch;
-      var x$1_$_hi = $x_6.ci;
+      var x$1_$_lo = $x_6.ci;
+      var x$1_$_hi = $x_6.cj;
       var $x_5 = (((x_$_lo ^ x$1_$_lo) | (x_$_hi ^ x$1_$_hi)) === 0);
     } else {
       var $x_5 = false;
     }
     if ($x_5) {
-      var x$2 = this.cm;
-      var x$2$1 = x$0.cm;
+      var x$2 = this.c3;
+      var x$2$1 = x$0.c3;
       var $x_4 = ((x$2 === null) ? (x$2$1 === null) : x$2.m(x$2$1));
     } else {
       var $x_4 = false;
@@ -9695,22 +9707,22 @@ $p.m = (function(x$0) {
       var $x_3 = false;
     }
     if ($x_3) {
-      var x$5 = this.cB;
-      var x$6 = x$0.cB;
+      var x$5 = this.cC;
+      var x$6 = x$0.cC;
       var $x_2 = ((x$5 === null) ? (x$6 === null) : x$5.m(x$6));
     } else {
       var $x_2 = false;
     }
     if ($x_2) {
-      var x$7 = this.cA;
-      var x$8 = x$0.cA;
+      var x$7 = this.cB;
+      var x$8 = x$0.cB;
       var $x_1 = ((x$7 === null) ? (x$8 === null) : x$7.m(x$8));
     } else {
       var $x_1 = false;
     }
     if ($x_1) {
-      var x$9 = this.cf;
-      var x$10 = x$0.cf;
+      var x$9 = this.cg;
+      var x$10 = x$0.cg;
       return ((x$9 === null) ? (x$10 === null) : x$9.m(x$10));
     } else {
       return false;
@@ -9731,7 +9743,7 @@ $p.O = (function() {
 $p.N = (function(n) {
   switch (n) {
     case 0: {
-      return this.cm;
+      return this.c3;
       break;
     }
     case 1: {
@@ -9739,23 +9751,23 @@ $p.N = (function(n) {
       break;
     }
     case 2: {
-      return this.cB;
-      break;
-    }
-    case 3: {
-      return this.cA;
-      break;
-    }
-    case 4: {
-      return this.cf;
-      break;
-    }
-    case 5: {
       return this.cC;
       break;
     }
+    case 3: {
+      return this.cB;
+      break;
+    }
+    case 4: {
+      return this.cg;
+      break;
+    }
+    case 5: {
+      return this.cD;
+      break;
+    }
     case 6: {
-      return $bL(this.ch, this.ci);
+      return $bL(this.ci, this.cj);
       break;
     }
     default: {
@@ -9764,19 +9776,19 @@ $p.N = (function(n) {
   }
 });
 $p.pT = (function(ticket) {
-  var x5 = this.bD.ck(ticket.dD);
+  var x5 = this.bD.cl(ticket.dF);
   if (($m_s_None$() === x5)) {
     return new $c_s_util_Left($s_Lfairweir_core_Rejection$__UnknownTenant__Lfairweir_core_Rejection());
   }
   if ((x5 instanceof $c_s_Some)) {
-    var x9 = x5.cX;
-    if (($f_sc_LinearSeqOps__lengthCompare__I__I(x9.c3, x9.cD.gz) >= 0)) {
+    var x9 = x5.cq;
+    if (($f_sc_LinearSeqOps__lengthCompare__I__I(x9.c4, x9.cE.gz) >= 0)) {
       return new $c_s_util_Left($s_Lfairweir_core_Rejection$__QueueFull__Lfairweir_core_Rejection());
     }
-    var start = (x9.c3.g() ? Math.max(x9.cU, this.cC) : x9.cU);
-    var $x_3 = ticket.dD;
-    var queue$1 = x9.c3.mI(ticket);
-    var $x_2 = x9.cD;
+    var start = (x9.c4.g() ? Math.max(x9.cV, this.cD) : x9.cV);
+    var $x_3 = ticket.dF;
+    var queue$1 = x9.c4.mI(ticket);
+    var $x_2 = x9.cE;
     var $x_1 = x9;
     return new $c_s_util_Right($p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler(this, $x_3, new $c_Lfairweir_core_FairScheduler$Tenant($x_2, queue$1, start, $x_1.e7, $x_1.e8)));
   }
@@ -9806,53 +9818,56 @@ $p.pZ = (function(now_$_lo, now_$_hi) {
     throw new $c_s_MatchError(x13);
   }
   var next$2 = \u03b44$.eh;
-  var admitted$2 = \u03b44$.fJ;
-  var quotaWait$2 = \u03b44$.fK;
+  var admitted$2 = \u03b44$.fL;
+  var quotaWait$2 = \u03b44$.fM;
   var nextDeadline = new $c_sc_Iterator$$anon$9(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$2$2) => {
     var $x_1 = _$2$2;
     return $bL($x_1.fh, $x_1.fi);
-  })), new $c_sc_Iterator$$anon$10(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$1$2) => _$1$2.c3)), next$2.bD.fz()));
+  })), new $c_sc_Iterator$$anon$10(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$1$2) => _$1$2.c4)), next$2.bD.fz()));
   return $ct_T2__O__O__(new $c_T2(), next$2, new $c_Lfairweir_core_Poll(admitted$2, expired$2, $f_sc_IterableOnceOps__minOption__s_math_Ordering__s_Option(quotaWait$2.d().eK(new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => nextDeadline))), $m_s_math_Ordering$Long$())));
 });
 $p.qk = (function(id_$_lo, id_$_hi, actualTokens_$_lo, actualTokens_$_hi, now_$_lo, now_$_hi) {
-  var this$1 = this.cf.ck($bL(id_$_lo, id_$_hi));
+  var this$1 = this.cg.cl($bL(id_$_lo, id_$_hi));
   if (this$1.g()) {
     return this;
   } else {
     var x0 = this$1.a4();
     var $x_1 = x0;
-    var x_$_lo = $x_1.dN;
-    var x_$_hi = $x_1.dO;
+    var x_$_lo = $x_1.ds;
+    var x_$_hi = $x_1.dt;
     var lo = ((actualTokens_$_lo - x_$_lo) | 0);
     var hi = ((((actualTokens_$_hi - x_$_hi) | 0) - (((lo >>> 0) > (actualTokens_$_lo >>> 0)) | 0)) | 0);
     var difference = ((4.294967296E9 * hi) + (lo >>> 0.0));
-    var tenant = this.bD.l(x0.dD);
+    var $x_3 = $p_Lfairweir_core_FairScheduler__charged__J__D(this, actualTokens_$_lo, actualTokens_$_hi);
+    var $x_2 = x0;
+    var correction = ($x_3 - $p_Lfairweir_core_FairScheduler__charged__J__D(this, $x_2.ds, $x_2.dt));
+    var tenant = this.bD.l(x0.dF);
     var \u03b45$ = $p_Lfairweir_core_FairScheduler__refill__J__Lfairweir_core_FairScheduler(this, now_$_lo, now_$_hi);
-    var inFlight$1 = this.cf.eQ($bL(id_$_lo, id_$_hi));
-    var $x_9 = \u03b45$.cm;
-    var $x_8 = \u03b45$.bD;
-    var $x_7 = \u03b45$.cB;
-    var $x_6 = \u03b45$.cA;
-    var $x_5 = \u03b45$.cC;
-    var $x_4 = \u03b45$;
-    var $x_3 = $p_Lfairweir_core_FairScheduler__charge__D__Lfairweir_core_FairScheduler(new $c_Lfairweir_core_FairScheduler($x_9, $x_8, $x_7, $x_6, inFlight$1, $x_5, $x_4.ch, $x_4.ci), difference);
-    var $x_2 = x0.dD;
-    var service$1 = (tenant.cU + (difference / tenant.cD.eV));
+    var inFlight$1 = this.cg.eQ($bL(id_$_lo, id_$_hi));
+    var $x_11 = \u03b45$.c3;
+    var $x_10 = \u03b45$.bD;
+    var $x_9 = \u03b45$.cC;
+    var $x_8 = \u03b45$.cB;
+    var $x_7 = \u03b45$.cD;
+    var $x_6 = \u03b45$;
+    var $x_5 = $p_Lfairweir_core_FairScheduler__charge__D__Lfairweir_core_FairScheduler(new $c_Lfairweir_core_FairScheduler($x_11, $x_10, $x_9, $x_8, inFlight$1, $x_7, $x_6.ci, $x_6.cj), difference);
+    var $x_4 = x0.dF;
+    var service$1 = (tenant.cV + (correction / tenant.cE.eV));
     var x$1_$_lo = tenant.e7;
     var x$1_$_hi = tenant.e8;
     var lo$1 = ((x$1_$_lo + actualTokens_$_lo) | 0);
     var hi$1 = ((((x$1_$_hi + actualTokens_$_hi) | 0) + (((lo$1 >>> 0) < (x$1_$_lo >>> 0)) | 0)) | 0);
-    return $p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler($x_3, $x_2, new $c_Lfairweir_core_FairScheduler$Tenant(tenant.cD, tenant.c3, service$1, lo$1, hi$1));
+    return $p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler($x_5, $x_4, new $c_Lfairweir_core_FairScheduler$Tenant(tenant.cE, tenant.c4, service$1, lo$1, hi$1));
   }
 });
 $p.q6 = (function(id_$_lo, id_$_hi, now_$_lo, now_$_hi) {
-  var this$1 = this.cf.ck($bL(id_$_lo, id_$_hi));
+  var this$1 = this.cg.cl($bL(id_$_lo, id_$_hi));
   if (this$1.g()) {
     return this;
   } else {
     var x0 = this$1.a4();
-    var tenant = this.bD.l(x0.dD);
-    var this$2 = tenant.c3;
+    var tenant = this.bD.l(x0.dF);
+    var this$2 = tenant.c4;
     var first = $m_sci_Queue$().X();
     var second = $m_sci_Queue$().X();
     var it = this$2.d();
@@ -9860,8 +9875,8 @@ $p.q6 = (function(id_$_lo, id_$_hi, now_$_lo, now_$_hi) {
     while ((it.n() && inFirst)) {
       var a = it.f();
       var $x_1 = a;
-      var x_$_lo = $x_1.ds;
-      var x_$_hi = $x_1.dt;
+      var x_$_lo = $x_1.du;
+      var x_$_hi = $x_1.dv;
       if (((x_$_hi === id_$_hi) ? ((x_$_lo >>> 0) < (id_$_lo >>> 0)) : (x_$_hi < id_$_hi))) {
         first.aa(a);
       } else {
@@ -9877,33 +9892,31 @@ $p.q6 = (function(id_$_lo, id_$_hi, now_$_lo, now_$_hi) {
     var before$2 = \u03b47$___1;
     var after$2 = \u03b47$___2;
     var \u03b48$ = $p_Lfairweir_core_FairScheduler__refill__J__Lfairweir_core_FairScheduler(this, now_$_lo, now_$_hi);
-    var inFlight$2 = this.cf.eQ($bL(id_$_lo, id_$_hi));
-    var $x_15 = \u03b48$.cm;
+    var inFlight$2 = this.cg.eQ($bL(id_$_lo, id_$_hi));
+    var $x_15 = \u03b48$.c3;
     var $x_14 = \u03b48$.bD;
-    var $x_13 = \u03b48$.cB;
-    var $x_12 = \u03b48$.cA;
-    var $x_11 = \u03b48$.cC;
+    var $x_13 = \u03b48$.cC;
+    var $x_12 = \u03b48$.cB;
+    var $x_11 = \u03b48$.cD;
     var $x_10 = \u03b48$;
-    var $x_9 = new $c_Lfairweir_core_FairScheduler($x_15, $x_14, $x_13, $x_12, inFlight$2, $x_11, $x_10.ch, $x_10.ci);
+    var $x_9 = new $c_Lfairweir_core_FairScheduler($x_15, $x_14, $x_13, $x_12, inFlight$2, $x_11, $x_10.ci, $x_10.cj);
     var $x_8 = x0;
-    var x$1_$_lo = $x_8.dN;
-    var x$1_$_hi = $x_8.dO;
+    var x$1_$_lo = $x_8.ds;
+    var x$1_$_hi = $x_8.dt;
     var $x_7 = $p_Lfairweir_core_FairScheduler__charge__D__Lfairweir_core_FairScheduler($x_9, (-((4.294967296E9 * x$1_$_hi) + (x$1_$_lo >>> 0.0))));
-    var $x_6 = x0.dD;
+    var $x_6 = x0.dF;
     var queue$3 = before$2.mI(x0).mo(after$2);
-    var $x_3 = tenant.cU;
+    var $x_3 = tenant.cV;
     var $x_2 = x0;
-    var x$2_$_lo = $x_2.dN;
-    var x$2_$_hi = $x_2.dO;
-    var service$2 = ($x_3 - (((4.294967296E9 * x$2_$_hi) + (x$2_$_lo >>> 0.0)) / tenant.cD.eV));
-    var $x_5 = tenant.cD;
+    var service$2 = ($x_3 - ($p_Lfairweir_core_FairScheduler__charged__J__D(this, $x_2.ds, $x_2.dt) / tenant.cE.eV));
+    var $x_5 = tenant.cE;
     var $x_4 = tenant;
     return $p_Lfairweir_core_FairScheduler__updated__T__Lfairweir_core_FairScheduler$Tenant__Lfairweir_core_FairScheduler($x_7, $x_6, new $c_Lfairweir_core_FairScheduler$Tenant($x_5, queue$3, service$2, $x_4.e7, $x_4.e8));
   }
 });
 $p.pY = (function(time_$_lo, time_$_hi) {
-  var x_$_lo = this.ch;
-  var x_$_hi = this.ci;
+  var x_$_lo = this.ci;
+  var x_$_hi = this.cj;
   if (((x_$_hi === time_$_hi) ? ((x_$_lo >>> 0) > (time_$_lo >>> 0)) : (x_$_hi > time_$_hi))) {
     var pausedUntil$4_$_lo = x_$_lo;
     var pausedUntil$4_$_hi = x_$_hi;
@@ -9911,7 +9924,7 @@ $p.pY = (function(time_$_lo, time_$_hi) {
     var pausedUntil$4_$_lo = time_$_lo;
     var pausedUntil$4_$_hi = time_$_hi;
   }
-  return new $c_Lfairweir_core_FairScheduler(this.cm, this.bD, this.cB, this.cA, this.cf, this.cC, pausedUntil$4_$_lo, pausedUntil$4_$_hi);
+  return new $c_Lfairweir_core_FairScheduler(this.c3, this.bD, this.cC, this.cB, this.cg, this.cD, pausedUntil$4_$_lo, pausedUntil$4_$_hi);
 });
 function $isArrayOf_Lfairweir_core_FairScheduler(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.b4)));
@@ -9924,14 +9937,14 @@ var $d_Lfairweir_core_FairScheduler = new $TypeData().i($c_Lfairweir_core_FairSc
 }));
 /** @constructor */
 function $c_Lfairweir_core_FairScheduler$Tenant(policy, queue, service, tokensServed_$_lo, tokensServed_$_hi) {
-  this.cD = null;
-  this.c3 = null;
-  this.cU = 0.0;
+  this.cE = null;
+  this.c4 = null;
+  this.cV = 0.0;
   this.e7 = 0;
   this.e8 = 0;
-  this.cD = policy;
-  this.c3 = queue;
-  this.cU = service;
+  this.cE = policy;
+  this.c4 = queue;
+  this.cV = service;
   this.e7 = tokensServed_$_lo;
   this.e8 = tokensServed_$_hi;
 }
@@ -9947,9 +9960,9 @@ $p.at = (function() {
 $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, (-1793469238));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.cD));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.c3));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.cU));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.cE));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.c4));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.cV));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.e7, this.e8));
   return $m_sr_Statics$().L(acc, 4);
 });
@@ -9957,7 +9970,7 @@ $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lfairweir_core_FairScheduler$Tenant)) {
-    if ((this.cU === x$0.cU)) {
+    if ((this.cV === x$0.cV)) {
       var x_$_lo = this.e7;
       var x_$_hi = this.e8;
       var $x_3 = x$0;
@@ -9968,15 +9981,15 @@ $p.m = (function(x$0) {
       var $x_2 = false;
     }
     if ($x_2) {
-      var x$2 = this.cD;
-      var x$2$1 = x$0.cD;
+      var x$2 = this.cE;
+      var x$2$1 = x$0.cE;
       var $x_1 = ((x$2 === null) ? (x$2$1 === null) : x$2.m(x$2$1));
     } else {
       var $x_1 = false;
     }
     if ($x_1) {
-      var x$3 = this.c3;
-      var x$4 = x$0.c3;
+      var x$3 = this.c4;
+      var x$4 = x$0.c4;
       return ((x$3 === null) ? (x$4 === null) : $f_sc_Seq__equals__O__Z(x$3, x$4));
     } else {
       return false;
@@ -9997,15 +10010,15 @@ $p.O = (function() {
 $p.N = (function(n) {
   switch (n) {
     case 0: {
-      return this.cD;
+      return this.cE;
       break;
     }
     case 1: {
-      return this.c3;
+      return this.c4;
       break;
     }
     case 2: {
-      return this.cU;
+      return this.cV;
       break;
     }
     case 3: {
@@ -10028,16 +10041,16 @@ var $d_Lfairweir_core_FairScheduler$Tenant = new $TypeData().i($c_Lfairweir_core
 }));
 /** @constructor */
 function $c_Lfairweir_core_Limits(tokensPerMinute, requestsPerMinute, maxConcurrent, burstSeconds, cushion) {
+  this.fD = null;
+  this.fC = null;
   this.gy = null;
-  this.gx = null;
-  this.gw = null;
   this.fB = 0.0;
-  this.gv = 0.0;
-  this.gy = tokensPerMinute;
-  this.gx = requestsPerMinute;
-  this.gw = maxConcurrent;
+  this.gx = 0.0;
+  this.fD = tokensPerMinute;
+  this.fC = requestsPerMinute;
+  this.gy = maxConcurrent;
   this.fB = burstSeconds;
-  this.gv = cushion;
+  this.gx = cushion;
   var this$1 = (tokensPerMinute.g() ? requestsPerMinute : tokensPerMinute);
   if ((!(!(this$1.g() ? maxConcurrent : this$1).g()))) {
     throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), "requirement failed: set at least one of tokensPerMinute, requestsPerMinute or maxConcurrent");
@@ -10070,34 +10083,34 @@ $p.at = (function() {
 $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, (-2018830280));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fD));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fC));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.gy));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.gx));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.gw));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.fB));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.gv));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.fB));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.gx));
   return $m_sr_Statics$().L(acc, 5);
 });
 $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lfairweir_core_Limits)) {
-    if (((this.fB === x$0.fB) && (this.gv === x$0.gv))) {
-      var x = this.gy;
-      var x$2 = x$0.gy;
+    if (((this.fB === x$0.fB) && (this.gx === x$0.gx))) {
+      var x = this.fD;
+      var x$2 = x$0.fD;
       var $x_2 = ((x === null) ? (x$2 === null) : x.m(x$2));
     } else {
       var $x_2 = false;
     }
     if ($x_2) {
-      var x$3 = this.gx;
-      var x$4 = x$0.gx;
+      var x$3 = this.fC;
+      var x$4 = x$0.fC;
       var $x_1 = ((x$3 === null) ? (x$4 === null) : x$3.m(x$4));
     } else {
       var $x_1 = false;
     }
     if ($x_1) {
-      var x$5 = this.gw;
-      var x$6 = x$0.gw;
+      var x$5 = this.gy;
+      var x$6 = x$0.gy;
       return ((x$5 === null) ? (x$6 === null) : x$5.m(x$6));
     } else {
       return false;
@@ -10118,15 +10131,15 @@ $p.O = (function() {
 $p.N = (function(n) {
   switch (n) {
     case 0: {
-      return this.gy;
+      return this.fD;
       break;
     }
     case 1: {
-      return this.gx;
+      return this.fC;
       break;
     }
     case 2: {
-      return this.gw;
+      return this.gy;
       break;
     }
     case 3: {
@@ -10134,7 +10147,7 @@ $p.N = (function(n) {
       break;
     }
     case 4: {
-      return this.gv;
+      return this.gx;
       break;
     }
     default: {
@@ -10265,7 +10278,7 @@ $p.at = (function() {
 $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, (-1813502308));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.eV));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.eV));
   acc = $m_sr_Statics$().e(acc, this.gz);
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.hP, this.hQ));
   return $m_sr_Statics$().L(acc, 3);
@@ -10327,20 +10340,20 @@ var $d_Lfairweir_core_TenantPolicy = new $TypeData().i($c_Lfairweir_core_TenantP
 }));
 /** @constructor */
 function $c_Lfairweir_core_Ticket(id_$_lo, id_$_hi, tenant, cost_$_lo, cost_$_hi, enqueuedAt_$_lo, enqueuedAt_$_hi, deadline_$_lo, deadline_$_hi) {
+  this.du = 0;
+  this.dv = 0;
+  this.dF = null;
   this.ds = 0;
   this.dt = 0;
-  this.dD = null;
-  this.dN = 0;
-  this.dO = 0;
   this.hR = 0;
   this.hS = 0;
   this.fh = 0;
   this.fi = 0;
-  this.ds = id_$_lo;
-  this.dt = id_$_hi;
-  this.dD = tenant;
-  this.dN = cost_$_lo;
-  this.dO = cost_$_hi;
+  this.du = id_$_lo;
+  this.dv = id_$_hi;
+  this.dF = tenant;
+  this.ds = cost_$_lo;
+  this.dt = cost_$_hi;
   this.hR = enqueuedAt_$_lo;
   this.hS = enqueuedAt_$_hi;
   this.fh = deadline_$_lo;
@@ -10358,9 +10371,9 @@ $p.at = (function() {
 $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, (-1790093524));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.du, this.dv));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.dF));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.ds, this.dt));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.dD));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.dN, this.dO));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.hR, this.hS));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.fh, this.fi));
   return $m_sr_Statics$().L(acc, 5);
@@ -10369,17 +10382,17 @@ $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lfairweir_core_Ticket)) {
-    var x_$_lo = this.ds;
-    var x_$_hi = this.dt;
+    var x_$_lo = this.du;
+    var x_$_hi = this.dv;
     var $x_4 = x$0;
-    var x$1_$_lo = $x_4.ds;
-    var x$1_$_hi = $x_4.dt;
+    var x$1_$_lo = $x_4.du;
+    var x$1_$_hi = $x_4.dv;
     if ((((x_$_lo ^ x$1_$_lo) | (x_$_hi ^ x$1_$_hi)) === 0)) {
-      var x$2_$_lo = this.dN;
-      var x$2_$_hi = this.dO;
+      var x$2_$_lo = this.ds;
+      var x$2_$_hi = this.dt;
       var $x_5 = x$0;
-      var x$3_$_lo = $x_5.dN;
-      var x$3_$_hi = $x_5.dO;
+      var x$3_$_lo = $x_5.ds;
+      var x$3_$_hi = $x_5.dt;
       var $x_3 = (((x$2_$_lo ^ x$3_$_lo) | (x$2_$_hi ^ x$3_$_hi)) === 0);
     } else {
       var $x_3 = false;
@@ -10405,7 +10418,7 @@ $p.m = (function(x$0) {
       var $x_1 = false;
     }
     if ($x_1) {
-      return (this.dD === x$0.dD);
+      return (this.dF === x$0.dF);
     } else {
       return false;
     }
@@ -10425,15 +10438,15 @@ $p.O = (function() {
 $p.N = (function(n) {
   switch (n) {
     case 0: {
-      return $bL(this.ds, this.dt);
+      return $bL(this.du, this.dv);
       break;
     }
     case 1: {
-      return this.dD;
+      return this.dF;
       break;
     }
     case 2: {
-      return $bL(this.dN, this.dO);
+      return $bL(this.ds, this.dt);
       break;
     }
     case 3: {
@@ -10483,9 +10496,9 @@ $p.at = (function() {
 $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, (-310347485));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.d9));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.dU));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.ed));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.d9));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.dU));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.ed));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.eC, this.eD));
   return $m_sr_Statics$().L(acc, 4);
 });
@@ -10584,14 +10597,14 @@ var $d_Lfairweir_core_TokenBucket = new $TypeData().i($c_Lfairweir_core_TokenBuc
 }));
 /** @constructor */
 function $c_Lfairweir_core_Usage(input_$_lo, input_$_hi, output_$_lo, output_$_hi) {
-  this.g0 = 0;
-  this.g1 = 0;
   this.g2 = 0;
   this.g3 = 0;
-  this.g0 = input_$_lo;
-  this.g1 = input_$_hi;
-  this.g2 = output_$_lo;
-  this.g3 = output_$_hi;
+  this.g4 = 0;
+  this.g5 = 0;
+  this.g2 = input_$_lo;
+  this.g3 = input_$_hi;
+  this.g4 = output_$_lo;
+  this.g5 = output_$_hi;
 }
 $p = $c_Lfairweir_core_Usage.prototype = new $h_O();
 $p.constructor = $c_Lfairweir_core_Usage;
@@ -10605,96 +10618,19 @@ $p.at = (function() {
 $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, 82021761);
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.g0, this.g1));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.g2, this.g3));
-  return $m_sr_Statics$().L(acc, 2);
-});
-$p.m = (function(x$0) {
-  if ((this === x$0)) {
-    return true;
-  } else if ((x$0 instanceof $c_Lfairweir_core_Usage)) {
-    var x_$_lo = this.g0;
-    var x_$_hi = this.g1;
-    var $x_1 = x$0;
-    var x$1_$_lo = $x_1.g0;
-    var x$1_$_hi = $x_1.g1;
-    if ((((x_$_lo ^ x$1_$_lo) | (x_$_hi ^ x$1_$_hi)) === 0)) {
-      var x$2_$_lo = this.g2;
-      var x$2_$_hi = this.g3;
-      var $x_2 = x$0;
-      var x$3_$_lo = $x_2.g2;
-      var x$3_$_hi = $x_2.g3;
-      return (((x$2_$_lo ^ x$3_$_lo) | (x$2_$_hi ^ x$3_$_hi)) === 0);
-    } else {
-      return false;
-    }
-  } else {
-    return false;
-  }
-});
-$p.t = (function() {
-  return $m_sr_ScalaRunTime$().aW(this);
-});
-$p.M = (function() {
-  return 2;
-});
-$p.O = (function() {
-  return "Usage";
-});
-$p.N = (function(n) {
-  if ((n === 0)) {
-    return $bL(this.g0, this.g1);
-  }
-  if ((n === 1)) {
-    return $bL(this.g2, this.g3);
-  }
-  throw $ct_jl_IndexOutOfBoundsException__I__(new $c_jl_IndexOutOfBoundsException(), n);
-});
-function $isArrayOf_Lfairweir_core_Usage(obj, depth) {
-  return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.bb)));
-}
-var $d_Lfairweir_core_Usage = new $TypeData().i($c_Lfairweir_core_Usage, "fairweir.core.Usage", ({
-  bb: 1,
-  c: 1,
-  q: 1,
-  a: 1
-}));
-/** @constructor */
-function $c_Lfairweir_lab_Chart$Axes(maxWaitMs_$_lo, maxWaitMs_$_hi, maxSliceTokens_$_lo, maxSliceTokens_$_hi) {
-  this.g6 = 0;
-  this.g7 = 0;
-  this.g4 = 0;
-  this.g5 = 0;
-  this.g6 = maxWaitMs_$_lo;
-  this.g7 = maxWaitMs_$_hi;
-  this.g4 = maxSliceTokens_$_lo;
-  this.g5 = maxSliceTokens_$_hi;
-}
-$p = $c_Lfairweir_lab_Chart$Axes.prototype = new $h_O();
-$p.constructor = $c_Lfairweir_lab_Chart$Axes;
-/** @constructor */
-function $h_Lfairweir_lab_Chart$Axes() {
-}
-$h_Lfairweir_lab_Chart$Axes.prototype = $p;
-$p.at = (function() {
-  return new $c_s_Product$$anon$1(this);
-});
-$p.p = (function() {
-  var acc = (-889275714);
-  acc = $m_sr_Statics$().e(acc, 2054981);
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.g6, this.g7));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.g4, this.g5));
   return $m_sr_Statics$().L(acc, 2);
 });
 $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
-  } else if ((x$0 instanceof $c_Lfairweir_lab_Chart$Axes)) {
-    var x_$_lo = this.g6;
-    var x_$_hi = this.g7;
+  } else if ((x$0 instanceof $c_Lfairweir_core_Usage)) {
+    var x_$_lo = this.g2;
+    var x_$_hi = this.g3;
     var $x_1 = x$0;
-    var x$1_$_lo = $x_1.g6;
-    var x$1_$_hi = $x_1.g7;
+    var x$1_$_lo = $x_1.g2;
+    var x$1_$_hi = $x_1.g3;
     if ((((x_$_lo ^ x$1_$_lo) | (x_$_hi ^ x$1_$_hi)) === 0)) {
       var x$2_$_lo = this.g4;
       var x$2_$_hi = this.g5;
@@ -10716,14 +10652,91 @@ $p.M = (function() {
   return 2;
 });
 $p.O = (function() {
+  return "Usage";
+});
+$p.N = (function(n) {
+  if ((n === 0)) {
+    return $bL(this.g2, this.g3);
+  }
+  if ((n === 1)) {
+    return $bL(this.g4, this.g5);
+  }
+  throw $ct_jl_IndexOutOfBoundsException__I__(new $c_jl_IndexOutOfBoundsException(), n);
+});
+function $isArrayOf_Lfairweir_core_Usage(obj, depth) {
+  return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.bb)));
+}
+var $d_Lfairweir_core_Usage = new $TypeData().i($c_Lfairweir_core_Usage, "fairweir.core.Usage", ({
+  bb: 1,
+  c: 1,
+  q: 1,
+  a: 1
+}));
+/** @constructor */
+function $c_Lfairweir_lab_Chart$Axes(maxWaitMs_$_lo, maxWaitMs_$_hi, maxSliceTokens_$_lo, maxSliceTokens_$_hi) {
+  this.g8 = 0;
+  this.g9 = 0;
+  this.g6 = 0;
+  this.g7 = 0;
+  this.g8 = maxWaitMs_$_lo;
+  this.g9 = maxWaitMs_$_hi;
+  this.g6 = maxSliceTokens_$_lo;
+  this.g7 = maxSliceTokens_$_hi;
+}
+$p = $c_Lfairweir_lab_Chart$Axes.prototype = new $h_O();
+$p.constructor = $c_Lfairweir_lab_Chart$Axes;
+/** @constructor */
+function $h_Lfairweir_lab_Chart$Axes() {
+}
+$h_Lfairweir_lab_Chart$Axes.prototype = $p;
+$p.at = (function() {
+  return new $c_s_Product$$anon$1(this);
+});
+$p.p = (function() {
+  var acc = (-889275714);
+  acc = $m_sr_Statics$().e(acc, 2054981);
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.g8, this.g9));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.g6, this.g7));
+  return $m_sr_Statics$().L(acc, 2);
+});
+$p.m = (function(x$0) {
+  if ((this === x$0)) {
+    return true;
+  } else if ((x$0 instanceof $c_Lfairweir_lab_Chart$Axes)) {
+    var x_$_lo = this.g8;
+    var x_$_hi = this.g9;
+    var $x_1 = x$0;
+    var x$1_$_lo = $x_1.g8;
+    var x$1_$_hi = $x_1.g9;
+    if ((((x_$_lo ^ x$1_$_lo) | (x_$_hi ^ x$1_$_hi)) === 0)) {
+      var x$2_$_lo = this.g6;
+      var x$2_$_hi = this.g7;
+      var $x_2 = x$0;
+      var x$3_$_lo = $x_2.g6;
+      var x$3_$_hi = $x_2.g7;
+      return (((x$2_$_lo ^ x$3_$_lo) | (x$2_$_hi ^ x$3_$_hi)) === 0);
+    } else {
+      return false;
+    }
+  } else {
+    return false;
+  }
+});
+$p.t = (function() {
+  return $m_sr_ScalaRunTime$().aW(this);
+});
+$p.M = (function() {
+  return 2;
+});
+$p.O = (function() {
   return "Axes";
 });
 $p.N = (function(n) {
   if ((n === 0)) {
-    return $bL(this.g6, this.g7);
+    return $bL(this.g8, this.g9);
   }
   if ((n === 1)) {
-    return $bL(this.g4, this.g5);
+    return $bL(this.g6, this.g7);
   }
   throw $ct_jl_IndexOutOfBoundsException__I__(new $c_jl_IndexOutOfBoundsException(), n);
 });
@@ -10740,20 +10753,20 @@ var $d_Lfairweir_lab_Chart$Axes = new $TypeData().i($c_Lfairweir_lab_Chart$Axes,
 function $c_Lfairweir_lab_Knob(id, label, min, max, step, get, set, show) {
   this.cn = null;
   this.gA = null;
-  this.fE = 0;
-  this.fD = 0;
+  this.fG = 0;
+  this.fF = 0;
   this.gB = 0;
-  this.fC = null;
-  this.fF = null;
-  this.fG = null;
+  this.fE = null;
+  this.fH = null;
+  this.fI = null;
   this.cn = id;
   this.gA = label;
-  this.fE = min;
-  this.fD = max;
+  this.fG = min;
+  this.fF = max;
   this.gB = step;
-  this.fC = get;
-  this.fF = set;
-  this.fG = show;
+  this.fE = get;
+  this.fH = set;
+  this.fI = show;
 }
 $p = $c_Lfairweir_lab_Knob.prototype = new $h_O();
 $p.constructor = $c_Lfairweir_lab_Knob;
@@ -10769,35 +10782,35 @@ $p.p = (function() {
   acc = $m_sr_Statics$().e(acc, 2343574);
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.cn));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.gA));
-  acc = $m_sr_Statics$().e(acc, this.fE);
-  acc = $m_sr_Statics$().e(acc, this.fD);
+  acc = $m_sr_Statics$().e(acc, this.fG);
+  acc = $m_sr_Statics$().e(acc, this.fF);
   acc = $m_sr_Statics$().e(acc, this.gB);
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fC));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fF));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fG));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fE));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fH));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fI));
   return $m_sr_Statics$().L(acc, 8);
 });
 $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lfairweir_lab_Knob)) {
-    if ((((((this.fE === x$0.fE) && (this.fD === x$0.fD)) && (this.gB === x$0.gB)) && (this.cn === x$0.cn)) && (this.gA === x$0.gA))) {
-      var x = this.fC;
-      var x$2 = x$0.fC;
+    if ((((((this.fG === x$0.fG) && (this.fF === x$0.fF)) && (this.gB === x$0.gB)) && (this.cn === x$0.cn)) && (this.gA === x$0.gA))) {
+      var x = this.fE;
+      var x$2 = x$0.fE;
       var $x_2 = ((x === null) ? (x$2 === null) : x.m(x$2));
     } else {
       var $x_2 = false;
     }
     if ($x_2) {
-      var x$3 = this.fF;
-      var x$4 = x$0.fF;
+      var x$3 = this.fH;
+      var x$4 = x$0.fH;
       var $x_1 = ((x$3 === null) ? (x$4 === null) : (x$3 === x$4));
     } else {
       var $x_1 = false;
     }
     if ($x_1) {
-      var x$5 = this.fG;
-      var x$6 = x$0.fG;
+      var x$5 = this.fI;
+      var x$6 = x$0.fI;
       return ((x$5 === null) ? (x$6 === null) : x$5.m(x$6));
     } else {
       return false;
@@ -10826,11 +10839,11 @@ $p.N = (function(n) {
       break;
     }
     case 2: {
-      return this.fE;
+      return this.fG;
       break;
     }
     case 3: {
-      return this.fD;
+      return this.fF;
       break;
     }
     case 4: {
@@ -10838,15 +10851,15 @@ $p.N = (function(n) {
       break;
     }
     case 5: {
-      return this.fC;
+      return this.fE;
       break;
     }
     case 6: {
-      return this.fF;
+      return this.fH;
       break;
     }
     case 7: {
-      return this.fG;
+      return this.fI;
       break;
     }
     default: {
@@ -10928,13 +10941,13 @@ var $d_Lfairweir_lab_Preset = new $TypeData().i($c_Lfairweir_lab_Preset, "fairwe
 function $c_Lfairweir_sim_ChatPoint(arrivedAt_$_lo, arrivedAt_$_hi, waitMs_$_lo, waitMs_$_hi, answered) {
   this.fj = 0;
   this.fk = 0;
-  this.g8 = 0;
-  this.g9 = 0;
+  this.ga = 0;
+  this.gb = 0;
   this.eW = false;
   this.fj = arrivedAt_$_lo;
   this.fk = arrivedAt_$_hi;
-  this.g8 = waitMs_$_lo;
-  this.g9 = waitMs_$_hi;
+  this.ga = waitMs_$_lo;
+  this.gb = waitMs_$_hi;
   this.eW = answered;
 }
 $p = $c_Lfairweir_sim_ChatPoint.prototype = new $h_O();
@@ -10950,7 +10963,7 @@ $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, (-684898056));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.fj, this.fk));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.g8, this.g9));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.ga, this.gb));
   acc = $m_sr_Statics$().e(acc, (this.eW ? 1231 : 1237));
   return $m_sr_Statics$().L(acc, 3);
 });
@@ -10964,11 +10977,11 @@ $p.m = (function(x$0) {
     var x$1_$_lo = $x_2.fj;
     var x$1_$_hi = $x_2.fk;
     if ((((x_$_lo ^ x$1_$_lo) | (x_$_hi ^ x$1_$_hi)) === 0)) {
-      var x$2_$_lo = this.g8;
-      var x$2_$_hi = this.g9;
+      var x$2_$_lo = this.ga;
+      var x$2_$_hi = this.gb;
       var $x_3 = x$0;
-      var x$3_$_lo = $x_3.g8;
-      var x$3_$_hi = $x_3.g9;
+      var x$3_$_lo = $x_3.ga;
+      var x$3_$_hi = $x_3.gb;
       var $x_1 = (((x$2_$_lo ^ x$3_$_lo) | (x$2_$_hi ^ x$3_$_hi)) === 0);
     } else {
       var $x_1 = false;
@@ -10998,7 +11011,7 @@ $p.N = (function(n) {
       break;
     }
     case 1: {
-      return $bL(this.g8, this.g9);
+      return $bL(this.ga, this.gb);
       break;
     }
     case 2: {
@@ -11027,14 +11040,14 @@ function $c_Lfairweir_sim_Result(strategy, chat, batch, refusals, quotaUsed, cha
   this.gF = 0;
   this.hb = 0.0;
   this.eX = null;
-  this.fH = null;
+  this.fJ = null;
   this.ef = strategy;
   this.aH = chat;
   this.gE = batch;
   this.gF = refusals;
   this.hb = quotaUsed;
   this.eX = chatPoints;
-  this.fH = served;
+  this.fJ = served;
 }
 $p = $c_Lfairweir_sim_Result.prototype = new $h_O();
 $p.constructor = $c_Lfairweir_sim_Result;
@@ -11052,9 +11065,9 @@ $p.p = (function() {
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.aH));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.gE));
   acc = $m_sr_Statics$().e(acc, this.gF);
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.hb));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.hb));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.eX));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fH));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.fJ));
   return $m_sr_Statics$().L(acc, 7);
 });
 $p.m = (function(x$0) {
@@ -11090,8 +11103,8 @@ $p.m = (function(x$0) {
       var $x_1 = false;
     }
     if ($x_1) {
-      var x$9 = this.fH;
-      var x$10 = x$0.fH;
+      var x$9 = this.fJ;
+      var x$10 = x$0.fJ;
       return ((x$9 === null) ? (x$10 === null) : x$9.m(x$10));
     } else {
       return false;
@@ -11136,7 +11149,7 @@ $p.N = (function(n) {
       break;
     }
     case 6: {
-      return this.fH;
+      return this.fJ;
       break;
     }
     default: {
@@ -11156,33 +11169,33 @@ var $d_Lfairweir_sim_Result = new $TypeData().i($c_Lfairweir_sim_Result, "fairwe
 /** @constructor */
 function $c_Lfairweir_sim_Scenario(tokensPerMinute, burstSeconds, batchWorkers, batchTokens, chatPerMinute, chatTokens, chatWeight, batchWeight, durationMs_$_lo, durationMs_$_hi, maxWaitMs_$_lo, maxWaitMs_$_hi, seed_$_lo, seed_$_hi) {
   this.co = 0;
-  this.cE = 0.0;
+  this.cF = 0.0;
   this.dc = 0;
   this.da = 0;
-  this.cF = 0;
+  this.cG = 0;
   this.dd = 0;
   this.de = 0.0;
   this.db = 0.0;
   this.bO = 0;
   this.bP = 0;
-  this.cK = 0;
   this.cL = 0;
   this.cM = 0;
   this.cN = 0;
+  this.cO = 0;
   this.co = tokensPerMinute;
-  this.cE = burstSeconds;
+  this.cF = burstSeconds;
   this.dc = batchWorkers;
   this.da = batchTokens;
-  this.cF = chatPerMinute;
+  this.cG = chatPerMinute;
   this.dd = chatTokens;
   this.de = chatWeight;
   this.db = batchWeight;
   this.bO = durationMs_$_lo;
   this.bP = durationMs_$_hi;
-  this.cK = maxWaitMs_$_lo;
-  this.cL = maxWaitMs_$_hi;
-  this.cM = seed_$_lo;
-  this.cN = seed_$_hi;
+  this.cL = maxWaitMs_$_lo;
+  this.cM = maxWaitMs_$_hi;
+  this.cN = seed_$_lo;
+  this.cO = seed_$_hi;
 }
 $p = $c_Lfairweir_sim_Scenario.prototype = new $h_O();
 $p.constructor = $c_Lfairweir_sim_Scenario;
@@ -11197,23 +11210,23 @@ $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, (-710944848));
   acc = $m_sr_Statics$().e(acc, this.co);
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.cE));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.cF));
   acc = $m_sr_Statics$().e(acc, this.dc);
   acc = $m_sr_Statics$().e(acc, this.da);
-  acc = $m_sr_Statics$().e(acc, this.cF);
+  acc = $m_sr_Statics$().e(acc, this.cG);
   acc = $m_sr_Statics$().e(acc, this.dd);
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.de));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cP(this.db));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.de));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().cQ(this.db));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.bO, this.bP));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.cK, this.cL));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.cM, this.cN));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.cL, this.cM));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.cN, this.cO));
   return $m_sr_Statics$().L(acc, 11);
 });
 $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lfairweir_sim_Scenario)) {
-    if (((((((((this.co === x$0.co) && (this.cE === x$0.cE)) && (this.dc === x$0.dc)) && (this.da === x$0.da)) && (this.cF === x$0.cF)) && (this.dd === x$0.dd)) && (this.de === x$0.de)) && (this.db === x$0.db))) {
+    if (((((((((this.co === x$0.co) && (this.cF === x$0.cF)) && (this.dc === x$0.dc)) && (this.da === x$0.da)) && (this.cG === x$0.cG)) && (this.dd === x$0.dd)) && (this.de === x$0.de)) && (this.db === x$0.db))) {
       var x_$_lo = this.bO;
       var x_$_hi = this.bP;
       var $x_3 = x$0;
@@ -11224,21 +11237,21 @@ $p.m = (function(x$0) {
       var $x_2 = false;
     }
     if ($x_2) {
-      var x$2_$_lo = this.cK;
-      var x$2_$_hi = this.cL;
+      var x$2_$_lo = this.cL;
+      var x$2_$_hi = this.cM;
       var $x_4 = x$0;
-      var x$3_$_lo = $x_4.cK;
-      var x$3_$_hi = $x_4.cL;
+      var x$3_$_lo = $x_4.cL;
+      var x$3_$_hi = $x_4.cM;
       var $x_1 = (((x$2_$_lo ^ x$3_$_lo) | (x$2_$_hi ^ x$3_$_hi)) === 0);
     } else {
       var $x_1 = false;
     }
     if ($x_1) {
-      var x$4_$_lo = this.cM;
-      var x$4_$_hi = this.cN;
+      var x$4_$_lo = this.cN;
+      var x$4_$_hi = this.cO;
       var $x_5 = x$0;
-      var x$5_$_lo = $x_5.cM;
-      var x$5_$_hi = $x_5.cN;
+      var x$5_$_lo = $x_5.cN;
+      var x$5_$_hi = $x_5.cO;
       return (((x$4_$_lo ^ x$5_$_lo) | (x$4_$_hi ^ x$5_$_hi)) === 0);
     } else {
       return false;
@@ -11263,7 +11276,7 @@ $p.N = (function(n) {
       break;
     }
     case 1: {
-      return this.cE;
+      return this.cF;
       break;
     }
     case 2: {
@@ -11275,7 +11288,7 @@ $p.N = (function(n) {
       break;
     }
     case 4: {
-      return this.cF;
+      return this.cG;
       break;
     }
     case 5: {
@@ -11295,11 +11308,11 @@ $p.N = (function(n) {
       break;
     }
     case 9: {
-      return $bL(this.cK, this.cL);
+      return $bL(this.cL, this.cM);
       break;
     }
     case 10: {
-      return $bL(this.cM, this.cN);
+      return $bL(this.cN, this.cO);
       break;
     }
     default: {
@@ -11318,14 +11331,14 @@ var $d_Lfairweir_sim_Scenario = new $TypeData().i($c_Lfairweir_sim_Scenario, "fa
 }));
 /** @constructor */
 function $c_Lfairweir_sim_ServedSlice(startMs_$_lo, startMs_$_hi, chatTokens_$_lo, chatTokens_$_hi, batchTokens_$_lo, batchTokens_$_hi) {
-  this.ga = 0;
-  this.gb = 0;
+  this.gc = 0;
+  this.gd = 0;
   this.fn = 0;
   this.fo = 0;
   this.fl = 0;
   this.fm = 0;
-  this.ga = startMs_$_lo;
-  this.gb = startMs_$_hi;
+  this.gc = startMs_$_lo;
+  this.gd = startMs_$_hi;
   this.fn = chatTokens_$_lo;
   this.fo = chatTokens_$_hi;
   this.fl = batchTokens_$_lo;
@@ -11343,7 +11356,7 @@ $p.at = (function() {
 $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, 497155901);
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.ga, this.gb));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.gc, this.gd));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.fn, this.fo));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.fl, this.fm));
   return $m_sr_Statics$().L(acc, 3);
@@ -11352,11 +11365,11 @@ $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lfairweir_sim_ServedSlice)) {
-    var x_$_lo = this.ga;
-    var x_$_hi = this.gb;
+    var x_$_lo = this.gc;
+    var x_$_hi = this.gd;
     var $x_2 = x$0;
-    var x$1_$_lo = $x_2.ga;
-    var x$1_$_hi = $x_2.gb;
+    var x$1_$_lo = $x_2.gc;
+    var x$1_$_hi = $x_2.gd;
     if ((((x_$_lo ^ x$1_$_lo) | (x_$_hi ^ x$1_$_hi)) === 0)) {
       var x$2_$_lo = this.fn;
       var x$2_$_hi = this.fo;
@@ -11393,7 +11406,7 @@ $p.O = (function() {
 $p.N = (function(n) {
   switch (n) {
     case 0: {
-      return $bL(this.ga, this.gb);
+      return $bL(this.gc, this.gd);
       break;
     }
     case 1: {
@@ -11421,13 +11434,13 @@ var $d_Lfairweir_sim_ServedSlice = new $TypeData().i($c_Lfairweir_sim_ServedSlic
 /** @constructor */
 function $c_Lfairweir_sim_Simulation$Outcome(request, waitMs_$_lo, waitMs_$_hi, answered) {
   this.eg = null;
-  this.gc = 0;
-  this.gd = 0;
-  this.fI = false;
+  this.ge = 0;
+  this.gf = 0;
+  this.fK = false;
   this.eg = request;
-  this.gc = waitMs_$_lo;
-  this.gd = waitMs_$_hi;
-  this.fI = answered;
+  this.ge = waitMs_$_lo;
+  this.gf = waitMs_$_hi;
+  this.fK = answered;
 }
 $p = $c_Lfairweir_sim_Simulation$Outcome.prototype = new $h_O();
 $p.constructor = $c_Lfairweir_sim_Simulation$Outcome;
@@ -11442,20 +11455,20 @@ $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, 558145330);
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().u(this.eg));
-  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.gc, this.gd));
-  acc = $m_sr_Statics$().e(acc, (this.fI ? 1231 : 1237));
+  acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.ge, this.gf));
+  acc = $m_sr_Statics$().e(acc, (this.fK ? 1231 : 1237));
   return $m_sr_Statics$().L(acc, 3);
 });
 $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lfairweir_sim_Simulation$Outcome)) {
-    var x_$_lo = this.gc;
-    var x_$_hi = this.gd;
+    var x_$_lo = this.ge;
+    var x_$_hi = this.gf;
     var $x_1 = x$0;
-    var x$1_$_lo = $x_1.gc;
-    var x$1_$_hi = $x_1.gd;
-    if (((((x_$_lo ^ x$1_$_lo) | (x_$_hi ^ x$1_$_hi)) === 0) && (this.fI === x$0.fI))) {
+    var x$1_$_lo = $x_1.ge;
+    var x$1_$_hi = $x_1.gf;
+    if (((((x_$_lo ^ x$1_$_lo) | (x_$_hi ^ x$1_$_hi)) === 0) && (this.fK === x$0.fK))) {
       var x$2 = this.eg;
       var x$2$1 = x$0.eg;
       return ((x$2 === null) ? (x$2$1 === null) : x$2.m(x$2$1));
@@ -11482,11 +11495,11 @@ $p.N = (function(n) {
       break;
     }
     case 1: {
-      return $bL(this.gc, this.gd);
+      return $bL(this.ge, this.gf);
       break;
     }
     case 2: {
-      return this.fI;
+      return this.fK;
       break;
     }
     default: {
@@ -11648,13 +11661,13 @@ var $d_Lfairweir_sim_Simulation$Request = new $TypeData().i($c_Lfairweir_sim_Sim
 /** @constructor */
 function $c_Lfairweir_sim_TenantResult(answered, failed, p50WaitMs_$_lo, p50WaitMs_$_hi, p95WaitMs_$_lo, p95WaitMs_$_hi) {
   this.df = 0;
-  this.c4 = 0;
+  this.c5 = 0;
   this.hX = 0;
   this.hY = 0;
   this.eI = 0;
   this.eJ = 0;
   this.df = answered;
-  this.c4 = failed;
+  this.c5 = failed;
   this.hX = p50WaitMs_$_lo;
   this.hY = p50WaitMs_$_hi;
   this.eI = p95WaitMs_$_lo;
@@ -11673,7 +11686,7 @@ $p.p = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().e(acc, (-1765258873));
   acc = $m_sr_Statics$().e(acc, this.df);
-  acc = $m_sr_Statics$().e(acc, this.c4);
+  acc = $m_sr_Statics$().e(acc, this.c5);
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.hX, this.hY));
   acc = $m_sr_Statics$().e(acc, $m_sr_Statics$().aF(this.eI, this.eJ));
   return $m_sr_Statics$().L(acc, 4);
@@ -11682,7 +11695,7 @@ $p.m = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lfairweir_sim_TenantResult)) {
-    if (((this.df === x$0.df) && (this.c4 === x$0.c4))) {
+    if (((this.df === x$0.df) && (this.c5 === x$0.c5))) {
       var x_$_lo = this.hX;
       var x_$_hi = this.hY;
       var $x_2 = x$0;
@@ -11722,7 +11735,7 @@ $p.N = (function(n) {
       break;
     }
     case 1: {
-      return this.c4;
+      return this.c5;
       break;
     }
     case 2: {
@@ -11865,7 +11878,7 @@ $p.dS = (function(a, i, v) {
   var v$1 = (v | 0);
   a.a[i] = v$1;
 });
-$p.cj = (function(a, i) {
+$p.ck = (function(a, i) {
   return a.a[i];
 });
 var $d_ju_internal_GenericArrayOps$ByteArrayOps$ = new $TypeData().i($c_ju_internal_GenericArrayOps$ByteArrayOps$, "java.util.internal.GenericArrayOps$ByteArrayOps$", ({
@@ -11897,7 +11910,7 @@ $p.dS = (function(a, i, v) {
   var v$1 = $uC(v);
   a.a[i] = v$1;
 });
-$p.cj = (function(a, i) {
+$p.ck = (function(a, i) {
   return $bC(a.a[i]);
 });
 var $d_ju_internal_GenericArrayOps$CharArrayOps$ = new $TypeData().i($c_ju_internal_GenericArrayOps$CharArrayOps$, "java.util.internal.GenericArrayOps$CharArrayOps$", ({
@@ -11931,7 +11944,7 @@ $p.dS = (function(a, i, v) {
   var v$1 = (v | 0);
   a.a[i] = v$1;
 });
-$p.cj = (function(a, i) {
+$p.ck = (function(a, i) {
   return a.a[i];
 });
 var $d_ju_internal_GenericArrayOps$IntArrayOps$ = new $TypeData().i($c_ju_internal_GenericArrayOps$IntArrayOps$, "java.util.internal.GenericArrayOps$IntArrayOps$", ({
@@ -11974,7 +11987,7 @@ $p.dS = (function(a, i, v) {
   $x_2[$x_3] = v$1_$_lo;
   $x_2[(($x_3 + 1) | 0)] = v$1_$_hi;
 });
-$p.cj = (function(a, i) {
+$p.ck = (function(a, i) {
   var $x_1 = a.a;
   var $x_2 = (i << 1);
   return $bL($x_1[$x_2], $x_1[(($x_2 + 1) | 0)]);
@@ -12008,7 +12021,7 @@ $p.dS = (function(a, i, v) {
   var v$1 = (v | 0);
   a.a[i] = v$1;
 });
-$p.cj = (function(a, i) {
+$p.ck = (function(a, i) {
   return a.a[i];
 });
 var $d_ju_internal_GenericArrayOps$ShortArrayOps$ = new $TypeData().i($c_ju_internal_GenericArrayOps$ShortArrayOps$, "java.util.internal.GenericArrayOps$ShortArrayOps$", ({
@@ -12065,7 +12078,7 @@ $p.t = (function() {
 });
 /** @constructor */
 function $c_sc_Iterable$() {
-  this.fM = null;
+  this.fO = null;
   $ct_sc_IterableFactory$Delegate__sc_IterableFactory__(this, $m_sci_Iterable$());
 }
 $p = $c_sc_Iterable$.prototype = new $h_sc_IterableFactory$Delegate();
@@ -12117,12 +12130,12 @@ function $m_sc_Map$() {
   return $n_sc_Map$;
 }
 function $ct_sc_SeqFactory$Delegate__sc_SeqFactory__($thiz, delegate) {
-  $thiz.fO = delegate;
+  $thiz.fQ = delegate;
   return $thiz;
 }
 /** @constructor */
 function $c_sc_SeqFactory$Delegate() {
-  this.fO = null;
+  this.fQ = null;
 }
 $p = $c_sc_SeqFactory$Delegate.prototype = new $h_O();
 $p.constructor = $c_sc_SeqFactory$Delegate;
@@ -12131,15 +12144,15 @@ function $h_sc_SeqFactory$Delegate() {
 }
 $h_sc_SeqFactory$Delegate.prototype = $p;
 $p.p0 = (function() {
-  return this.fO.cb();
+  return this.fQ.cc();
 });
 $p.jc = (function(it) {
-  return this.fO.aM(it);
+  return this.fQ.aM(it);
 });
 $p.X = (function() {
-  return this.fO.X();
+  return this.fQ.X();
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return this.p0();
 });
 $p.aM = (function(source) {
@@ -12147,7 +12160,7 @@ $p.aM = (function(source) {
 });
 function $f_sc_SeqOps__sorted__s_math_Ordering__O($thiz, ord) {
   var len = $thiz.k();
-  var b = $thiz.go();
+  var b = $thiz.gq();
   if ((len === 1)) {
     b.aa($thiz.w());
   } else if ((len > 1)) {
@@ -12204,7 +12217,7 @@ function $f_sc_StrictOptimizedIterableOps__zipWithIndex__O($thiz) {
 }
 /** @constructor */
 function $c_sci_Iterable$() {
-  this.fM = null;
+  this.fO = null;
   $ct_sc_IterableFactory$Delegate__sc_IterableFactory__(this, $m_sci_List$());
 }
 $p = $c_sci_Iterable$.prototype = new $h_sc_IterableFactory$Delegate();
@@ -12272,7 +12285,7 @@ $p.X = (function() {
 $p.aM = (function(source) {
   return this.kx(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return this.ad;
 });
 var $d_sci_LazyList$ = new $TypeData().i($c_sci_LazyList$, "scala.collection.immutable.LazyList$", ({
@@ -12371,7 +12384,7 @@ var $d_scm_GrowableBuilder = new $TypeData().i($c_scm_GrowableBuilder, "scala.co
 }));
 /** @constructor */
 function $c_scm_Iterable$() {
-  this.fM = null;
+  this.fO = null;
   $ct_sc_IterableFactory$Delegate__sc_IterableFactory__(this, $m_scm_ArrayBuffer$());
 }
 $p = $c_scm_Iterable$.prototype = new $h_sc_IterableFactory$Delegate();
@@ -12795,11 +12808,11 @@ var $d_T2 = new $TypeData().i($c_T2, "scala.Tuple2", ({
 /** @constructor */
 function $c_T3(_1, _2, _3) {
   this.eh = null;
-  this.fJ = null;
-  this.fK = null;
+  this.fL = null;
+  this.fM = null;
   this.eh = _1;
-  this.fJ = _2;
-  this.fK = _3;
+  this.fL = _2;
+  this.fM = _3;
 }
 $p = $c_T3.prototype = new $h_O();
 $p.constructor = $c_T3;
@@ -12820,13 +12833,13 @@ $p.p = (function() {
   return $m_s_util_hashing_MurmurHash3$().eP(this, (-192629203), true);
 });
 $p.m = (function(x$0) {
-  return ((this === x$0) || ((x$0 instanceof $c_T3) && (($m_sr_BoxesRunTime$().o(this.eh, x$0.eh) && $m_sr_BoxesRunTime$().o(this.fJ, x$0.fJ)) && $m_sr_BoxesRunTime$().o(this.fK, x$0.fK))));
+  return ((this === x$0) || ((x$0 instanceof $c_T3) && (($m_sr_BoxesRunTime$().o(this.eh, x$0.eh) && $m_sr_BoxesRunTime$().o(this.fL, x$0.fL)) && $m_sr_BoxesRunTime$().o(this.fM, x$0.fM))));
 });
 $p.O = (function() {
   return "Tuple3";
 });
 $p.t = (function() {
-  return (((((("(" + String(this.eh)) + ",") + String(this.fJ)) + ",") + String(this.fK)) + ")");
+  return (((((("(" + String(this.eh)) + ",") + String(this.fL)) + ",") + String(this.fM)) + ")");
 });
 function $isArrayOf_T3(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.bx)));
@@ -12879,7 +12892,7 @@ function $isArrayOf_sc_Iterable(obj, depth) {
 function $c_sc_Iterator$$anon$10(f$10, outer) {
   this.lv = null;
   this.gK = null;
-  this.fN = 0;
+  this.fP = 0;
   this.jG = null;
   this.lv = f$10;
   if ((outer === null)) {
@@ -12887,7 +12900,7 @@ function $c_sc_Iterator$$anon$10(f$10, outer) {
   }
   this.jG = outer;
   this.gK = $m_sc_Iterator$().C;
-  this.fN = (-1);
+  this.fP = (-1);
 }
 $p = $c_sc_Iterator$$anon$10.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_sc_Iterator$$anon$10;
@@ -12898,27 +12911,27 @@ $h_sc_Iterator$$anon$10.prototype = $p;
 $p.pP = (function() {
   this.gK = $m_sc_Iterator$().C;
   this.gK = this.lv.l(this.jG.f()).d();
-  this.fN = (-1);
+  this.fP = (-1);
 });
 $p.n = (function() {
-  if ((this.fN === (-1))) {
+  if ((this.fP === (-1))) {
     while ((!this.gK.n())) {
       if ((!this.jG.n())) {
-        this.fN = 0;
+        this.fP = 0;
         this.gK = $m_sc_Iterator$().C;
         return false;
       }
       this.pP();
     }
-    this.fN = 1;
+    this.fP = 1;
     return true;
   } else {
-    return (this.fN === 1);
+    return (this.fP === 1);
   }
 });
 $p.f = (function() {
   if (this.n()) {
-    this.fN = (-1);
+    this.fP = (-1);
   }
   return this.gK.f();
 });
@@ -13164,9 +13177,9 @@ var $d_sc_Iterator$$anon$9 = new $TypeData().i($c_sc_Iterator$$anon$9, "scala.co
 }));
 function $p_sc_Iterator$ConcatIterator__merge$1__V($thiz) {
   while (true) {
-    if (($thiz.cG instanceof $c_sc_Iterator$ConcatIterator)) {
-      var c = $thiz.cG;
-      $thiz.cG = c.cG;
+    if (($thiz.cH instanceof $c_sc_Iterator$ConcatIterator)) {
+      var c = $thiz.cH;
+      $thiz.cH = c.cH;
       $thiz.eY = c.eY;
       if ((c.di !== null)) {
         if (($thiz.dh === null)) {
@@ -13187,11 +13200,11 @@ function $p_sc_Iterator$ConcatIterator__merge$1__V($thiz) {
 function $p_sc_Iterator$ConcatIterator__advance$1__Z($thiz) {
   while (true) {
     if (($thiz.di === null)) {
-      $thiz.cG = null;
+      $thiz.cH = null;
       $thiz.dh = null;
       return false;
     } else {
-      $thiz.cG = $thiz.di.ps();
+      $thiz.cH = $thiz.di.ps();
       if (($thiz.dh === $thiz.di)) {
         var x$proxy12 = $thiz.dh;
         if ((x$proxy12 === null)) {
@@ -13204,7 +13217,7 @@ function $p_sc_Iterator$ConcatIterator__advance$1__Z($thiz) {
       if ($thiz.eY) {
         return true;
       } else {
-        if ((!(($thiz.cG !== null) && $thiz.cG.n()))) {
+        if ((!(($thiz.cH !== null) && $thiz.cH.n()))) {
           continue;
         }
         $thiz.eY = true;
@@ -13215,11 +13228,11 @@ function $p_sc_Iterator$ConcatIterator__advance$1__Z($thiz) {
 }
 /** @constructor */
 function $c_sc_Iterator$ConcatIterator(from) {
-  this.cG = null;
+  this.cH = null;
   this.di = null;
   this.dh = null;
   this.eY = false;
-  this.cG = from;
+  this.cH = from;
   this.di = null;
   this.dh = null;
   this.eY = false;
@@ -13233,8 +13246,8 @@ $h_sc_Iterator$ConcatIterator.prototype = $p;
 $p.n = (function() {
   if (this.eY) {
     return true;
-  } else if ((this.cG !== null)) {
-    if (this.cG.n()) {
+  } else if ((this.cH !== null)) {
+    if (this.cH.n()) {
       this.eY = true;
       return true;
     } else {
@@ -13247,7 +13260,7 @@ $p.n = (function() {
 $p.f = (function() {
   if (this.n()) {
     this.eY = false;
-    var x$proxy13 = this.cG;
+    var x$proxy13 = this.cH;
     if ((x$proxy13 === null)) {
       $m_sr_Scala3RunTime$().A();
     }
@@ -13269,8 +13282,8 @@ $p.eK = (function(that) {
     x$proxy14.hp = c;
     this.dh = c;
   }
-  if ((this.cG === null)) {
-    this.cG = $m_sc_Iterator$().C;
+  if ((this.cH === null)) {
+    this.cH = $m_sc_Iterator$().C;
   }
   return this;
 });
@@ -13512,9 +13525,9 @@ var $d_sc_StrictOptimizedLinearSeqOps$$anon$1 = new $TypeData().i($c_sc_StrictOp
   t: 1
 }));
 function $ct_sci_ChampBaseIterator__($thiz) {
-  $thiz.c5 = 0;
+  $thiz.c6 = 0;
   $thiz.gN = 0;
-  $thiz.cq = (-1);
+  $thiz.cr = (-1);
   return $thiz;
 }
 function $p_sci_ChampBaseIterator__initNodes__V($thiz) {
@@ -13535,30 +13548,30 @@ function $ct_sci_ChampBaseIterator__sci_Node__($thiz, rootNode) {
 }
 function $p_sci_ChampBaseIterator__setupPayloadNode__sci_Node__V($thiz, node) {
   $thiz.em = node;
-  $thiz.c5 = 0;
+  $thiz.c6 = 0;
   $thiz.gN = node.kN();
 }
 function $p_sci_ChampBaseIterator__pushNode__sci_Node__V($thiz, node) {
   $p_sci_ChampBaseIterator__initNodes__V($thiz);
-  $thiz.cq = ((1 + $thiz.cq) | 0);
-  var cursorIndex = ($thiz.cq << 1);
-  var lengthIndex = ((1 + ($thiz.cq << 1)) | 0);
-  $thiz.gO.a[$thiz.cq] = node;
+  $thiz.cr = ((1 + $thiz.cr) | 0);
+  var cursorIndex = ($thiz.cr << 1);
+  var lengthIndex = ((1 + ($thiz.cr << 1)) | 0);
+  $thiz.gO.a[$thiz.cr] = node;
   $thiz.e2.a[cursorIndex] = 0;
   $thiz.e2.a[lengthIndex] = node.kM();
 }
 function $p_sci_ChampBaseIterator__popNode__V($thiz) {
-  $thiz.cq = (($thiz.cq - 1) | 0);
+  $thiz.cr = (($thiz.cr - 1) | 0);
 }
 function $p_sci_ChampBaseIterator__searchNextValueNode__Z($thiz) {
-  while (($thiz.cq >= 0)) {
-    var cursorIndex = ($thiz.cq << 1);
-    var lengthIndex = ((1 + ($thiz.cq << 1)) | 0);
+  while (($thiz.cr >= 0)) {
+    var cursorIndex = ($thiz.cr << 1);
+    var lengthIndex = ((1 + ($thiz.cr << 1)) | 0);
     var nodeCursor = $thiz.e2.a[cursorIndex];
     if ((nodeCursor < $thiz.e2.a[lengthIndex])) {
       var \u03b41$ = $thiz.e2;
       \u03b41$.a[cursorIndex] = ((1 + \u03b41$.a[cursorIndex]) | 0);
-      var nextNode = $thiz.gO.a[$thiz.cq].ky(nodeCursor);
+      var nextNode = $thiz.gO.a[$thiz.cr].ky(nodeCursor);
       if (nextNode.kC()) {
         $p_sci_ChampBaseIterator__pushNode__sci_Node__V($thiz, nextNode);
       }
@@ -13574,10 +13587,10 @@ function $p_sci_ChampBaseIterator__searchNextValueNode__Z($thiz) {
 }
 /** @constructor */
 function $c_sci_ChampBaseIterator() {
-  this.c5 = 0;
+  this.c6 = 0;
   this.gN = 0;
   this.em = null;
-  this.cq = 0;
+  this.cr = 0;
   this.e2 = null;
   this.gO = null;
 }
@@ -13588,7 +13601,7 @@ function $h_sci_ChampBaseIterator() {
 }
 $h_sci_ChampBaseIterator.prototype = $p;
 $p.n = (function() {
-  return ((this.c5 < this.gN) || $p_sci_ChampBaseIterator__searchNextValueNode__Z(this));
+  return ((this.c6 < this.gN) || $p_sci_ChampBaseIterator__searchNextValueNode__Z(this));
 });
 function $ct_sci_ChampBaseReverseIterator__($thiz) {
   $thiz.f2 = (-1);
@@ -13668,7 +13681,7 @@ function $p_sci_HashMapBuilder__insertElement__AI__I__I__AI($thiz, as, ix, elem)
   return result;
 }
 function $p_sci_HashMapBuilder__insertValue__sci_BitmapIndexedMapNode__I__O__I__I__O__V($thiz, bm, bitpos, key, originalHash, keyHash, value) {
-  var dataIx = bm.gk(bitpos);
+  var dataIx = bm.gm(bitpos);
   var idx = (dataIx << 1);
   var src = bm.ao;
   var dst = new $ac_O(((2 + src.a.length) | 0));
@@ -13711,24 +13724,24 @@ $p.bj = (function(size) {
 $p.h5 = (function(mapNode, key, value, originalHash, keyHash, shift) {
   if ((mapNode instanceof $c_sci_BitmapIndexedMapNode)) {
     var mask = $m_sci_Node$().dR(keyHash, shift);
-    var bitpos = $m_sci_Node$().dw(mask);
+    var bitpos = $m_sci_Node$().dy(mask);
     if (((mapNode.K & bitpos) !== 0)) {
-      var index = $m_sci_Node$().cR(mapNode.K, mask, bitpos);
-      var key0 = mapNode.cy(index);
+      var index = $m_sci_Node$().cS(mapNode.K, mask, bitpos);
+      var key0 = mapNode.cz(index);
       var key0UnimprovedHash = mapNode.eN(index);
       if (((key0UnimprovedHash === originalHash) && $m_sr_BoxesRunTime$().o(key0, key))) {
         mapNode.ao.a[((1 + (index << 1)) | 0)] = value;
         return (void 0);
       } else {
-        var value0 = mapNode.cl(index);
-        var key0Hash = $m_sc_Hashing$().cz(key0UnimprovedHash);
+        var value0 = mapNode.cm(index);
+        var key0Hash = $m_sc_Hashing$().cA(key0UnimprovedHash);
         var subNodeNew = mapNode.kK(key0, value0, key0UnimprovedHash, key0Hash, key, value, originalHash, keyHash, ((5 + shift) | 0));
         mapNode.pJ(bitpos, key0Hash, subNodeNew);
         return (void 0);
       }
     } else if (((mapNode.V & bitpos) !== 0)) {
-      var index$2 = $m_sci_Node$().cR(mapNode.V, mask, bitpos);
-      var subNode = mapNode.cQ(index$2);
+      var index$2 = $m_sci_Node$().cS(mapNode.V, mask, bitpos);
+      var subNode = mapNode.cR(index$2);
       var beforeSize = subNode.an();
       var beforeHash = subNode.ea();
       this.h5(subNode, key, value, originalHash, keyHash, ((5 + shift) | 0));
@@ -13743,7 +13756,7 @@ $p.h5 = (function(mapNode, key, value, originalHash, keyHash, shift) {
   if ((mapNode instanceof $c_sci_HashCollisionMapNode)) {
     var index$3 = mapNode.h0(key);
     if ((index$3 < 0)) {
-      mapNode.av = mapNode.av.c9($ct_T2__O__O__(new $c_T2(), key, value));
+      mapNode.av = mapNode.av.ca($ct_T2__O__O__(new $c_T2(), key, value));
       return (void 0);
     } else {
       mapNode.av = mapNode.av.fy(index$3, $ct_T2__O__O__(new $c_T2(), key, value));
@@ -13765,14 +13778,14 @@ $p.kQ = (function() {
 $p.mm = (function(elem) {
   $p_sci_HashMapBuilder__ensureUnaliased__V(this);
   var h = $m_sr_Statics$().u(elem.J());
-  var im = $m_sc_Hashing$().cz(h);
+  var im = $m_sc_Hashing$().cA(h);
   this.h5(this.e3, elem.J(), elem.D(), h, im, 0);
   return this;
 });
-$p.gh = (function(key, value) {
+$p.gj = (function(key, value) {
   $p_sci_HashMapBuilder__ensureUnaliased__V(this);
   var originalHash = $m_sr_Statics$().u(key);
-  this.h5(this.e3, key, value, originalHash, $m_sc_Hashing$().cz(originalHash), 0);
+  this.h5(this.e3, key, value, originalHash, $m_sc_Hashing$().cA(originalHash), 0);
   return this;
 });
 $p.kj = (function(xs) {
@@ -13785,7 +13798,7 @@ $p.kj = (function(xs) {
       var next = iter.f();
       var improvedHash = next.e6;
       var originalHash = (improvedHash ^ ((improvedHash >>> 16) | 0));
-      var hash = $m_sc_Hashing$().cz(originalHash);
+      var hash = $m_sc_Hashing$().cA(originalHash);
       this.h5(this.e3, next.fd, next.dp, originalHash, hash, 0);
     }
   } else if (false) {
@@ -13793,11 +13806,11 @@ $p.kj = (function(xs) {
     while (iter$2.n()) {
       var next$2 = iter$2.f();
       var originalHash$2 = xs.qO(next$2.pr());
-      var hash$2 = $m_sc_Hashing$().cz(originalHash$2);
+      var hash$2 = $m_sc_Hashing$().cA(originalHash$2);
       this.h5(this.e3, next$2.pA(), next$2.qD(), originalHash$2, hash$2, 0);
     }
   } else if ($is_sci_Map(xs)) {
-    xs.dx(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((key$2, value$2) => this.gh(key$2, value$2))));
+    xs.dz(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((key$2, value$2) => this.gj(key$2, value$2))));
   } else {
     var it = xs.d();
     while (it.n()) {
@@ -13824,7 +13837,7 @@ var $d_sci_HashMapBuilder = new $TypeData().i($c_sci_HashMapBuilder, "scala.coll
 }));
 /** @constructor */
 function $c_sci_IndexedSeq$() {
-  this.fO = null;
+  this.fQ = null;
   $ct_sc_SeqFactory$Delegate__sc_SeqFactory__(this, $m_sci_Vector$());
 }
 $p = $c_sci_IndexedSeq$.prototype = new $h_sc_SeqFactory$Delegate();
@@ -13960,7 +13973,7 @@ $p.X = (function() {
 $p.aM = (function(source) {
   return $m_sci_Nil$().jk(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return $m_sci_Nil$();
 });
 var $d_sci_List$ = new $TypeData().i($c_sci_List$, "scala.collection.immutable.List$", ({
@@ -13981,14 +13994,14 @@ function $ct_sci_Map$Map2$Map2Iterator__sci_Map$Map2__($thiz, outer) {
   if ((outer === null)) {
     throw $ct_jl_NullPointerException__(new $c_jl_NullPointerException());
   }
-  $thiz.fS = outer;
+  $thiz.fU = outer;
   $thiz.eo = 0;
   return $thiz;
 }
 /** @constructor */
 function $c_sci_Map$Map2$Map2Iterator() {
   this.eo = 0;
-  this.fS = null;
+  this.fU = null;
 }
 $p = $c_sci_Map$Map2$Map2Iterator.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_sci_Map$Map2$Map2Iterator;
@@ -14004,11 +14017,11 @@ $p.f = (function() {
     var result;
     var x23 = this.eo;
     if ((x23 === 0)) {
-      var result = this.cT(this.fS.c7, this.fS.d0);
+      var result = this.cU(this.fU.c8, this.fU.d0);
       break matchResult5;
     }
     if ((x23 === 1)) {
-      var result = this.cT(this.fS.c8, this.fS.d1);
+      var result = this.cU(this.fU.c9, this.fU.d1);
       break matchResult5;
     }
     var result = $m_sc_Iterator$().C.f();
@@ -14046,15 +14059,15 @@ $p.f = (function() {
   var result;
   switch (this.eq) {
     case 0: {
-      var result = this.cT(this.ep.bH, this.ep.cs);
+      var result = this.cU(this.ep.bH, this.ep.ct);
       break;
     }
     case 1: {
-      var result = this.cT(this.ep.bI, this.ep.ct);
+      var result = this.cU(this.ep.bI, this.ep.cu);
       break;
     }
     case 2: {
-      var result = this.cT(this.ep.bJ, this.ep.cu);
+      var result = this.cU(this.ep.bJ, this.ep.cv);
       break;
     }
     default: {
@@ -14072,14 +14085,14 @@ function $ct_sci_Map$Map4$Map4Iterator__sci_Map$Map4__($thiz, outer) {
   if ((outer === null)) {
     throw $ct_jl_NullPointerException__(new $c_jl_NullPointerException());
   }
-  $thiz.dH = outer;
+  $thiz.dJ = outer;
   $thiz.er = 0;
   return $thiz;
 }
 /** @constructor */
 function $c_sci_Map$Map4$Map4Iterator() {
   this.er = 0;
-  this.dH = null;
+  this.dJ = null;
 }
 $p = $c_sci_Map$Map4$Map4Iterator.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_sci_Map$Map4$Map4Iterator;
@@ -14094,19 +14107,19 @@ $p.f = (function() {
   var result;
   switch (this.er) {
     case 0: {
-      var result = this.cT(this.dH.be, this.dH.bT);
+      var result = this.cU(this.dJ.be, this.dJ.bT);
       break;
     }
     case 1: {
-      var result = this.cT(this.dH.bf, this.dH.bU);
+      var result = this.cU(this.dJ.bf, this.dJ.bU);
       break;
     }
     case 2: {
-      var result = this.cT(this.dH.bg, this.dH.bV);
+      var result = this.cU(this.dJ.bg, this.dJ.bV);
       break;
     }
     case 3: {
-      var result = this.cT(this.dH.bh, this.dH.bW);
+      var result = this.cU(this.dJ.bh, this.dJ.bW);
       break;
     }
     default: {
@@ -14124,7 +14137,7 @@ $p.eL = (function(n) {
 function $c_sci_MapBuilderImpl() {
   this.es = null;
   this.hw = false;
-  this.fT = null;
+  this.fV = null;
   this.es = $m_sci_Map$EmptyMap$();
   this.hw = false;
 }
@@ -14137,27 +14150,27 @@ $h_sci_MapBuilderImpl.prototype = $p;
 $p.bj = (function(size) {
 });
 $p.n8 = (function() {
-  return (this.hw ? this.fT.kQ() : this.es);
+  return (this.hw ? this.fV.kQ() : this.es);
 });
 $p.ok = (function(key, value) {
   if (this.hw) {
-    this.fT.gh(key, value);
+    this.fV.gj(key, value);
   } else if ((this.es.an() < 4)) {
     this.es = this.es.d8(key, value);
-  } else if (this.es.gj(key)) {
+  } else if (this.es.gl(key)) {
     this.es = this.es.d8(key, value);
   } else {
     this.hw = true;
-    if ((this.fT === null)) {
-      this.fT = new $c_sci_HashMapBuilder();
+    if ((this.fV === null)) {
+      this.fV = new $c_sci_HashMapBuilder();
     }
-    this.es.oF(this.fT);
-    this.fT.gh(key, value);
+    this.es.oF(this.fV);
+    this.fV.gj(key, value);
   }
   return this;
 });
 $p.mh = (function(xs) {
-  return (this.hw ? (this.fT.kj(xs), this) : $f_scm_Growable__addAll__sc_IterableOnce__scm_Growable(this, xs));
+  return (this.hw ? (this.fV.kj(xs), this) : $f_scm_Growable__addAll__sc_IterableOnce__scm_Growable(this, xs));
 });
 $p.aS = (function() {
   return this.n8();
@@ -14199,7 +14212,7 @@ $p.ph = (function(source) {
 $p.aM = (function(source) {
   return this.ph(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return $m_sci_Queue$EmptyQueue$();
 });
 var $d_sci_Queue$ = new $TypeData().i($c_sci_Queue$, "scala.collection.immutable.Queue$", ({
@@ -14241,7 +14254,7 @@ $p.constructor = $c_sci_Vector$;
 function $h_sci_Vector$() {
 }
 $h_sci_Vector$.prototype = $p;
-$p.dy = (function(it) {
+$p.dA = (function(it) {
   if ((it instanceof $c_sci_Vector)) {
     return it;
   } else {
@@ -14270,15 +14283,15 @@ $p.dy = (function(it) {
       }
       return new $c_sci_Vector1($x_1);
     } else {
-      return new $c_sci_VectorBuilder().gg(it).eR();
+      return new $c_sci_VectorBuilder().gi(it).eR();
     }
   }
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return $m_sci_Vector0$();
 });
 $p.aM = (function(source) {
-  return this.dy(source);
+  return this.dA(source);
 });
 $p.X = (function() {
   return new $c_sci_VectorBuilder();
@@ -14630,7 +14643,7 @@ function $p_sci_VectorBuilder__addArrN__AO__I__V($thiz, slice, dim) {
   }
 }
 function $p_sci_VectorBuilder__addVector__sci_Vector__sci_VectorBuilder($thiz, xs) {
-  var sliceCount = xs.dC();
+  var sliceCount = xs.dE();
   var sliceIdx = 0;
   while ((sliceIdx < sliceCount)) {
     var slice = xs.dT(sliceIdx);
@@ -14777,7 +14790,7 @@ $p.pv = (function(prefix1) {
   }
 });
 $p.mX = (function(v) {
-  var x28 = v.dC();
+  var x28 = v.dE();
   switch (x28) {
     case 0: {
       break;
@@ -14980,7 +14993,7 @@ $p.gW = (function(elem) {
   this.E = ((1 + this.E) | 0);
   return this;
 });
-$p.gg = (function(xs) {
+$p.gi = (function(xs) {
   return ((xs instanceof $c_sci_Vector) ? ((((this.E === 0) && (this.x === 0)) && (!this.hB)) ? this.mX(xs) : $p_sci_VectorBuilder__addVector__sci_Vector__sci_VectorBuilder(this, xs)) : $f_scm_Growable__addAll__sc_IterableOnce__scm_Growable(this, xs));
 });
 $p.eR = (function() {
@@ -15101,7 +15114,7 @@ $p.aa = (function(elem) {
   return this.gW(elem);
 });
 $p.bq = (function(elems) {
-  return this.gg(elems);
+  return this.gi(elems);
 });
 $p.aS = (function() {
   return this.eR();
@@ -15172,7 +15185,7 @@ $p.ne = (function(array, curSize, targetSize) {
 $p.aM = (function(source) {
   return this.pi(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return $ct_scm_ArrayBuffer__(new $c_scm_ArrayBuffer());
 });
 var $d_scm_ArrayBuffer$ = new $TypeData().i($c_scm_ArrayBuffer$, "scala.collection.mutable.ArrayBuffer$", ({
@@ -15248,7 +15261,7 @@ $p.j7 = (function(len) {
 $p.aM = (function(source) {
   return this.pj(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return $ct_scm_ArrayDeque__I__(new $c_scm_ArrayDeque(), 16);
 });
 var $d_scm_ArrayDeque$ = new $TypeData().i($c_scm_ArrayDeque$, "scala.collection.mutable.ArrayDeque$", ({
@@ -15292,7 +15305,7 @@ var $d_scm_ArrayDeque$$anon$1 = new $TypeData().i($c_scm_ArrayDeque$$anon$1, "sc
 }));
 /** @constructor */
 function $c_scm_Buffer$() {
-  this.fO = null;
+  this.fQ = null;
   $ct_sc_SeqFactory$Delegate__sc_SeqFactory__(this, $m_sjs_js_WrappedArray$());
 }
 $p = $c_scm_Buffer$.prototype = new $h_sc_SeqFactory$Delegate();
@@ -15415,7 +15428,7 @@ $p.aS = (function() {
 });
 /** @constructor */
 function $c_scm_IndexedSeq$() {
-  this.fO = null;
+  this.fQ = null;
   $ct_sc_SeqFactory$Delegate__sc_SeqFactory__(this, $m_scm_ArrayBuffer$());
 }
 $p = $c_scm_IndexedSeq$.prototype = new $h_sc_SeqFactory$Delegate();
@@ -15453,7 +15466,7 @@ $p.X = (function() {
 $p.aM = (function(source) {
   return new $c_scm_ListBuffer().kT(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return new $c_scm_ListBuffer();
 });
 var $d_scm_ListBuffer$ = new $TypeData().i($c_scm_ListBuffer$, "scala.collection.mutable.ListBuffer$", ({
@@ -15514,7 +15527,7 @@ $p.X = (function() {
 $p.aM = (function(source) {
   return new $c_scm_Queue(16).j4(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return new $c_scm_Queue(16);
 });
 var $d_scm_Queue$ = new $TypeData().i($c_scm_Queue$, "scala.collection.mutable.Queue$", ({
@@ -15537,12 +15550,12 @@ function $ct_scm_RedBlackTree$TreeIterator__scm_RedBlackTree$Tree__s_Option__s_O
   matchResult11: {
     var $x_1;
     if (($m_s_None$() === start)) {
-      var $x_1 = $m_scm_RedBlackTree$().qh(tree.dM);
+      var $x_1 = $m_scm_RedBlackTree$().qh(tree.dO);
       break matchResult11;
     }
     if ((start instanceof $c_s_Some)) {
-      var from = start.cX;
-      var $x_1 = $m_scm_RedBlackTree$().qi(tree.dM, from, ord);
+      var from = start.cq;
+      var $x_1 = $m_scm_RedBlackTree$().qi(tree.dO, from, ord);
       break matchResult11;
     }
     throw new $c_s_MatchError(start);
@@ -15685,7 +15698,7 @@ $p.pl = (function(source) {
 $p.aM = (function(source) {
   return this.pl(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return $ct_sjs_js_WrappedArray__(new $c_sjs_js_WrappedArray());
 });
 var $d_sjs_js_WrappedArray$ = new $TypeData().i($c_sjs_js_WrappedArray$, "scala.scalajs.js.WrappedArray$", ({
@@ -15720,7 +15733,7 @@ $p.X = (function() {
 $p.aM = (function(source) {
   return this.pm(source);
 });
-$p.cb = (function() {
+$p.cc = (function() {
   return $ct_sjsr_WrappedVarArgs__(new $c_sjsr_WrappedVarArgs());
 });
 var $d_sjsr_WrappedVarArgs$ = new $TypeData().i($c_sjsr_WrappedVarArgs$, "scala.scalajs.runtime.WrappedVarArgs$", ({
@@ -16261,8 +16274,8 @@ function $m_s_None$() {
 }
 /** @constructor */
 function $c_s_Some(value) {
-  this.cX = null;
-  this.cX = value;
+  this.cq = null;
+  this.cq = value;
 }
 $p = $c_s_Some.prototype = new $h_s_Option();
 $p.constructor = $c_s_Some;
@@ -16274,7 +16287,7 @@ $p.p = (function() {
   return $m_s_util_hashing_MurmurHash3$().eP(this, 1323286827, true);
 });
 $p.m = (function(x$0) {
-  return ((this === x$0) || ((x$0 instanceof $c_s_Some) && $m_sr_BoxesRunTime$().o(this.cX, x$0.cX)));
+  return ((this === x$0) || ((x$0 instanceof $c_s_Some) && $m_sr_BoxesRunTime$().o(this.cq, x$0.cq)));
 });
 $p.t = (function() {
   return $m_sr_ScalaRunTime$().aW(this);
@@ -16287,12 +16300,12 @@ $p.O = (function() {
 });
 $p.N = (function(n) {
   if ((n === 0)) {
-    return this.cX;
+    return this.cq;
   }
   throw $ct_jl_IndexOutOfBoundsException__I__(new $c_jl_IndexOutOfBoundsException(), n);
 });
 $p.a4 = (function() {
-  return this.cX;
+  return this.cq;
 });
 function $isArrayOf_s_Some(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.bw)));
@@ -16350,10 +16363,10 @@ $p.w = (function() {
 $p.kW = (function(otherSize) {
   return $f_sc_IterableOps__sizeCompare__I__I(this, otherSize);
 });
-$p.gi = (function(suffix) {
+$p.gk = (function(suffix) {
   return $f_sc_IterableOps__concat__sc_IterableOnce__O(this, suffix);
 });
-$p.go = (function() {
+$p.gq = (function() {
   return this.aN().X();
 });
 $p.aN = (function() {
@@ -16482,14 +16495,14 @@ var $d_sc_IndexedSeqView$IndexedSeqViewIterator = new $TypeData().i($c_sc_Indexe
 function $ct_sc_IndexedSeqView$IndexedSeqViewReverseIterator__sc_IndexedSeqView__($thiz, self) {
   $thiz.jE = self;
   $thiz.bF = self.k();
-  $thiz.fL = (($thiz.bF - 1) | 0);
+  $thiz.fN = (($thiz.bF - 1) | 0);
   return $thiz;
 }
 /** @constructor */
 function $c_sc_IndexedSeqView$IndexedSeqViewReverseIterator() {
   this.jE = null;
   this.bF = 0;
-  this.fL = 0;
+  this.fN = 0;
 }
 $p = $c_sc_IndexedSeqView$IndexedSeqViewReverseIterator.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_sc_IndexedSeqView$IndexedSeqViewReverseIterator;
@@ -16502,8 +16515,8 @@ $p.n = (function() {
 });
 $p.f = (function() {
   if ((this.bF > 0)) {
-    var r = this.jE.s(this.fL);
-    this.fL = ((this.fL - 1) | 0);
+    var r = this.jE.s(this.fN);
+    this.fN = ((this.fN - 1) | 0);
     this.bF = ((this.bF - 1) | 0);
     return r;
   } else {
@@ -16519,7 +16532,7 @@ $p.h3 = (function(from, until) {
         this.bF = until;
       }
     } else {
-      this.fL = ((this.fL - from) | 0);
+      this.fN = ((this.fN - from) | 0);
       if (((until >= 0) && (until < this.bF))) {
         if ((until <= from)) {
           this.bF = 0;
@@ -16568,9 +16581,9 @@ var $d_sc_Iterator$$anon$21 = new $TypeData().i($c_sc_Iterator$$anon$21, "scala.
   aj: 1
 }));
 function $f_sc_MapOps__getOrElse__O__F0__O($thiz, key, default$1) {
-  var x5 = $thiz.ck(key);
+  var x5 = $thiz.cl(key);
   if ((x5 instanceof $c_s_Some)) {
-    return x5.cX;
+    return x5.cq;
   }
   if (($m_s_None$() === x5)) {
     return default$1.b6();
@@ -16578,12 +16591,12 @@ function $f_sc_MapOps__getOrElse__O__F0__O($thiz, key, default$1) {
   throw new $c_s_MatchError(x5);
 }
 function $f_sc_MapOps__apply__O__O($thiz, key) {
-  var x8 = $thiz.ck(key);
+  var x8 = $thiz.cl(key);
   if (($m_s_None$() === x8)) {
     return $thiz.mE(key);
   }
   if ((x8 instanceof $c_s_Some)) {
-    return x8.cX;
+    return x8.cq;
   }
   throw new $c_s_MatchError(x8);
 }
@@ -16598,10 +16611,10 @@ function $f_sc_MapOps__default__O__O($thiz, key) {
   throw new $c_ju_NoSuchElementException(("key not found: " + String(key)));
 }
 function $f_sc_MapOps__contains__O__Z($thiz, key) {
-  return (!$thiz.ck(key).g());
+  return (!$thiz.cl(key).g());
 }
 function $f_sc_MapOps__map__F1__sc_IterableOps($thiz, f) {
-  return $thiz.gn().aM($ct_sc_View$Map__sc_IterableOps__F1__(new $c_sc_View$Map(), $thiz, f));
+  return $thiz.gp().aM($ct_sc_View$Map__sc_IterableOps__F1__(new $c_sc_View$Map(), $thiz, f));
 }
 function $f_sc_MapOps__addString__scm_StringBuilder__T__T__T__scm_StringBuilder($thiz, sb, start, sep, end) {
   return $f_sc_IterableOnceOps__addString__scm_StringBuilder__T__T__T__scm_StringBuilder(new $c_sc_Iterator$$anon$9(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((x$1$2) => {
@@ -16638,12 +16651,12 @@ function $h_sci_ArraySeq$() {
 }
 $h_sci_ArraySeq$.prototype = $p;
 $p.pd = (function(it, tag) {
-  return ((it instanceof $c_sci_ArraySeq) ? it : this.gt($m_s_Array$().mT(it, tag)));
+  return ((it instanceof $c_sci_ArraySeq) ? it : this.gv($m_s_Array$().mT(it, tag)));
 });
 $p.ji = (function(evidence$1) {
-  return new $c_scm_Builder$$anon$1(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((b$2) => this.gt($f_sc_IterableOnceOps__toArray__s_reflect_ClassTag__O(b$2, evidence$1)))), ($m_scm_ArrayBuffer$(), new $c_scm_ArrayBuffer$$anon$1()));
+  return new $c_scm_Builder$$anon$1(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((b$2) => this.gv($f_sc_IterableOnceOps__toArray__s_reflect_ClassTag__O(b$2, evidence$1)))), ($m_scm_ArrayBuffer$(), new $c_scm_ArrayBuffer$$anon$1()));
 });
-$p.gt = (function(x) {
+$p.gv = (function(x) {
   if ((x === null)) {
     return null;
   }
@@ -16702,10 +16715,10 @@ function $m_sci_ArraySeq$() {
 }
 /** @constructor */
 function $c_sci_HashMapBuilder$$anon$1(hm$1, outer) {
-  this.c5 = 0;
+  this.c6 = 0;
   this.gN = 0;
   this.em = null;
-  this.cq = 0;
+  this.cr = 0;
   this.e2 = null;
   this.gO = null;
   if ((outer === null)) {
@@ -16713,9 +16726,9 @@ function $c_sci_HashMapBuilder$$anon$1(hm$1, outer) {
   }
   $ct_sci_ChampBaseIterator__sci_Node__(this, hm$1.b8);
   while (this.n()) {
-    var originalHash = this.em.eN(this.c5);
-    outer.h5(outer.e3, this.em.cy(this.c5), this.em.cl(this.c5), originalHash, $m_sc_Hashing$().cz(originalHash), 0);
-    this.c5 = ((1 + this.c5) | 0);
+    var originalHash = this.em.eN(this.c6);
+    outer.h5(outer.e3, this.em.cz(this.c6), this.em.cm(this.c6), originalHash, $m_sc_Hashing$().cA(originalHash), 0);
+    this.c6 = ((1 + this.c6) | 0);
   }
 }
 $p = $c_sci_HashMapBuilder$$anon$1.prototype = new $h_sci_ChampBaseIterator();
@@ -16744,7 +16757,7 @@ function $isArrayOf_sci_Iterable(obj, depth) {
 /** @constructor */
 function $c_sci_Map$Map2$$anon$1(outer) {
   this.eo = 0;
-  this.fS = null;
+  this.fU = null;
   if ((outer === null)) {
     throw $ct_jl_NullPointerException__(new $c_jl_NullPointerException());
   }
@@ -16756,7 +16769,7 @@ $p.constructor = $c_sci_Map$Map2$$anon$1;
 function $h_sci_Map$Map2$$anon$1() {
 }
 $h_sci_Map$Map2$$anon$1.prototype = $p;
-$p.cT = (function(k, v) {
+$p.cU = (function(k, v) {
   return $ct_T2__O__O__(new $c_T2(), k, v);
 });
 var $d_sci_Map$Map2$$anon$1 = new $TypeData().i($c_sci_Map$Map2$$anon$1, "scala.collection.immutable.Map$Map2$$anon$1", ({
@@ -16770,7 +16783,7 @@ var $d_sci_Map$Map2$$anon$1 = new $TypeData().i($c_sci_Map$Map2$$anon$1, "scala.
 /** @constructor */
 function $c_sci_Map$Map2$$anon$3(outer) {
   this.eo = 0;
-  this.fS = null;
+  this.fU = null;
   if ((outer === null)) {
     throw $ct_jl_NullPointerException__(new $c_jl_NullPointerException());
   }
@@ -16782,7 +16795,7 @@ $p.constructor = $c_sci_Map$Map2$$anon$3;
 function $h_sci_Map$Map2$$anon$3() {
 }
 $h_sci_Map$Map2$$anon$3.prototype = $p;
-$p.cT = (function(k, v) {
+$p.cU = (function(k, v) {
   return v;
 });
 var $d_sci_Map$Map2$$anon$3 = new $TypeData().i($c_sci_Map$Map2$$anon$3, "scala.collection.immutable.Map$Map2$$anon$3", ({
@@ -16808,7 +16821,7 @@ $p.constructor = $c_sci_Map$Map3$$anon$4;
 function $h_sci_Map$Map3$$anon$4() {
 }
 $h_sci_Map$Map3$$anon$4.prototype = $p;
-$p.cT = (function(k, v) {
+$p.cU = (function(k, v) {
   return $ct_T2__O__O__(new $c_T2(), k, v);
 });
 var $d_sci_Map$Map3$$anon$4 = new $TypeData().i($c_sci_Map$Map3$$anon$4, "scala.collection.immutable.Map$Map3$$anon$4", ({
@@ -16834,7 +16847,7 @@ $p.constructor = $c_sci_Map$Map3$$anon$6;
 function $h_sci_Map$Map3$$anon$6() {
 }
 $h_sci_Map$Map3$$anon$6.prototype = $p;
-$p.cT = (function(k, v) {
+$p.cU = (function(k, v) {
   return v;
 });
 var $d_sci_Map$Map3$$anon$6 = new $TypeData().i($c_sci_Map$Map3$$anon$6, "scala.collection.immutable.Map$Map3$$anon$6", ({
@@ -16848,7 +16861,7 @@ var $d_sci_Map$Map3$$anon$6 = new $TypeData().i($c_sci_Map$Map3$$anon$6, "scala.
 /** @constructor */
 function $c_sci_Map$Map4$$anon$7(outer) {
   this.er = 0;
-  this.dH = null;
+  this.dJ = null;
   if ((outer === null)) {
     throw $ct_jl_NullPointerException__(new $c_jl_NullPointerException());
   }
@@ -16860,7 +16873,7 @@ $p.constructor = $c_sci_Map$Map4$$anon$7;
 function $h_sci_Map$Map4$$anon$7() {
 }
 $h_sci_Map$Map4$$anon$7.prototype = $p;
-$p.cT = (function(k, v) {
+$p.cU = (function(k, v) {
   return $ct_T2__O__O__(new $c_T2(), k, v);
 });
 var $d_sci_Map$Map4$$anon$7 = new $TypeData().i($c_sci_Map$Map4$$anon$7, "scala.collection.immutable.Map$Map4$$anon$7", ({
@@ -16874,7 +16887,7 @@ var $d_sci_Map$Map4$$anon$7 = new $TypeData().i($c_sci_Map$Map4$$anon$7, "scala.
 /** @constructor */
 function $c_sci_Map$Map4$$anon$9(outer) {
   this.er = 0;
-  this.dH = null;
+  this.dJ = null;
   if ((outer === null)) {
     throw $ct_jl_NullPointerException__(new $c_jl_NullPointerException());
   }
@@ -16886,7 +16899,7 @@ $p.constructor = $c_sci_Map$Map4$$anon$9;
 function $h_sci_Map$Map4$$anon$9() {
 }
 $h_sci_Map$Map4$$anon$9.prototype = $p;
-$p.cT = (function(k, v) {
+$p.cU = (function(k, v) {
   return v;
 });
 var $d_sci_Map$Map4$$anon$9 = new $TypeData().i($c_sci_Map$Map4$$anon$9, "scala.collection.immutable.Map$Map4$$anon$9", ({
@@ -16923,7 +16936,7 @@ $p.pO = (function() {
     $m_sc_Iterator$().C.f();
   }
   this.jQ = this.iI.eN(this.f2);
-  this.lP = this.iI.cl(this.f2);
+  this.lP = this.iI.cm(this.f2);
   this.f2 = ((this.f2 - 1) | 0);
   return this;
 });
@@ -16940,10 +16953,10 @@ var $d_sci_MapKeyValueTupleHashIterator = new $TypeData().i($c_sci_MapKeyValueTu
 }));
 /** @constructor */
 function $c_sci_MapKeyValueTupleIterator(rootNode) {
-  this.c5 = 0;
+  this.c6 = 0;
   this.gN = 0;
   this.em = null;
-  this.cq = 0;
+  this.cr = 0;
   this.e2 = null;
   this.gO = null;
   $ct_sci_ChampBaseIterator__sci_Node__(this, rootNode);
@@ -16958,8 +16971,8 @@ $p.pN = (function() {
   if ((!this.n())) {
     $m_sc_Iterator$().C.f();
   }
-  var payload = this.em.kA(this.c5);
-  this.c5 = ((1 + this.c5) | 0);
+  var payload = this.em.kA(this.c6);
+  this.c6 = ((1 + this.c6) | 0);
   return payload;
 });
 $p.f = (function() {
@@ -16975,10 +16988,10 @@ var $d_sci_MapKeyValueTupleIterator = new $TypeData().i($c_sci_MapKeyValueTupleI
 }));
 /** @constructor */
 function $c_sci_MapValueIterator(rootNode) {
-  this.c5 = 0;
+  this.c6 = 0;
   this.gN = 0;
   this.em = null;
-  this.cq = 0;
+  this.cr = 0;
   this.e2 = null;
   this.gO = null;
   $ct_sci_ChampBaseIterator__sci_Node__(this, rootNode);
@@ -16993,8 +17006,8 @@ $p.f = (function() {
   if ((!this.n())) {
     $m_sc_Iterator$().C.f();
   }
-  var value = this.em.cl(this.c5);
-  this.c5 = ((1 + this.c5) | 0);
+  var value = this.em.cm(this.c6);
+  this.c6 = ((1 + this.c6) | 0);
   return value;
 });
 var $d_sci_MapValueIterator = new $TypeData().i($c_sci_MapValueIterator, "scala.collection.immutable.MapValueIterator", ({
@@ -17006,7 +17019,7 @@ var $d_sci_MapValueIterator = new $TypeData().i($c_sci_MapValueIterator, "scala.
   t: 1
 }));
 function $p_sci_NewVectorIterator__advanceSlice__V($thiz) {
-  if (($thiz.cH <= $thiz.bi)) {
+  if (($thiz.cI <= $thiz.bi)) {
     $m_sc_Iterator$().C.f();
   }
   $thiz.f5 = ((1 + $thiz.f5) | 0);
@@ -17015,7 +17028,7 @@ function $p_sci_NewVectorIterator__advanceSlice__V($thiz) {
     $thiz.f5 = ((1 + $thiz.f5) | 0);
     slice = $thiz.jS.dT($thiz.f5);
   }
-  $thiz.hx = $thiz.fV;
+  $thiz.hx = $thiz.fX;
   var count = $thiz.lR;
   var idx = $thiz.f5;
   var c = (((count + ((count >>> 31) | 0)) | 0) >> 1);
@@ -17033,15 +17046,15 @@ function $p_sci_NewVectorIterator__advanceSlice__V($thiz) {
       break;
     }
     case 3: {
-      $thiz.cv = slice;
+      $thiz.cw = slice;
       break;
     }
     case 4: {
-      $thiz.dI = slice;
+      $thiz.dK = slice;
       break;
     }
     case 5: {
-      $thiz.fU = slice;
+      $thiz.fW = slice;
       break;
     }
     case 6: {
@@ -17052,17 +17065,17 @@ function $p_sci_NewVectorIterator__advanceSlice__V($thiz) {
       throw new $c_s_MatchError(x46);
     }
   }
-  $thiz.fV = (($thiz.hx + Math.imul(slice.a.length, (1 << Math.imul(5, (($thiz.f4 - 1) | 0))))) | 0);
-  if (($thiz.fV > $thiz.eu)) {
-    $thiz.fV = $thiz.eu;
+  $thiz.fX = (($thiz.hx + Math.imul(slice.a.length, (1 << Math.imul(5, (($thiz.f4 - 1) | 0))))) | 0);
+  if (($thiz.fX > $thiz.eu)) {
+    $thiz.fX = $thiz.eu;
   }
   if (($thiz.f4 > 1)) {
     $thiz.gS = (((1 << Math.imul(5, $thiz.f4)) - 1) | 0);
   }
 }
 function $p_sci_NewVectorIterator__advance__V($thiz) {
-  var pos = (((($thiz.bi - $thiz.cH) | 0) + $thiz.eu) | 0);
-  if ((pos === $thiz.fV)) {
+  var pos = (((($thiz.bi - $thiz.cI) | 0) + $thiz.eu) | 0);
+  if ((pos === $thiz.fX)) {
     $p_sci_NewVectorIterator__advanceSlice__V($thiz);
   }
   if (($thiz.f4 > 1)) {
@@ -17070,9 +17083,9 @@ function $p_sci_NewVectorIterator__advance__V($thiz) {
     $p_sci_NewVectorIterator__advanceA__I__I__V($thiz, io, ($thiz.gS ^ io));
     $thiz.gS = io;
   }
-  $thiz.cH = (($thiz.cH - $thiz.bi) | 0);
+  $thiz.cI = (($thiz.cI - $thiz.bi) | 0);
   var a = $thiz.bK.a.length;
-  var b = $thiz.cH;
+  var b = $thiz.cI;
   $thiz.et = ((a < b) ? a : b);
   $thiz.bi = 0;
 }
@@ -17080,22 +17093,22 @@ function $p_sci_NewVectorIterator__advanceA__I__I__V($thiz, io, xor) {
   if ((xor < 1024)) {
     $thiz.bK = $thiz.bL.a[(31 & ((io >>> 5) | 0))];
   } else if ((xor < 32768)) {
-    $thiz.bL = $thiz.cv.a[(31 & ((io >>> 10) | 0))];
+    $thiz.bL = $thiz.cw.a[(31 & ((io >>> 10) | 0))];
     $thiz.bK = $thiz.bL.a[0];
   } else if ((xor < 1048576)) {
-    $thiz.cv = $thiz.dI.a[(31 & ((io >>> 15) | 0))];
-    $thiz.bL = $thiz.cv.a[0];
+    $thiz.cw = $thiz.dK.a[(31 & ((io >>> 15) | 0))];
+    $thiz.bL = $thiz.cw.a[0];
     $thiz.bK = $thiz.bL.a[0];
   } else if ((xor < 33554432)) {
-    $thiz.dI = $thiz.fU.a[(31 & ((io >>> 20) | 0))];
-    $thiz.cv = $thiz.dI.a[0];
-    $thiz.bL = $thiz.cv.a[0];
+    $thiz.dK = $thiz.fW.a[(31 & ((io >>> 20) | 0))];
+    $thiz.cw = $thiz.dK.a[0];
+    $thiz.bL = $thiz.cw.a[0];
     $thiz.bK = $thiz.bL.a[0];
   } else {
-    $thiz.fU = $thiz.jR.a[((io >>> 25) | 0)];
-    $thiz.dI = $thiz.fU.a[0];
-    $thiz.cv = $thiz.dI.a[0];
-    $thiz.bL = $thiz.cv.a[0];
+    $thiz.fW = $thiz.jR.a[((io >>> 25) | 0)];
+    $thiz.dK = $thiz.fW.a[0];
+    $thiz.cw = $thiz.dK.a[0];
+    $thiz.bL = $thiz.cw.a[0];
     $thiz.bK = $thiz.bL.a[0];
   }
 }
@@ -17103,22 +17116,22 @@ function $p_sci_NewVectorIterator__setA__I__I__V($thiz, io, xor) {
   if ((xor < 1024)) {
     $thiz.bK = $thiz.bL.a[(31 & ((io >>> 5) | 0))];
   } else if ((xor < 32768)) {
-    $thiz.bL = $thiz.cv.a[(31 & ((io >>> 10) | 0))];
+    $thiz.bL = $thiz.cw.a[(31 & ((io >>> 10) | 0))];
     $thiz.bK = $thiz.bL.a[(31 & ((io >>> 5) | 0))];
   } else if ((xor < 1048576)) {
-    $thiz.cv = $thiz.dI.a[(31 & ((io >>> 15) | 0))];
-    $thiz.bL = $thiz.cv.a[(31 & ((io >>> 10) | 0))];
+    $thiz.cw = $thiz.dK.a[(31 & ((io >>> 15) | 0))];
+    $thiz.bL = $thiz.cw.a[(31 & ((io >>> 10) | 0))];
     $thiz.bK = $thiz.bL.a[(31 & ((io >>> 5) | 0))];
   } else if ((xor < 33554432)) {
-    $thiz.dI = $thiz.fU.a[(31 & ((io >>> 20) | 0))];
-    $thiz.cv = $thiz.dI.a[(31 & ((io >>> 15) | 0))];
-    $thiz.bL = $thiz.cv.a[(31 & ((io >>> 10) | 0))];
+    $thiz.dK = $thiz.fW.a[(31 & ((io >>> 20) | 0))];
+    $thiz.cw = $thiz.dK.a[(31 & ((io >>> 15) | 0))];
+    $thiz.bL = $thiz.cw.a[(31 & ((io >>> 10) | 0))];
     $thiz.bK = $thiz.bL.a[(31 & ((io >>> 5) | 0))];
   } else {
-    $thiz.fU = $thiz.jR.a[((io >>> 25) | 0)];
-    $thiz.dI = $thiz.fU.a[(31 & ((io >>> 20) | 0))];
-    $thiz.cv = $thiz.dI.a[(31 & ((io >>> 15) | 0))];
-    $thiz.bL = $thiz.cv.a[(31 & ((io >>> 10) | 0))];
+    $thiz.fW = $thiz.jR.a[((io >>> 25) | 0)];
+    $thiz.dK = $thiz.fW.a[(31 & ((io >>> 20) | 0))];
+    $thiz.cw = $thiz.dK.a[(31 & ((io >>> 15) | 0))];
+    $thiz.bL = $thiz.cw.a[(31 & ((io >>> 10) | 0))];
     $thiz.bK = $thiz.bL.a[(31 & ((io >>> 5) | 0))];
   }
 }
@@ -17129,18 +17142,18 @@ function $c_sci_NewVectorIterator(v, totalLength, sliceCount) {
   this.lR = 0;
   this.bK = null;
   this.bL = null;
-  this.cv = null;
-  this.dI = null;
-  this.fU = null;
+  this.cw = null;
+  this.dK = null;
+  this.fW = null;
   this.jR = null;
   this.et = 0;
   this.bi = 0;
   this.gS = 0;
-  this.cH = 0;
+  this.cI = 0;
   this.f5 = 0;
   this.f4 = 0;
   this.hx = 0;
-  this.fV = 0;
+  this.fX = 0;
   this.jS = v;
   this.eu = totalLength;
   this.lR = sliceCount;
@@ -17148,11 +17161,11 @@ function $c_sci_NewVectorIterator(v, totalLength, sliceCount) {
   this.et = this.bK.a.length;
   this.bi = 0;
   this.gS = 0;
-  this.cH = this.eu;
+  this.cI = this.eu;
   this.f5 = 0;
   this.f4 = 1;
   this.hx = 0;
-  this.fV = this.et;
+  this.fX = this.et;
 }
 $p = $c_sci_NewVectorIterator.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_sci_NewVectorIterator;
@@ -17161,10 +17174,10 @@ function $h_sci_NewVectorIterator() {
 }
 $h_sci_NewVectorIterator.prototype = $p;
 $p.q = (function() {
-  return ((this.cH - this.bi) | 0);
+  return ((this.cI - this.bi) | 0);
 });
 $p.n = (function() {
-  return (this.cH > this.bi);
+  return (this.cI > this.bi);
 });
 $p.f = (function() {
   if ((this.bi === this.et)) {
@@ -17176,16 +17189,16 @@ $p.f = (function() {
 });
 $p.eL = (function(n) {
   if ((n > 0)) {
-    var oldpos = ((((this.bi - this.cH) | 0) + this.eu) | 0);
+    var oldpos = ((((this.bi - this.cI) | 0) + this.eu) | 0);
     var a = ((oldpos + n) | 0);
     var b = this.eu;
     var newpos = ((a < b) ? a : b);
     if ((newpos === this.eu)) {
       this.bi = 0;
-      this.cH = 0;
+      this.cI = 0;
       this.et = 0;
     } else {
-      while ((newpos >= this.fV)) {
+      while ((newpos >= this.fX)) {
         $p_sci_NewVectorIterator__advanceSlice__V(this);
       }
       var io = ((newpos - this.hx) | 0);
@@ -17195,9 +17208,9 @@ $p.eL = (function(n) {
       }
       this.et = this.bK.a.length;
       this.bi = (31 & io);
-      this.cH = ((this.bi + ((this.eu - newpos) | 0)) | 0);
-      if ((this.et > this.cH)) {
-        this.et = this.cH;
+      this.cI = ((this.bi + ((this.eu - newpos) | 0)) | 0);
+      if ((this.et > this.cI)) {
+        this.et = this.cI;
       }
     }
   }
@@ -17205,7 +17218,7 @@ $p.eL = (function(n) {
 });
 $p.bb = (function(xs, start, len) {
   var xsLen = $m_jl_reflect_Array$().R(xs);
-  var srcLen = ((this.cH - this.bi) | 0);
+  var srcLen = ((this.cI - this.bi) | 0);
   var limit = ((len < srcLen) ? len : srcLen);
   var capacity = ((start < 0) ? xsLen : ((xsLen - start) | 0));
   var total = ((capacity < limit) ? capacity : limit);
@@ -17250,8 +17263,8 @@ function $c_sci_NumericRange$NumericRangeIterator(self, num) {
   this.k0 = self;
   this.hA = num;
   this.gT = (!self.g());
-  this.iK = self.cx;
-  this.jZ = (this.gT ? self.gm() : self.cx);
+  this.iK = self.cy;
+  this.jZ = (this.gT ? self.go() : self.cy);
 }
 $p = $c_sci_NumericRange$NumericRangeIterator.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_sci_NumericRange$NumericRangeIterator;
@@ -17260,7 +17273,7 @@ function $h_sci_NumericRange$NumericRangeIterator() {
 }
 $h_sci_NumericRange$NumericRangeIterator.prototype = $p;
 $p.q = (function() {
-  return (this.gT ? ((1 + this.hA.eT(new $c_s_math_Integral$IntegralOps(this.hA, new $c_s_math_Integral$IntegralOps(this.hA, this.jZ).o9(this.iK)).o8(this.k0.dJ))) | 0) : 0);
+  return (this.gT ? ((1 + this.hA.eT(new $c_s_math_Integral$IntegralOps(this.hA, new $c_s_math_Integral$IntegralOps(this.hA, this.jZ).o9(this.iK)).o8(this.k0.dL))) | 0) : 0);
 });
 $p.n = (function() {
   return this.gT;
@@ -17271,7 +17284,7 @@ $p.f = (function() {
   }
   var value = this.iK;
   this.gT = (!$m_sr_BoxesRunTime$().o(value, this.jZ));
-  this.iK = this.hA.ce(value, this.k0.dJ);
+  this.iK = this.hA.cf(value, this.k0.dL);
   return value;
 });
 var $d_sci_NumericRange$NumericRangeIterator = new $TypeData().i($c_sci_NumericRange$NumericRangeIterator, "scala.collection.immutable.NumericRange$NumericRangeIterator", ({
@@ -17463,7 +17476,7 @@ $p.p = (function() {
 $p.ku = (function(nd) {
   var $x_1 = $m_s_util_hashing_MurmurHash3$();
   var improvedHash = nd.e6;
-  this.ka = $x_1.dB((improvedHash ^ ((improvedHash >>> 16) | 0)), $m_sr_Statics$().u(nd.dp));
+  this.ka = $x_1.dD((improvedHash ^ ((improvedHash >>> 16) | 0)), $m_sr_Statics$().u(nd.dp));
   return this;
 });
 var $d_scm_HashMap$$anon$5 = new $TypeData().i($c_scm_HashMap$$anon$5, "scala.collection.mutable.HashMap$$anon$5", ({
@@ -17520,7 +17533,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -17529,7 +17542,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -17556,7 +17569,7 @@ $p.constructor = $c_s_math_Ordering$$anon$7;
 function $h_s_math_Ordering$$anon$7() {
 }
 $h_s_math_Ordering$$anon$7.prototype = $p;
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -17565,7 +17578,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -17602,7 +17615,7 @@ $p.constructor = $c_s_math_Ordering$Reverse;
 function $h_s_math_Ordering$Reverse() {
 }
 $h_s_math_Ordering$Reverse.prototype = $p;
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   var x$2 = this.d3;
   return ((other === null) ? (x$2 === null) : other.m(x$2));
 });
@@ -17618,8 +17631,8 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return this.d3.bz(y, x);
 });
-$p.cc = (function(x, y) {
-  return this.d3.cc(y, x);
+$p.cd = (function(x, y) {
+  return this.d3.cd(y, x);
 });
 $p.bA = (function(x, y) {
   return this.d3.c0(x, y);
@@ -17676,7 +17689,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -17685,7 +17698,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.oI = (function(x, y) {
@@ -17988,7 +18001,7 @@ var $d_scm_CheckedIndexedSeqView$CheckedIterator = new $TypeData().i($c_scm_Chec
 function $c_scm_CheckedIndexedSeqView$CheckedReverseIterator(self, mutationCount) {
   this.jE = null;
   this.bF = 0;
-  this.fL = 0;
+  this.fN = 0;
   this.m2 = null;
   this.m1 = 0;
   this.m2 = mutationCount;
@@ -18032,7 +18045,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -18041,7 +18054,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -18081,7 +18094,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -18090,7 +18103,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -18130,7 +18143,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -18139,7 +18152,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -18179,7 +18192,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -18188,7 +18201,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -18228,7 +18241,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -18237,7 +18250,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -18283,7 +18296,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -18292,7 +18305,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -18360,7 +18373,7 @@ function $p_sc_StrictOptimizedLinearSeqOps__loop$2__I__sc_LinearSeq__sc_LinearSe
   }
 }
 function $f_sc_StrictOptimizedMapOps__map__F1__sc_IterableOps($thiz, f) {
-  var b = $thiz.gn().X();
+  var b = $thiz.gp().X();
   var it = $thiz.d();
   while (it.n()) {
     b.aa(f.l(it.f()));
@@ -18489,7 +18502,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -18498,7 +18511,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering$CachedReverse__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -19364,7 +19377,7 @@ $p.e9 = (function(b, start, sep, end) {
 $p.w = (function() {
   return this.d().f();
 });
-$p.gi = (function(suffix) {
+$p.gk = (function(suffix) {
   return $f_sc_IterableOps__concat__sc_IterableOnce__O(this, suffix);
 });
 $p.c2 = (function() {
@@ -19373,7 +19386,7 @@ $p.c2 = (function() {
 $p.bs = (function(len) {
   return $f_sc_IterableOps__sizeCompare__I__I(this, len);
 });
-$p.go = (function() {
+$p.gq = (function() {
   return $m_sc_View$().X();
 });
 $p.bX = (function() {
@@ -19398,7 +19411,7 @@ $p.jl = (function() {
       var arr = new $ac_O(len);
       this.hr.bb(arr, 0, 2147483647);
       $m_ju_Arrays$().h4(arr, this.gL);
-      var res = $m_sci_ArraySeq$().gt(arr);
+      var res = $m_sci_ArraySeq$().gv(arr);
     }
     this.jL = true;
     this.hr = null;
@@ -19430,7 +19443,7 @@ $p.kX = (function(ord1) {
   if (((ord1 === null) ? (x$2 === null) : ord1.m(x$2))) {
     return this;
   } else {
-    return (ord1.cd(this.gL) ? new $c_sc_SeqView$Sorted$ReverseSorted(this) : $ct_sc_SeqView$Sorted__sc_SeqOps__I__s_math_Ordering__(new $c_sc_SeqView$Sorted(), this.nb(), this.dW, ord1));
+    return (ord1.ce(this.gL) ? new $c_sc_SeqView$Sorted$ReverseSorted(this) : $ct_sc_SeqView$Sorted__sc_SeqOps__I__s_math_Ordering__(new $c_sc_SeqView$Sorted(), this.nb(), this.dW, ord1));
   }
 });
 $p.bR = (function(ord) {
@@ -19450,7 +19463,7 @@ var $d_sc_SeqView$Sorted = new $TypeData().i($c_sc_SeqView$Sorted, "scala.collec
 }));
 function $p_sc_SeqView$Sorted$ReverseSorted___reversed__sc_SeqView$Reverse($thiz) {
   if ((!$thiz.lI)) {
-    $thiz.lH = $ct_sc_SeqView$Reverse__sc_SeqOps__(new $c_sc_SeqView$Reverse(), $thiz.dF.jl());
+    $thiz.lH = $ct_sc_SeqView$Reverse__sc_SeqOps__(new $c_sc_SeqView$Reverse(), $thiz.dH.jl());
     $thiz.lI = true;
   }
   return $thiz.lH;
@@ -19459,11 +19472,11 @@ function $p_sc_SeqView$Sorted$ReverseSorted___reversed__sc_SeqView$Reverse($thiz
 function $c_sc_SeqView$Sorted$ReverseSorted(outer) {
   this.lH = null;
   this.lI = false;
-  this.dF = null;
+  this.dH = null;
   if ((outer === null)) {
     throw $ct_jl_NullPointerException__(new $c_jl_NullPointerException());
   }
-  this.dF = outer;
+  this.dH = outer;
 }
 $p = $c_sc_SeqView$Sorted$ReverseSorted.prototype = new $h_O();
 $p.constructor = $c_sc_SeqView$Sorted$ReverseSorted;
@@ -19486,16 +19499,16 @@ $p.e9 = (function(b, start, sep, end) {
 $p.w = (function() {
   return this.d().f();
 });
-$p.gi = (function(suffix) {
+$p.gk = (function(suffix) {
   return $f_sc_IterableOps__concat__sc_IterableOnce__O(this, suffix);
 });
 $p.c2 = (function() {
-  return this.dF.d();
+  return this.dH.d();
 });
 $p.bs = (function(len) {
   return $f_sc_IterableOps__sizeCompare__I__I(this, len);
 });
-$p.go = (function() {
+$p.gq = (function() {
   return $m_sc_View$().X();
 });
 $p.bX = (function() {
@@ -19511,23 +19524,23 @@ $p.s = (function(i) {
   return $p_sc_SeqView$Sorted$ReverseSorted___reversed__sc_SeqView$Reverse(this).s(i);
 });
 $p.k = (function() {
-  return this.dF.dW;
+  return this.dH.dW;
 });
 $p.d = (function() {
   return $m_sc_Iterator$().C.eK(new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => $p_sc_SeqView$Sorted$ReverseSorted___reversed__sc_SeqView$Reverse(this).d())));
 });
 $p.q = (function() {
-  return this.dF.dW;
+  return this.dH.dW;
 });
 $p.g = (function() {
-  return (this.dF.dW === 0);
+  return (this.dH.dW === 0);
 });
 $p.kX = (function(ord1) {
-  var x$2 = this.dF.gL;
+  var x$2 = this.dH.gL;
   if (((ord1 === null) ? (x$2 === null) : ord1.m(x$2))) {
-    return this.dF;
+    return this.dH;
   } else {
-    return (ord1.cd(this.dF.gL) ? this : $ct_sc_SeqView$Sorted__sc_SeqOps__I__s_math_Ordering__(new $c_sc_SeqView$Sorted(), this.dF.nb(), this.dF.dW, ord1));
+    return (ord1.ce(this.dH.gL) ? this : $ct_sc_SeqView$Sorted__sc_SeqOps__I__s_math_Ordering__(new $c_sc_SeqView$Sorted(), this.dH.nb(), this.dH.dW, ord1));
   }
 });
 $p.bR = (function(ord) {
@@ -19667,7 +19680,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -19676,16 +19689,16 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
   return (((x | 0) - (y | 0)) | 0);
 });
-$p.ce = (function(x, y) {
+$p.cf = (function(x, y) {
   return $f_s_math_Numeric$ByteIsIntegral__plus__B__B__B(this, (x | 0), (y | 0));
 });
-$p.dA = (function(x, y) {
+$p.dC = (function(x, y) {
   return $f_s_math_Numeric$ByteIsIntegral__minus__B__B__B(this, (x | 0), (y | 0));
 });
 $p.eS = (function(x, y) {
@@ -19740,7 +19753,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -19749,16 +19762,16 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
   return (($uC(x) - $uC(y)) | 0);
 });
-$p.ce = (function(x, y) {
+$p.cf = (function(x, y) {
   return $bC($f_s_math_Numeric$CharIsIntegral__plus__C__C__C(this, $uC(x), $uC(y)));
 });
-$p.dA = (function(x, y) {
+$p.dC = (function(x, y) {
   return $bC($f_s_math_Numeric$CharIsIntegral__minus__C__C__C(this, $uC(x), $uC(y)));
 });
 $p.eS = (function(x, y) {
@@ -19813,7 +19826,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -19822,7 +19835,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -19830,10 +19843,10 @@ $p.B = (function(x, y) {
   var y$1 = (y | 0);
   return ((((x$1 > y$1) | 0) - ((x$1 < y$1) | 0)) | 0);
 });
-$p.ce = (function(x, y) {
+$p.cf = (function(x, y) {
   return $f_s_math_Numeric$IntIsIntegral__plus__I__I__I(this, (x | 0), (y | 0));
 });
-$p.dA = (function(x, y) {
+$p.dC = (function(x, y) {
   return $f_s_math_Numeric$IntIsIntegral__minus__I__I__I(this, (x | 0), (y | 0));
 });
 $p.eS = (function(x, y) {
@@ -19889,7 +19902,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -19898,7 +19911,7 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
@@ -19910,12 +19923,12 @@ $p.B = (function(x, y) {
   var y$1_$_hi = $x_2.h;
   return ((x$1_$_hi === y$1_$_hi) ? (((((x$1_$_lo >>> 0) > (y$1_$_lo >>> 0)) | 0) - (((x$1_$_lo >>> 0) < (y$1_$_lo >>> 0)) | 0)) | 0) : ((((x$1_$_hi > y$1_$_hi) | 0) - ((x$1_$_hi < y$1_$_hi) | 0)) | 0));
 });
-$p.ce = (function(x, y) {
+$p.cf = (function(x, y) {
   var $x_2 = $uJ(x);
   var $x_1 = $uJ(y);
   return $f_s_math_Numeric$LongIsIntegral__plus__J__J__J(this, $x_2.l, $x_2.h, $x_1.l, $x_1.h);
 });
-$p.dA = (function(x, y) {
+$p.dC = (function(x, y) {
   var $x_2 = $uJ(x);
   var $x_1 = $uJ(y);
   return $f_s_math_Numeric$LongIsIntegral__minus__J__J__J(this, $x_2.l, $x_2.h, $x_1.l, $x_1.h);
@@ -19980,7 +19993,7 @@ $p.bQ = (function(x, y) {
 $p.bz = (function(x, y) {
   return $f_s_math_Ordering__lt__O__O__Z(this, x, y);
 });
-$p.cc = (function(x, y) {
+$p.cd = (function(x, y) {
   return $f_s_math_Ordering__equiv__O__O__Z(this, x, y);
 });
 $p.bA = (function(x, y) {
@@ -19989,16 +20002,16 @@ $p.bA = (function(x, y) {
 $p.c0 = (function(x, y) {
   return $f_s_math_Ordering__min__O__O__O(this, x, y);
 });
-$p.cd = (function(other) {
+$p.ce = (function(other) {
   return $f_s_math_Ordering__isReverseOf__s_math_Ordering__Z(this, other);
 });
 $p.B = (function(x, y) {
   return (((x | 0) - (y | 0)) | 0);
 });
-$p.ce = (function(x, y) {
+$p.cf = (function(x, y) {
   return $f_s_math_Numeric$ShortIsIntegral__plus__S__S__S(this, (x | 0), (y | 0));
 });
-$p.dA = (function(x, y) {
+$p.dC = (function(x, y) {
   return $f_s_math_Numeric$ShortIsIntegral__minus__S__S__S(this, (x | 0), (y | 0));
 });
 $p.eS = (function(x, y) {
@@ -20038,7 +20051,7 @@ function $m_s_math_Numeric$ShortIsIntegral$() {
 function $f_sr_IntegralProxy__to__O__sci_NumericRange$Inclusive($thiz, end) {
   $m_sci_NumericRange$();
   var $x_1 = $thiz;
-  return new $c_sci_NumericRange$Inclusive($bL($x_1.ge, $x_1.gf), end, $bL(1, 0), $m_s_math_Numeric$LongIsIntegral$());
+  return new $c_sci_NumericRange$Inclusive($bL($x_1.gg, $x_1.gh), end, $bL(1, 0), $m_s_math_Numeric$LongIsIntegral$());
 }
 function $f_sc_Map__equals__O__Z($thiz, o) {
   if (($thiz === o)) {
@@ -20069,10 +20082,10 @@ function $isArrayOf_sc_Map(obj, depth) {
 }
 /** @constructor */
 function $c_sr_RichLong(self_$_lo, self_$_hi) {
-  this.ge = 0;
-  this.gf = 0;
-  this.ge = self_$_lo;
-  this.gf = self_$_hi;
+  this.gg = 0;
+  this.gh = 0;
+  this.gg = self_$_lo;
+  this.gh = self_$_hi;
 }
 $p = $c_sr_RichLong.prototype = new $h_O();
 $p.constructor = $c_sr_RichLong;
@@ -20084,20 +20097,20 @@ $p.t = (function() {
   return $f_s_Proxy__toString__T(this);
 });
 $p.oJ = (function(that) {
-  var x_$_lo = this.ge;
-  var x_$_hi = this.gf;
+  var x_$_lo = this.gg;
+  var x_$_hi = this.gh;
   var $x_1 = $uJ(that);
   var y_$_lo = $x_1.l;
   var y_$_hi = $x_1.h;
   return ((x_$_hi === y_$_hi) ? (((((x_$_lo >>> 0) > (y_$_lo >>> 0)) | 0) - (((x_$_lo >>> 0) < (y_$_lo >>> 0)) | 0)) | 0) : ((((x_$_hi > y_$_hi) | 0) - ((x_$_hi < y_$_hi) | 0)) | 0));
 });
 $p.p = (function() {
-  var this$_$_lo = this.ge;
-  var this$_$_hi = this.gf;
+  var this$_$_lo = this.gg;
+  var this$_$_hi = this.gh;
   return (this$_$_lo ^ this$_$_hi);
 });
 $p.m = (function(x$0) {
-  return $m_sr_RichLong$().p2(this.ge, this.gf, x$0);
+  return $m_sr_RichLong$().p2(this.gg, this.gh, x$0);
 });
 function $isArrayOf_sr_RichLong(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.cB)));
@@ -20124,11 +20137,11 @@ $p.constructor = $c_sc_AbstractSeq;
 function $h_sc_AbstractSeq() {
 }
 $h_sc_AbstractSeq.prototype = $p;
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return $f_sc_IterableOps__concat__sc_IterableOnce__O(this, suffix);
 });
-$p.gi = (function(suffix) {
-  return this.du(suffix);
+$p.gk = (function(suffix) {
+  return this.dw(suffix);
 });
 $p.an = (function() {
   return this.k();
@@ -20172,7 +20185,7 @@ $p.constructor = $c_sc_AbstractSeqView;
 function $h_sc_AbstractSeqView() {
 }
 $h_sc_AbstractSeqView.prototype = $p;
-$p.gi = (function(suffix) {
+$p.gk = (function(suffix) {
   return $f_sc_IterableOps__concat__sc_IterableOnce__O(this, suffix);
 });
 $p.c2 = (function() {
@@ -20274,13 +20287,13 @@ $p.l = (function(key) {
 $p.fz = (function() {
   return new $c_sc_MapOps$$anon$3(this);
 });
-$p.dx = (function(f) {
+$p.dz = (function(f) {
   $f_sc_MapOps__foreachEntry__F2__V(this, f);
 });
 $p.mE = (function(key) {
   return $f_sc_MapOps__default__O__O(this, key);
 });
-$p.gj = (function(key) {
+$p.gl = (function(key) {
   return $f_sc_MapOps__contains__O__Z(this, key);
 });
 $p.n1 = (function(f) {
@@ -20302,12 +20315,12 @@ $p.t = (function() {
   return $f_sc_Iterable__toString__T(this);
 });
 function $ct_sc_SeqView$Id__sc_SeqOps__($thiz, underlying) {
-  $thiz.fP = underlying;
+  $thiz.fR = underlying;
   return $thiz;
 }
 /** @constructor */
 function $c_sc_SeqView$Id() {
-  this.fP = null;
+  this.fR = null;
 }
 $p = $c_sc_SeqView$Id.prototype = new $h_sc_AbstractSeqView();
 $p.constructor = $c_sc_SeqView$Id;
@@ -20316,19 +20329,19 @@ function $h_sc_SeqView$Id() {
 }
 $h_sc_SeqView$Id.prototype = $p;
 $p.s = (function(idx) {
-  return this.fP.s(idx);
+  return this.fR.s(idx);
 });
 $p.k = (function() {
-  return this.fP.k();
+  return this.fR.k();
 });
 $p.d = (function() {
-  return this.fP.d();
+  return this.fR.d();
 });
 $p.q = (function() {
-  return this.fP.q();
+  return this.fR.q();
 });
 $p.g = (function() {
-  return this.fP.g();
+  return this.fR.g();
 });
 var $d_sc_SeqView$Id = new $TypeData().i($c_sc_SeqView$Id, "scala.collection.SeqView$Id", ({
   bF: 1,
@@ -20364,7 +20377,7 @@ $p.constructor = $c_sc_SeqView$Map;
 function $h_sc_SeqView$Map() {
 }
 $h_sc_SeqView$Map.prototype = $p;
-$p.gi = (function(suffix) {
+$p.gk = (function(suffix) {
   return $f_sc_IterableOps__concat__sc_IterableOnce__O(this, suffix);
 });
 $p.g = (function() {
@@ -20380,12 +20393,12 @@ $p.bR = (function(ord) {
   return $ct_sc_SeqView$Sorted__sc_SeqOps__s_math_Ordering__(new $c_sc_SeqView$Sorted(), this, ord);
 });
 function $ct_sc_SeqView$Reverse__sc_SeqOps__($thiz, underlying) {
-  $thiz.fQ = underlying;
+  $thiz.fS = underlying;
   return $thiz;
 }
 /** @constructor */
 function $c_sc_SeqView$Reverse() {
-  this.fQ = null;
+  this.fS = null;
 }
 $p = $c_sc_SeqView$Reverse.prototype = new $h_sc_AbstractSeqView();
 $p.constructor = $c_sc_SeqView$Reverse;
@@ -20394,19 +20407,19 @@ function $h_sc_SeqView$Reverse() {
 }
 $h_sc_SeqView$Reverse.prototype = $p;
 $p.s = (function(i) {
-  return this.fQ.s(((((this.k() - 1) | 0) - i) | 0));
+  return this.fS.s(((((this.k() - 1) | 0) - i) | 0));
 });
 $p.k = (function() {
-  return this.fQ.k();
+  return this.fS.k();
 });
 $p.d = (function() {
-  return this.fQ.c2();
+  return this.fS.c2();
 });
 $p.q = (function() {
-  return this.fQ.q();
+  return this.fS.q();
 });
 $p.g = (function() {
-  return this.fQ.g();
+  return this.fS.g();
 });
 var $d_sc_SeqView$Reverse = new $TypeData().i($c_sc_SeqView$Reverse, "scala.collection.SeqView$Reverse", ({
   bG: 1,
@@ -20465,8 +20478,8 @@ function $f_sc_SortedMap__equals__O__Z($thiz, that) {
     return true;
   }
   if ($is_sc_SortedMap(that)) {
-    var x = that.fY;
-    var x$2 = $thiz.fY;
+    var x = that.g0;
+    var x$2 = $thiz.g0;
     if (((x === null) ? (x$2 === null) : x.m(x$2))) {
       if (($thiz.an() === that.an())) {
         var i1 = $thiz.d();
@@ -20475,7 +20488,7 @@ function $f_sc_SortedMap__equals__O__Z($thiz, that) {
         while ((allEqual && i1.n())) {
           var kv1 = i1.f();
           var kv2 = i2.f();
-          allEqual = ($thiz.fY.cc(kv1.J(), kv2.J()) && $m_sr_BoxesRunTime$().o(kv1.D(), kv2.D()));
+          allEqual = ($thiz.g0.cd(kv1.J(), kv2.J()) && $m_sr_BoxesRunTime$().o(kv1.D(), kv2.D()));
         }
         return allEqual;
       } else {
@@ -20493,7 +20506,7 @@ function $isArrayOf_sc_SortedMap(obj, depth) {
 }
 /** @constructor */
 function $c_sc_IndexedSeqView$Id(underlying) {
-  this.fP = null;
+  this.fR = null;
   $ct_sc_SeqView$Id__sc_SeqOps__(this, underlying);
 }
 $p = $c_sc_IndexedSeqView$Id.prototype = new $h_sc_SeqView$Id();
@@ -20595,7 +20608,7 @@ var $d_sc_IndexedSeqView$Map = new $TypeData().i($c_sc_IndexedSeqView$Map, "scal
 }));
 /** @constructor */
 function $c_sc_IndexedSeqView$Reverse(underlying) {
-  this.fQ = null;
+  this.fS = null;
   $ct_sc_SeqView$Reverse__sc_SeqOps__(this, underlying);
 }
 $p = $c_sc_IndexedSeqView$Reverse.prototype = new $h_sc_SeqView$Reverse();
@@ -20936,10 +20949,10 @@ $h_sci_AbstractMap.prototype = $p;
 $p.aN = (function() {
   return $m_sci_Iterable$();
 });
-$p.gs = (function(f) {
+$p.gu = (function(f) {
   return $f_sci_MapOps__transform__F2__sci_MapOps(this, f);
 });
-$p.gn = (function() {
+$p.gp = (function() {
   return $m_sci_Map$();
 });
 function $f_sci_IndexedSeq__canEqual__O__Z($thiz, that) {
@@ -21032,10 +21045,10 @@ $p.g = (function() {
 $p.oA = (function(key) {
   throw new $c_ju_NoSuchElementException(("key not found: " + String(key)));
 });
-$p.gj = (function(key) {
+$p.gl = (function(key) {
   return false;
 });
-$p.ck = (function(key) {
+$p.cl = (function(key) {
   return $m_s_None$();
 });
 $p.fu = (function(key, default$1) {
@@ -21097,8 +21110,8 @@ $p.constructor = $c_sci_Map$WithDefault;
 function $h_sci_Map$WithDefault() {
 }
 $h_sci_Map$WithDefault.prototype = $p;
-$p.ck = (function(key) {
-  return this.f3.ck(key);
+$p.cl = (function(key) {
+  return this.f3.cl(key);
 });
 $p.mE = (function(key) {
   return this.iJ.l(key);
@@ -21112,8 +21125,8 @@ $p.d = (function() {
 $p.g = (function() {
   return this.f3.g();
 });
-$p.gn = (function() {
-  return this.f3.gn();
+$p.gp = (function() {
+  return this.f3.gp();
 });
 $p.q5 = (function(key) {
   return new $c_sci_Map$WithDefault(this.f3.eQ(key), this.iJ);
@@ -21150,9 +21163,9 @@ var $d_sci_Map$WithDefault = new $TypeData().i($c_sci_Map$WithDefault, "scala.co
 }));
 /** @constructor */
 function $c_sci_Map$Map1(key1, value1) {
-  this.cr = null;
+  this.cs = null;
   this.dk = null;
-  this.cr = key1;
+  this.cs = key1;
   this.dk = value1;
 }
 $p = $c_sci_Map$Map1.prototype = new $h_sci_AbstractMap();
@@ -21174,48 +21187,48 @@ $p.g = (function() {
   return false;
 });
 $p.l = (function(key) {
-  if ($m_sr_BoxesRunTime$().o(key, this.cr)) {
+  if ($m_sr_BoxesRunTime$().o(key, this.cs)) {
     return this.dk;
   } else {
     throw new $c_ju_NoSuchElementException(("key not found: " + String(key)));
   }
 });
-$p.gj = (function(key) {
-  return $m_sr_BoxesRunTime$().o(key, this.cr);
+$p.gl = (function(key) {
+  return $m_sr_BoxesRunTime$().o(key, this.cs);
 });
-$p.ck = (function(key) {
-  return ($m_sr_BoxesRunTime$().o(key, this.cr) ? new $c_s_Some(this.dk) : $m_s_None$());
+$p.cl = (function(key) {
+  return ($m_sr_BoxesRunTime$().o(key, this.cs) ? new $c_s_Some(this.dk) : $m_s_None$());
 });
 $p.fu = (function(key, default$1) {
-  return ($m_sr_BoxesRunTime$().o(key, this.cr) ? this.dk : default$1.b6());
+  return ($m_sr_BoxesRunTime$().o(key, this.cs) ? this.dk : default$1.b6());
 });
 $p.d = (function() {
-  return new $c_sc_Iterator$$anon$20($ct_T2__O__O__(new $c_T2(), this.cr, this.dk));
+  return new $c_sc_Iterator$$anon$20($ct_T2__O__O__(new $c_T2(), this.cs, this.dk));
 });
 $p.fz = (function() {
   return new $c_sc_Iterator$$anon$20(this.dk);
 });
-$p.gu = (function(key, value) {
-  return ($m_sr_BoxesRunTime$().o(key, this.cr) ? new $c_sci_Map$Map1(this.cr, value) : new $c_sci_Map$Map2(this.cr, this.dk, key, value));
+$p.gw = (function(key, value) {
+  return ($m_sr_BoxesRunTime$().o(key, this.cs) ? new $c_sci_Map$Map1(this.cs, value) : new $c_sci_Map$Map2(this.cs, this.dk, key, value));
 });
-$p.gq = (function(key) {
-  return ($m_sr_BoxesRunTime$().o(key, this.cr) ? $m_sci_Map$EmptyMap$() : this);
+$p.gs = (function(key) {
+  return ($m_sr_BoxesRunTime$().o(key, this.cs) ? $m_sci_Map$EmptyMap$() : this);
 });
 $p.aX = (function(f) {
-  f.l($ct_T2__O__O__(new $c_T2(), this.cr, this.dk));
+  f.l($ct_T2__O__O__(new $c_T2(), this.cs, this.dk));
 });
 $p.ib = (function(p) {
-  return (!(!p.l($ct_T2__O__O__(new $c_T2(), this.cr, this.dk))));
+  return (!(!p.l($ct_T2__O__O__(new $c_T2(), this.cs, this.dk))));
 });
-$p.gr = (function(f) {
-  var walue1 = f.ah(this.cr, this.dk);
-  return (Object.is(walue1, this.dk) ? this : new $c_sci_Map$Map1(this.cr, walue1));
+$p.gt = (function(f) {
+  var walue1 = f.ah(this.cs, this.dk);
+  return (Object.is(walue1, this.dk) ? this : new $c_sci_Map$Map1(this.cs, walue1));
 });
 $p.p = (function() {
   var a = 0;
   var b = 0;
   var c = 1;
-  var h = $m_s_util_hashing_MurmurHash3$().dB(this.cr, this.dk);
+  var h = $m_s_util_hashing_MurmurHash3$().dD(this.cs, this.dk);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
@@ -21226,13 +21239,13 @@ $p.p = (function() {
   return $m_s_util_hashing_MurmurHash3$().L(h, 1);
 });
 $p.d8 = (function(key, value) {
-  return this.gu(key, value);
+  return this.gw(key, value);
 });
 $p.eQ = (function(key) {
-  return this.gq(key);
+  return this.gs(key);
 });
-$p.gs = (function(f) {
-  return this.gr(f);
+$p.gu = (function(f) {
+  return this.gt(f);
 });
 function $isArrayOf_sci_Map$Map1(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.bX)));
@@ -21261,13 +21274,13 @@ var $d_sci_Map$Map1 = new $TypeData().i($c_sci_Map$Map1, "scala.collection.immut
 }));
 /** @constructor */
 function $c_sci_Map$Map2(key1, value1, key2, value2) {
-  this.c7 = null;
-  this.d0 = null;
   this.c8 = null;
+  this.d0 = null;
+  this.c9 = null;
   this.d1 = null;
-  this.c7 = key1;
+  this.c8 = key1;
   this.d0 = value1;
-  this.c8 = key2;
+  this.c9 = key2;
   this.d1 = value2;
 }
 $p = $c_sci_Map$Map2.prototype = new $h_sci_AbstractMap();
@@ -21289,22 +21302,22 @@ $p.g = (function() {
   return false;
 });
 $p.l = (function(key) {
-  if ($m_sr_BoxesRunTime$().o(key, this.c7)) {
+  if ($m_sr_BoxesRunTime$().o(key, this.c8)) {
     return this.d0;
-  } else if ($m_sr_BoxesRunTime$().o(key, this.c8)) {
+  } else if ($m_sr_BoxesRunTime$().o(key, this.c9)) {
     return this.d1;
   } else {
     throw new $c_ju_NoSuchElementException(("key not found: " + String(key)));
   }
 });
-$p.gj = (function(key) {
-  return ($m_sr_BoxesRunTime$().o(key, this.c7) || $m_sr_BoxesRunTime$().o(key, this.c8));
+$p.gl = (function(key) {
+  return ($m_sr_BoxesRunTime$().o(key, this.c8) || $m_sr_BoxesRunTime$().o(key, this.c9));
 });
-$p.ck = (function(key) {
-  return ($m_sr_BoxesRunTime$().o(key, this.c7) ? new $c_s_Some(this.d0) : ($m_sr_BoxesRunTime$().o(key, this.c8) ? new $c_s_Some(this.d1) : $m_s_None$()));
+$p.cl = (function(key) {
+  return ($m_sr_BoxesRunTime$().o(key, this.c8) ? new $c_s_Some(this.d0) : ($m_sr_BoxesRunTime$().o(key, this.c9) ? new $c_s_Some(this.d1) : $m_s_None$()));
 });
 $p.fu = (function(key, default$1) {
-  return ($m_sr_BoxesRunTime$().o(key, this.c7) ? this.d0 : ($m_sr_BoxesRunTime$().o(key, this.c8) ? this.d1 : default$1.b6()));
+  return ($m_sr_BoxesRunTime$().o(key, this.c8) ? this.d0 : ($m_sr_BoxesRunTime$().o(key, this.c9) ? this.d1 : default$1.b6()));
 });
 $p.d = (function() {
   return new $c_sci_Map$Map2$$anon$1(this);
@@ -21312,33 +21325,33 @@ $p.d = (function() {
 $p.fz = (function() {
   return new $c_sci_Map$Map2$$anon$3(this);
 });
-$p.gu = (function(key, value) {
-  return ($m_sr_BoxesRunTime$().o(key, this.c7) ? new $c_sci_Map$Map2(this.c7, value, this.c8, this.d1) : ($m_sr_BoxesRunTime$().o(key, this.c8) ? new $c_sci_Map$Map2(this.c7, this.d0, this.c8, value) : new $c_sci_Map$Map3(this.c7, this.d0, this.c8, this.d1, key, value)));
+$p.gw = (function(key, value) {
+  return ($m_sr_BoxesRunTime$().o(key, this.c8) ? new $c_sci_Map$Map2(this.c8, value, this.c9, this.d1) : ($m_sr_BoxesRunTime$().o(key, this.c9) ? new $c_sci_Map$Map2(this.c8, this.d0, this.c9, value) : new $c_sci_Map$Map3(this.c8, this.d0, this.c9, this.d1, key, value)));
 });
-$p.gq = (function(key) {
-  return ($m_sr_BoxesRunTime$().o(key, this.c7) ? new $c_sci_Map$Map1(this.c8, this.d1) : ($m_sr_BoxesRunTime$().o(key, this.c8) ? new $c_sci_Map$Map1(this.c7, this.d0) : this));
+$p.gs = (function(key) {
+  return ($m_sr_BoxesRunTime$().o(key, this.c8) ? new $c_sci_Map$Map1(this.c9, this.d1) : ($m_sr_BoxesRunTime$().o(key, this.c9) ? new $c_sci_Map$Map1(this.c8, this.d0) : this));
 });
 $p.aX = (function(f) {
-  f.l($ct_T2__O__O__(new $c_T2(), this.c7, this.d0));
-  f.l($ct_T2__O__O__(new $c_T2(), this.c8, this.d1));
+  f.l($ct_T2__O__O__(new $c_T2(), this.c8, this.d0));
+  f.l($ct_T2__O__O__(new $c_T2(), this.c9, this.d1));
 });
 $p.ib = (function(p) {
-  return ((!(!p.l($ct_T2__O__O__(new $c_T2(), this.c7, this.d0)))) && (!(!p.l($ct_T2__O__O__(new $c_T2(), this.c8, this.d1)))));
+  return ((!(!p.l($ct_T2__O__O__(new $c_T2(), this.c8, this.d0)))) && (!(!p.l($ct_T2__O__O__(new $c_T2(), this.c9, this.d1)))));
 });
-$p.gr = (function(f) {
-  var walue1 = f.ah(this.c7, this.d0);
-  var walue2 = f.ah(this.c8, this.d1);
-  return ((Object.is(walue1, this.d0) && Object.is(walue2, this.d1)) ? this : new $c_sci_Map$Map2(this.c7, walue1, this.c8, walue2));
+$p.gt = (function(f) {
+  var walue1 = f.ah(this.c8, this.d0);
+  var walue2 = f.ah(this.c9, this.d1);
+  return ((Object.is(walue1, this.d0) && Object.is(walue2, this.d1)) ? this : new $c_sci_Map$Map2(this.c8, walue1, this.c9, walue2));
 });
 $p.p = (function() {
   var a = 0;
   var b = 0;
   var c = 1;
-  var h = $m_s_util_hashing_MurmurHash3$().dB(this.c7, this.d0);
+  var h = $m_s_util_hashing_MurmurHash3$().dD(this.c8, this.d0);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
-  h = $m_s_util_hashing_MurmurHash3$().dB(this.c8, this.d1);
+  h = $m_s_util_hashing_MurmurHash3$().dD(this.c9, this.d1);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
@@ -21349,13 +21362,13 @@ $p.p = (function() {
   return $m_s_util_hashing_MurmurHash3$().L(h, 2);
 });
 $p.d8 = (function(key, value) {
-  return this.gu(key, value);
+  return this.gw(key, value);
 });
 $p.eQ = (function(key) {
-  return this.gq(key);
+  return this.gs(key);
 });
-$p.gs = (function(f) {
-  return this.gr(f);
+$p.gu = (function(f) {
+  return this.gt(f);
 });
 function $isArrayOf_sci_Map$Map2(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.bY)));
@@ -21385,17 +21398,17 @@ var $d_sci_Map$Map2 = new $TypeData().i($c_sci_Map$Map2, "scala.collection.immut
 /** @constructor */
 function $c_sci_Map$Map3(key1, value1, key2, value2, key3, value3) {
   this.bH = null;
-  this.cs = null;
-  this.bI = null;
   this.ct = null;
-  this.bJ = null;
+  this.bI = null;
   this.cu = null;
+  this.bJ = null;
+  this.cv = null;
   this.bH = key1;
-  this.cs = value1;
+  this.ct = value1;
   this.bI = key2;
-  this.ct = value2;
+  this.cu = value2;
   this.bJ = key3;
-  this.cu = value3;
+  this.cv = value3;
 }
 $p = $c_sci_Map$Map3.prototype = new $h_sci_AbstractMap();
 $p.constructor = $c_sci_Map$Map3;
@@ -21417,23 +21430,23 @@ $p.g = (function() {
 });
 $p.l = (function(key) {
   if ($m_sr_BoxesRunTime$().o(key, this.bH)) {
-    return this.cs;
-  } else if ($m_sr_BoxesRunTime$().o(key, this.bI)) {
     return this.ct;
-  } else if ($m_sr_BoxesRunTime$().o(key, this.bJ)) {
+  } else if ($m_sr_BoxesRunTime$().o(key, this.bI)) {
     return this.cu;
+  } else if ($m_sr_BoxesRunTime$().o(key, this.bJ)) {
+    return this.cv;
   } else {
     throw new $c_ju_NoSuchElementException(("key not found: " + String(key)));
   }
 });
-$p.gj = (function(key) {
+$p.gl = (function(key) {
   return (($m_sr_BoxesRunTime$().o(key, this.bH) || $m_sr_BoxesRunTime$().o(key, this.bI)) || $m_sr_BoxesRunTime$().o(key, this.bJ));
 });
-$p.ck = (function(key) {
-  return ($m_sr_BoxesRunTime$().o(key, this.bH) ? new $c_s_Some(this.cs) : ($m_sr_BoxesRunTime$().o(key, this.bI) ? new $c_s_Some(this.ct) : ($m_sr_BoxesRunTime$().o(key, this.bJ) ? new $c_s_Some(this.cu) : $m_s_None$())));
+$p.cl = (function(key) {
+  return ($m_sr_BoxesRunTime$().o(key, this.bH) ? new $c_s_Some(this.ct) : ($m_sr_BoxesRunTime$().o(key, this.bI) ? new $c_s_Some(this.cu) : ($m_sr_BoxesRunTime$().o(key, this.bJ) ? new $c_s_Some(this.cv) : $m_s_None$())));
 });
 $p.fu = (function(key, default$1) {
-  return ($m_sr_BoxesRunTime$().o(key, this.bH) ? this.cs : ($m_sr_BoxesRunTime$().o(key, this.bI) ? this.ct : ($m_sr_BoxesRunTime$().o(key, this.bJ) ? this.cu : default$1.b6())));
+  return ($m_sr_BoxesRunTime$().o(key, this.bH) ? this.ct : ($m_sr_BoxesRunTime$().o(key, this.bI) ? this.cu : ($m_sr_BoxesRunTime$().o(key, this.bJ) ? this.cv : default$1.b6())));
 });
 $p.d = (function() {
   return new $c_sci_Map$Map3$$anon$4(this);
@@ -21441,39 +21454,39 @@ $p.d = (function() {
 $p.fz = (function() {
   return new $c_sci_Map$Map3$$anon$6(this);
 });
-$p.gu = (function(key, value) {
-  return ($m_sr_BoxesRunTime$().o(key, this.bH) ? new $c_sci_Map$Map3(this.bH, value, this.bI, this.ct, this.bJ, this.cu) : ($m_sr_BoxesRunTime$().o(key, this.bI) ? new $c_sci_Map$Map3(this.bH, this.cs, this.bI, value, this.bJ, this.cu) : ($m_sr_BoxesRunTime$().o(key, this.bJ) ? new $c_sci_Map$Map3(this.bH, this.cs, this.bI, this.ct, this.bJ, value) : new $c_sci_Map$Map4(this.bH, this.cs, this.bI, this.ct, this.bJ, this.cu, key, value))));
+$p.gw = (function(key, value) {
+  return ($m_sr_BoxesRunTime$().o(key, this.bH) ? new $c_sci_Map$Map3(this.bH, value, this.bI, this.cu, this.bJ, this.cv) : ($m_sr_BoxesRunTime$().o(key, this.bI) ? new $c_sci_Map$Map3(this.bH, this.ct, this.bI, value, this.bJ, this.cv) : ($m_sr_BoxesRunTime$().o(key, this.bJ) ? new $c_sci_Map$Map3(this.bH, this.ct, this.bI, this.cu, this.bJ, value) : new $c_sci_Map$Map4(this.bH, this.ct, this.bI, this.cu, this.bJ, this.cv, key, value))));
 });
-$p.gq = (function(key) {
-  return ($m_sr_BoxesRunTime$().o(key, this.bH) ? new $c_sci_Map$Map2(this.bI, this.ct, this.bJ, this.cu) : ($m_sr_BoxesRunTime$().o(key, this.bI) ? new $c_sci_Map$Map2(this.bH, this.cs, this.bJ, this.cu) : ($m_sr_BoxesRunTime$().o(key, this.bJ) ? new $c_sci_Map$Map2(this.bH, this.cs, this.bI, this.ct) : this)));
+$p.gs = (function(key) {
+  return ($m_sr_BoxesRunTime$().o(key, this.bH) ? new $c_sci_Map$Map2(this.bI, this.cu, this.bJ, this.cv) : ($m_sr_BoxesRunTime$().o(key, this.bI) ? new $c_sci_Map$Map2(this.bH, this.ct, this.bJ, this.cv) : ($m_sr_BoxesRunTime$().o(key, this.bJ) ? new $c_sci_Map$Map2(this.bH, this.ct, this.bI, this.cu) : this)));
 });
 $p.aX = (function(f) {
-  f.l($ct_T2__O__O__(new $c_T2(), this.bH, this.cs));
-  f.l($ct_T2__O__O__(new $c_T2(), this.bI, this.ct));
-  f.l($ct_T2__O__O__(new $c_T2(), this.bJ, this.cu));
+  f.l($ct_T2__O__O__(new $c_T2(), this.bH, this.ct));
+  f.l($ct_T2__O__O__(new $c_T2(), this.bI, this.cu));
+  f.l($ct_T2__O__O__(new $c_T2(), this.bJ, this.cv));
 });
 $p.ib = (function(p) {
-  return (((!(!p.l($ct_T2__O__O__(new $c_T2(), this.bH, this.cs)))) && (!(!p.l($ct_T2__O__O__(new $c_T2(), this.bI, this.ct))))) && (!(!p.l($ct_T2__O__O__(new $c_T2(), this.bJ, this.cu)))));
+  return (((!(!p.l($ct_T2__O__O__(new $c_T2(), this.bH, this.ct)))) && (!(!p.l($ct_T2__O__O__(new $c_T2(), this.bI, this.cu))))) && (!(!p.l($ct_T2__O__O__(new $c_T2(), this.bJ, this.cv)))));
 });
-$p.gr = (function(f) {
-  var walue1 = f.ah(this.bH, this.cs);
-  var walue2 = f.ah(this.bI, this.ct);
-  var walue3 = f.ah(this.bJ, this.cu);
-  return (((Object.is(walue1, this.cs) && Object.is(walue2, this.ct)) && Object.is(walue3, this.cu)) ? this : new $c_sci_Map$Map3(this.bH, walue1, this.bI, walue2, this.bJ, walue3));
+$p.gt = (function(f) {
+  var walue1 = f.ah(this.bH, this.ct);
+  var walue2 = f.ah(this.bI, this.cu);
+  var walue3 = f.ah(this.bJ, this.cv);
+  return (((Object.is(walue1, this.ct) && Object.is(walue2, this.cu)) && Object.is(walue3, this.cv)) ? this : new $c_sci_Map$Map3(this.bH, walue1, this.bI, walue2, this.bJ, walue3));
 });
 $p.p = (function() {
   var a = 0;
   var b = 0;
   var c = 1;
-  var h = $m_s_util_hashing_MurmurHash3$().dB(this.bH, this.cs);
+  var h = $m_s_util_hashing_MurmurHash3$().dD(this.bH, this.ct);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
-  h = $m_s_util_hashing_MurmurHash3$().dB(this.bI, this.ct);
+  h = $m_s_util_hashing_MurmurHash3$().dD(this.bI, this.cu);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
-  h = $m_s_util_hashing_MurmurHash3$().dB(this.bJ, this.cu);
+  h = $m_s_util_hashing_MurmurHash3$().dD(this.bJ, this.cv);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
@@ -21484,13 +21497,13 @@ $p.p = (function() {
   return $m_s_util_hashing_MurmurHash3$().L(h, 3);
 });
 $p.d8 = (function(key, value) {
-  return this.gu(key, value);
+  return this.gw(key, value);
 });
 $p.eQ = (function(key) {
-  return this.gq(key);
+  return this.gs(key);
 });
-$p.gs = (function(f) {
-  return this.gr(f);
+$p.gu = (function(f) {
+  return this.gt(f);
 });
 function $isArrayOf_sci_Map$Map3(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.c0)));
@@ -21567,10 +21580,10 @@ $p.l = (function(key) {
     throw new $c_ju_NoSuchElementException(("key not found: " + String(key)));
   }
 });
-$p.gj = (function(key) {
+$p.gl = (function(key) {
   return ((($m_sr_BoxesRunTime$().o(key, this.be) || $m_sr_BoxesRunTime$().o(key, this.bf)) || $m_sr_BoxesRunTime$().o(key, this.bg)) || $m_sr_BoxesRunTime$().o(key, this.bh));
 });
-$p.ck = (function(key) {
+$p.cl = (function(key) {
   return ($m_sr_BoxesRunTime$().o(key, this.be) ? new $c_s_Some(this.bT) : ($m_sr_BoxesRunTime$().o(key, this.bf) ? new $c_s_Some(this.bU) : ($m_sr_BoxesRunTime$().o(key, this.bg) ? new $c_s_Some(this.bV) : ($m_sr_BoxesRunTime$().o(key, this.bh) ? new $c_s_Some(this.bW) : $m_s_None$()))));
 });
 $p.fu = (function(key, default$1) {
@@ -21582,10 +21595,10 @@ $p.d = (function() {
 $p.fz = (function() {
   return new $c_sci_Map$Map4$$anon$9(this);
 });
-$p.gu = (function(key, value) {
+$p.gw = (function(key, value) {
   return ($m_sr_BoxesRunTime$().o(key, this.be) ? new $c_sci_Map$Map4(this.be, value, this.bf, this.bU, this.bg, this.bV, this.bh, this.bW) : ($m_sr_BoxesRunTime$().o(key, this.bf) ? new $c_sci_Map$Map4(this.be, this.bT, this.bf, value, this.bg, this.bV, this.bh, this.bW) : ($m_sr_BoxesRunTime$().o(key, this.bg) ? new $c_sci_Map$Map4(this.be, this.bT, this.bf, this.bU, this.bg, value, this.bh, this.bW) : ($m_sr_BoxesRunTime$().o(key, this.bh) ? new $c_sci_Map$Map4(this.be, this.bT, this.bf, this.bU, this.bg, this.bV, this.bh, value) : $m_sci_HashMap$().jO.h6(this.be, this.bT).h6(this.bf, this.bU).h6(this.bg, this.bV).h6(this.bh, this.bW).h6(key, value)))));
 });
-$p.gq = (function(key) {
+$p.gs = (function(key) {
   return ($m_sr_BoxesRunTime$().o(key, this.be) ? new $c_sci_Map$Map3(this.bf, this.bU, this.bg, this.bV, this.bh, this.bW) : ($m_sr_BoxesRunTime$().o(key, this.bf) ? new $c_sci_Map$Map3(this.be, this.bT, this.bg, this.bV, this.bh, this.bW) : ($m_sr_BoxesRunTime$().o(key, this.bg) ? new $c_sci_Map$Map3(this.be, this.bT, this.bf, this.bU, this.bh, this.bW) : ($m_sr_BoxesRunTime$().o(key, this.bh) ? new $c_sci_Map$Map3(this.be, this.bT, this.bf, this.bU, this.bg, this.bV) : this))));
 });
 $p.aX = (function(f) {
@@ -21597,7 +21610,7 @@ $p.aX = (function(f) {
 $p.ib = (function(p) {
   return ((((!(!p.l($ct_T2__O__O__(new $c_T2(), this.be, this.bT)))) && (!(!p.l($ct_T2__O__O__(new $c_T2(), this.bf, this.bU))))) && (!(!p.l($ct_T2__O__O__(new $c_T2(), this.bg, this.bV))))) && (!(!p.l($ct_T2__O__O__(new $c_T2(), this.bh, this.bW)))));
 });
-$p.gr = (function(f) {
+$p.gt = (function(f) {
   var walue1 = f.ah(this.be, this.bT);
   var walue2 = f.ah(this.bf, this.bU);
   var walue3 = f.ah(this.bg, this.bV);
@@ -21605,25 +21618,25 @@ $p.gr = (function(f) {
   return ((((Object.is(walue1, this.bT) && Object.is(walue2, this.bU)) && Object.is(walue3, this.bV)) && Object.is(walue4, this.bW)) ? this : new $c_sci_Map$Map4(this.be, walue1, this.bf, walue2, this.bg, walue3, this.bh, walue4));
 });
 $p.oF = (function(builder) {
-  return builder.gh(this.be, this.bT).gh(this.bf, this.bU).gh(this.bg, this.bV).gh(this.bh, this.bW);
+  return builder.gj(this.be, this.bT).gj(this.bf, this.bU).gj(this.bg, this.bV).gj(this.bh, this.bW);
 });
 $p.p = (function() {
   var a = 0;
   var b = 0;
   var c = 1;
-  var h = $m_s_util_hashing_MurmurHash3$().dB(this.be, this.bT);
+  var h = $m_s_util_hashing_MurmurHash3$().dD(this.be, this.bT);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
-  h = $m_s_util_hashing_MurmurHash3$().dB(this.bf, this.bU);
+  h = $m_s_util_hashing_MurmurHash3$().dD(this.bf, this.bU);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
-  h = $m_s_util_hashing_MurmurHash3$().dB(this.bg, this.bV);
+  h = $m_s_util_hashing_MurmurHash3$().dD(this.bg, this.bV);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
-  h = $m_s_util_hashing_MurmurHash3$().dB(this.bh, this.bW);
+  h = $m_s_util_hashing_MurmurHash3$().dD(this.bh, this.bW);
   a = ((a + h) | 0);
   b = (b ^ h);
   c = Math.imul(c, (1 | h));
@@ -21634,13 +21647,13 @@ $p.p = (function() {
   return $m_s_util_hashing_MurmurHash3$().L(h, 4);
 });
 $p.d8 = (function(key, value) {
-  return this.gu(key, value);
+  return this.gw(key, value);
 });
 $p.eQ = (function(key) {
-  return this.gq(key);
+  return this.gs(key);
 });
-$p.gs = (function(f) {
-  return this.gr(f);
+$p.gu = (function(f) {
+  return this.gt(f);
 });
 function $isArrayOf_sci_Map$Map4(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.c2)));
@@ -21674,18 +21687,18 @@ function $isArrayOf_scm_Map(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.aL)));
 }
 function $ct_sci_LazyList__O__($thiz, lazyState) {
-  $thiz.c6 = ((lazyState === $m_sci_LazyList$EmptyMarker$()) ? null : $m_sci_LazyList$Uninitialized$());
+  $thiz.c7 = ((lazyState === $m_sci_LazyList$EmptyMarker$()) ? null : $m_sci_LazyList$Uninitialized$());
   $thiz.e4 = ((lazyState === $m_sci_LazyList$EmptyMarker$()) ? null : lazyState);
   return $thiz;
 }
 function $ct_sci_LazyList__O__sci_LazyList__($thiz, head, tail) {
   $ct_sci_LazyList__O__($thiz, $m_sci_LazyList$EmptyMarker$());
-  $thiz.c6 = head;
+  $thiz.c7 = head;
   $thiz.e4 = tail;
   return $thiz;
 }
 function $p_sci_LazyList__initState__V($thiz) {
-  if (($thiz.c6 === $m_sci_LazyList$Uninitialized$())) {
+  if (($thiz.c7 === $m_sci_LazyList$Uninitialized$())) {
     if (($thiz.e4 === $m_sci_LazyList$MidEvaluation$())) {
       throw $ct_jl_RuntimeException__T__(new $c_jl_RuntimeException(), "LazyList evaluation depends on its own result (self-reference); see docs for more info");
     }
@@ -21697,12 +21710,12 @@ function $p_sci_LazyList__initState__V($thiz) {
       $thiz.e4 = fun;
     }
     $thiz.e4 = l.e4;
-    $thiz.c6 = l.c6;
+    $thiz.c7 = l.c7;
   }
 }
 function $p_sci_LazyList__evaluated__sci_LazyList($thiz) {
   while (true) {
-    if (($thiz.c6 !== $m_sci_LazyList$Uninitialized$())) {
+    if (($thiz.c7 !== $m_sci_LazyList$Uninitialized$())) {
       return (($thiz.e4 === null) ? $m_sci_LazyList$().ad : $thiz);
     } else {
       $p_sci_LazyList__initState__V($thiz);
@@ -21711,7 +21724,7 @@ function $p_sci_LazyList__evaluated__sci_LazyList($thiz) {
 }
 function $p_sci_LazyList__addStringNoForce__jl_StringBuilder__T__T__T__jl_StringBuilder($thiz, b, start, sep, end) {
   b.v = (("" + b.v) + start);
-  if (($thiz.c6 === $m_sci_LazyList$Uninitialized$())) {
+  if (($thiz.c7 === $m_sci_LazyList$Uninitialized$())) {
     b.v = (b.v + "<not computed>");
   } else if (($p_sci_LazyList__evaluated__sci_LazyList($thiz) !== $m_sci_LazyList$().ad)) {
     var obj = $thiz.w();
@@ -21721,12 +21734,12 @@ function $p_sci_LazyList__addStringNoForce__jl_StringBuilder__T__T__T__jl_String
     if ((cursor !== scout)) {
       cursor = scout;
       var this$1 = scout;
-      if (((this$1.c6 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this$1) !== $m_sci_LazyList$().ad))) {
+      if (((this$1.c7 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this$1) !== $m_sci_LazyList$().ad))) {
         scout = scout.bt();
         while (true) {
           if ((cursor !== scout)) {
             var this$2 = scout;
-            var $x_1 = ((this$2.c6 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this$2) !== $m_sci_LazyList$().ad));
+            var $x_1 = ((this$2.c7 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this$2) !== $m_sci_LazyList$().ad));
           } else {
             var $x_1 = false;
           }
@@ -21738,7 +21751,7 @@ function $p_sci_LazyList__addStringNoForce__jl_StringBuilder__T__T__T__jl_String
             cursor = cursor.bt();
             scout = scout.bt();
             var this$3 = scout;
-            if (((this$3.c6 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this$3) !== $m_sci_LazyList$().ad))) {
+            if (((this$3.c7 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this$3) !== $m_sci_LazyList$().ad))) {
               scout = scout.bt();
             }
           } else {
@@ -21748,7 +21761,7 @@ function $p_sci_LazyList__addStringNoForce__jl_StringBuilder__T__T__T__jl_String
       }
     }
     var this$4 = scout;
-    if ((!((this$4.c6 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this$4) !== $m_sci_LazyList$().ad)))) {
+    if ((!((this$4.c7 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this$4) !== $m_sci_LazyList$().ad)))) {
       while ((cursor !== scout)) {
         var c$1 = cursor;
         b.v = (("" + b.v) + sep);
@@ -21756,7 +21769,7 @@ function $p_sci_LazyList__addStringNoForce__jl_StringBuilder__T__T__T__jl_String
         b.v = (b.v + String(obj$2));
         cursor = cursor.bt();
       }
-      if ((!(cursor.c6 !== $m_sci_LazyList$Uninitialized$()))) {
+      if ((!(cursor.c7 !== $m_sci_LazyList$Uninitialized$()))) {
         b.v = (("" + b.v) + sep);
         b.v = (b.v + "<not computed>");
       }
@@ -21791,7 +21804,7 @@ function $p_sci_LazyList__addStringNoForce__jl_StringBuilder__T__T__T__jl_String
 }
 /** @constructor */
 function $c_sci_LazyList() {
-  this.c6 = null;
+  this.c7 = null;
   this.e4 = null;
 }
 $p = $c_sci_LazyList.prototype = new $h_sci_AbstractSeq();
@@ -21819,13 +21832,13 @@ $p.g = (function() {
   return ($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad);
 });
 $p.q = (function() {
-  return (((this.c6 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) ? 0 : (-1));
+  return (((this.c7 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) ? 0 : (-1));
 });
 $p.w = (function() {
   if (($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) {
     throw new $c_ju_NoSuchElementException("head of empty lazy list");
   } else {
-    return this.c6;
+    return this.c7;
   }
 });
 $p.bt = (function() {
@@ -21858,7 +21871,7 @@ $p.pb = (function() {
   return this;
 });
 $p.d = (function() {
-  return (((this.c6 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) ? $m_sc_Iterator$().C : new $c_sci_LazyList$LazyIterator(this));
+  return (((this.c7 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) ? $m_sc_Iterator$().C : new $c_sci_LazyList$LazyIterator(this));
 });
 $p.aX = (function(f) {
   var \u03b4this$tailLocal1 = this;
@@ -21907,7 +21920,7 @@ $p.n0 = (function(suffix) {
   })));
 });
 $p.ox = (function(suffix) {
-  return (((this.c6 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) ? $m_sci_LazyList$().kx(suffix) : this.n0(new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => suffix))));
+  return (((this.c7 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) ? $m_sci_LazyList$().kx(suffix) : this.n0(new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => suffix))));
 });
 $p.ec = (function(f) {
   if (($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) {
@@ -21923,11 +21936,11 @@ $p.ec = (function(f) {
   }
 });
 $p.oZ = (function(n) {
-  return ((n <= 0) ? this : (((this.c6 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) ? $m_sci_LazyList$().ad : $m_sci_LazyList$().qe(this, n)));
+  return ((n <= 0) ? this : (((this.c7 !== $m_sci_LazyList$Uninitialized$()) && ($p_sci_LazyList__evaluated__sci_LazyList(this) === $m_sci_LazyList$().ad)) ? $m_sci_LazyList$().ad : $m_sci_LazyList$().qe(this, n)));
 });
 $p.e9 = (function(sb, start, sep, end) {
   this.pb();
-  $p_sci_LazyList__addStringNoForce__jl_StringBuilder__T__T__T__jl_StringBuilder(this, sb.cJ, start, sep, end);
+  $p_sci_LazyList__addStringNoForce__jl_StringBuilder__T__T__T__jl_StringBuilder(this, sb.cK, start, sep, end);
   return sb;
 });
 $p.t = (function() {
@@ -21939,7 +21952,7 @@ $p.aN = (function() {
 $p.aG = (function() {
   return this.bt();
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return this.ox(suffix);
 });
 $p.kr = (function(n) {
@@ -22033,7 +22046,7 @@ $p.p = (function() {
 $p.t = (function() {
   return $f_sc_Iterable__toString__T(this);
 });
-$p.gi = (function(suffix) {
+$p.gk = (function(suffix) {
   return $f_sc_StrictOptimizedSeqOps__appendedAll__sc_IterableOnce__O(this, suffix);
 });
 $p.an = (function() {
@@ -22046,7 +22059,7 @@ $p.kW = (function(otherSize) {
 $p.g = (function() {
   return $f_sc_SeqOps__isEmpty__Z(this);
 });
-$p.go = (function() {
+$p.gq = (function() {
   return $m_sjsr_WrappedVarArgs$().X();
 });
 $p.aX = (function(f) {
@@ -22123,7 +22136,7 @@ $p.aY = (function(f) {
 $p.n1 = (function(f) {
   return $f_sc_StrictOptimizedMapOps__map__F1__sc_IterableOps(this, f);
 });
-$p.gn = (function() {
+$p.gp = (function() {
   return $m_sci_HashMap$();
 });
 $p.q = (function() {
@@ -22141,41 +22154,41 @@ $p.d = (function() {
 $p.fz = (function() {
   return (this.g() ? $m_sc_Iterator$().C : new $c_sci_MapValueIterator(this.b8));
 });
-$p.gj = (function(key) {
+$p.gl = (function(key) {
   var keyUnimprovedHash = $m_sr_Statics$().u(key);
-  var keyHash = $m_sc_Hashing$().cz(keyUnimprovedHash);
+  var keyHash = $m_sc_Hashing$().cA(keyUnimprovedHash);
   return this.b8.j8(key, keyUnimprovedHash, keyHash, 0);
 });
 $p.l = (function(key) {
   var keyUnimprovedHash = $m_sr_Statics$().u(key);
-  var keyHash = $m_sc_Hashing$().cz(keyUnimprovedHash);
+  var keyHash = $m_sc_Hashing$().cA(keyUnimprovedHash);
   return this.b8.kl(key, keyUnimprovedHash, keyHash, 0);
 });
-$p.ck = (function(key) {
+$p.cl = (function(key) {
   var keyUnimprovedHash = $m_sr_Statics$().u(key);
-  var keyHash = $m_sc_Hashing$().cz(keyUnimprovedHash);
+  var keyHash = $m_sc_Hashing$().cA(keyUnimprovedHash);
   return this.b8.je(key, keyUnimprovedHash, keyHash, 0);
 });
 $p.fu = (function(key, default$1) {
   var keyUnimprovedHash = $m_sr_Statics$().u(key);
-  var keyHash = $m_sc_Hashing$().cz(keyUnimprovedHash);
+  var keyHash = $m_sc_Hashing$().cA(keyUnimprovedHash);
   return this.b8.kz(key, keyUnimprovedHash, keyHash, 0, default$1);
 });
 $p.h6 = (function(key, value) {
   var keyUnimprovedHash = $m_sr_Statics$().u(key);
-  var newRootNode = this.b8.nu(key, value, keyUnimprovedHash, $m_sc_Hashing$().cz(keyUnimprovedHash), 0, true);
+  var newRootNode = this.b8.nu(key, value, keyUnimprovedHash, $m_sc_Hashing$().cA(keyUnimprovedHash), 0, true);
   return ((newRootNode === this.b8) ? this : new $c_sci_HashMap(newRootNode));
 });
 $p.q4 = (function(key) {
   var keyUnimprovedHash = $m_sr_Statics$().u(key);
-  var newRootNode = this.b8.n6(key, keyUnimprovedHash, $m_sc_Hashing$().cz(keyUnimprovedHash), 0);
+  var newRootNode = this.b8.n6(key, keyUnimprovedHash, $m_sc_Hashing$().cA(keyUnimprovedHash), 0);
   return ((newRootNode === this.b8) ? this : new $c_sci_HashMap(newRootNode));
 });
 $p.aX = (function(f) {
   this.b8.aX(f);
 });
-$p.dx = (function(f) {
-  this.b8.dx(f);
+$p.dz = (function(f) {
+  this.b8.dz(f);
 });
 $p.m = (function(that) {
   if ((that instanceof $c_sci_HashMap)) {
@@ -22214,7 +22227,7 @@ $p.eQ = (function(key) {
 $p.w = (function() {
   return this.d().f();
 });
-$p.gs = (function(f) {
+$p.gu = (function(f) {
   return this.qB(f);
 });
 function $isArrayOf_sci_HashMap(obj, depth) {
@@ -22280,7 +22293,7 @@ $p.bq = (function(elems) {
 });
 $p.bj = (function(size) {
 });
-$p.gn = (function() {
+$p.gp = (function() {
   return $m_scm_Map$();
 });
 $p.aS = (function() {
@@ -22290,23 +22303,23 @@ function $isArrayOf_sci_ListMap(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.eV)));
 }
 function $ct_sci_NumericRange__O__O__O__Z__s_math_Integral__($thiz, start, end, step, isInclusive, num) {
-  $thiz.cx = start;
+  $thiz.cy = start;
   $thiz.f6 = end;
-  $thiz.dJ = step;
+  $thiz.dL = step;
   $thiz.hz = isInclusive;
-  $thiz.cw = num;
+  $thiz.cx = num;
   return $thiz;
 }
 function $p_sci_NumericRange__locationAfterN__I__O($thiz, n) {
-  return new $c_s_math_Integral$IntegralOps($thiz.cw, $thiz.cx).mg(new $c_s_math_Integral$IntegralOps($thiz.cw, $thiz.dJ).oa($thiz.cw.bY(n)));
+  return new $c_s_math_Integral$IntegralOps($thiz.cx, $thiz.cy).mg(new $c_s_math_Integral$IntegralOps($thiz.cx, $thiz.dL).oa($thiz.cx.bY(n)));
 }
 /** @constructor */
 function $c_sci_NumericRange() {
-  this.cx = null;
+  this.cy = null;
   this.f6 = null;
-  this.dJ = null;
+  this.dL = null;
   this.hz = false;
-  this.cw = null;
+  this.cx = null;
   this.jX = 0;
   this.jY = false;
   this.jV = false;
@@ -22348,34 +22361,34 @@ $p.d5 = (function() {
 $p.aY = (function(f) {
   return $f_sc_StrictOptimizedIterableOps__map__F1__O(this, f);
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return $f_sc_StrictOptimizedSeqOps__appendedAll__sc_IterableOnce__O(this, suffix);
 });
 $p.bR = (function(ord) {
   return $f_sc_SeqOps__sorted__s_math_Ordering__O(this, ord);
 });
 $p.d = (function() {
-  return new $c_sci_NumericRange$NumericRangeIterator(this, this.cw);
+  return new $c_sci_NumericRange$NumericRangeIterator(this, this.cx);
 });
 $p.k = (function() {
   if ((!this.jY)) {
-    this.jX = $m_sci_NumericRange$().oW(this.cx, this.f6, this.dJ, this.hz, this.cw);
+    this.jX = $m_sci_NumericRange$().oW(this.cy, this.f6, this.dL, this.hz, this.cx);
     this.jY = true;
   }
   return this.jX;
 });
 $p.g = (function() {
   if ((!this.jW)) {
-    this.jV = ((($f_s_math_Ordering__gt__O__O__Z(this.cw, this.cx, this.f6) && $f_s_math_Ordering__gt__O__O__Z(this.cw, this.dJ, this.cw.bY(0))) || ($f_s_math_Ordering__lt__O__O__Z(this.cw, this.cx, this.f6) && $f_s_math_Ordering__lt__O__O__Z(this.cw, this.dJ, this.cw.bY(0)))) || ($f_s_math_Ordering__equiv__O__O__Z(this.cw, this.cx, this.f6) && (!this.hz)));
+    this.jV = ((($f_s_math_Ordering__gt__O__O__Z(this.cx, this.cy, this.f6) && $f_s_math_Ordering__gt__O__O__Z(this.cx, this.dL, this.cx.bY(0))) || ($f_s_math_Ordering__lt__O__O__Z(this.cx, this.cy, this.f6) && $f_s_math_Ordering__lt__O__O__Z(this.cx, this.dL, this.cx.bY(0)))) || ($f_s_math_Ordering__equiv__O__O__Z(this.cx, this.cy, this.f6) && (!this.hz)));
     this.jW = true;
   }
   return this.jV;
 });
-$p.gm = (function() {
+$p.go = (function() {
   return (this.g() ? $m_sci_Nil$().kD() : $p_sci_NumericRange__locationAfterN__I__O(this, ((this.k() - 1) | 0)));
 });
 $p.w = (function() {
-  return (this.g() ? $m_sci_Nil$().kD() : this.cx);
+  return (this.g() ? $m_sci_Nil$().kD() : this.cy);
 });
 $p.s = (function(idx) {
   if (((idx < 0) || (idx >= this.k()))) {
@@ -22386,10 +22399,10 @@ $p.s = (function(idx) {
 });
 $p.aX = (function(f) {
   var count = 0;
-  var current = this.cx;
+  var current = this.cy;
   while ((count < this.k())) {
     f.l(current);
-    current = new $c_s_math_Integral$IntegralOps(this.cw, current).mg(this.dJ);
+    current = new $c_s_math_Integral$IntegralOps(this.cx, current).mg(this.dL);
     count = ((1 + count) | 0);
   }
 });
@@ -22404,13 +22417,13 @@ $p.i9 = (function() {
   return 2147483647;
 });
 $p.m = (function(other) {
-  return ((other instanceof $c_sci_NumericRange) ? (($f_sci_IndexedSeq__canEqual__O__Z(other, this) && (this.k() === other.k())) && (this.g() || ($m_sr_BoxesRunTime$().o(this.cx, other.cx) && $m_sr_BoxesRunTime$().o(this.gm(), other.gm())))) : $f_sc_Seq__equals__O__Z(this, other));
+  return ((other instanceof $c_sci_NumericRange) ? (($f_sci_IndexedSeq__canEqual__O__Z(other, this) && (this.k() === other.k())) && (this.g() || ($m_sr_BoxesRunTime$().o(this.cy, other.cy) && $m_sr_BoxesRunTime$().o(this.go(), other.go())))) : $f_sc_Seq__equals__O__Z(this, other));
 });
 $p.t = (function() {
   var empty = (this.g() ? "empty " : "");
   var preposition = (this.hz ? "to" : "until");
-  var stepped = ($m_sr_BoxesRunTime$().o(this.dJ, 1) ? "" : (" by " + String(this.dJ)));
-  return (((((((empty + "NumericRange ") + String(this.cx)) + " ") + preposition) + " ") + String(this.f6)) + stepped);
+  var stepped = ($m_sr_BoxesRunTime$().o(this.dL, 1) ? "" : (" by " + String(this.dL)));
+  return (((((((empty + "NumericRange ") + String(this.cy)) + " ") + preposition) + " ") + String(this.f6)) + stepped);
 });
 $p.bX = (function() {
   return "NumericRange";
@@ -22443,7 +22456,7 @@ function $p_sci_ArraySeq__appendedAllArraySeq__sci_ArraySeq__sci_ArraySeq($thiz,
       var destPos = $m_jl_reflect_Array$().R(ax);
       var length$1 = $m_jl_reflect_Array$().R(ay);
       ay.r(0, a, destPos, length$1);
-      return $m_sci_ArraySeq$().gt(a);
+      return $m_sci_ArraySeq$().gv(a);
     } else {
       var ax$2 = $thiz.bu();
       var ay$2 = that.bu();
@@ -22454,7 +22467,7 @@ function $p_sci_ArraySeq__appendedAllArraySeq__sci_ArraySeq__sci_ArraySeq($thiz,
       var destPos$1 = $m_jl_reflect_Array$().R(ax$2);
       var length$3 = $m_jl_reflect_Array$().R(ay$2);
       ay$2.r(0, a$2, destPos$1, length$3);
-      return $m_sci_ArraySeq$().gt(a$2);
+      return $m_sci_ArraySeq$().gv(a$2);
     }
   }
 }
@@ -22487,7 +22500,7 @@ function $p_sci_ArraySeq__genericResult$1__sc_IterableOnce__sci_ArraySeq($thiz, 
       var unboxedElem$1 = ((elem$1 === null) ? $m_scm_ArrayBuilder$().ie($d_O.l()) : elem$1);
       jsElems.push(unboxedElem$1);
     }
-    return $m_sci_ArraySeq$().gt($m_scm_ArrayBuilder$().jm($d_O.l(), jsElems));
+    return $m_sci_ArraySeq$().gv($m_scm_ArrayBuilder$().jm($d_O.l(), jsElems));
   }
 }
 /** @constructor */
@@ -22524,7 +22537,7 @@ $p.ia = (function(that) {
 $p.fx = (function(o) {
   return $f_sci_IndexedSeq__sameElements__sc_IterableOnce__Z(this, o);
 });
-$p.go = (function() {
+$p.gq = (function() {
   return $m_sci_ArraySeq$().ji(this.bc());
 });
 $p.d5 = (function() {
@@ -22537,7 +22550,7 @@ $p.pE = (function(f) {
     a.a[i] = f.l(this.s(i));
     i = ((1 + i) | 0);
   }
-  return $m_sci_ArraySeq$().gt(a);
+  return $m_sci_ArraySeq$().gv(a);
 });
 $p.ow = (function(suffix) {
   if ((suffix instanceof $c_sci_ArraySeq)) {
@@ -22600,7 +22613,7 @@ $p.aN = (function() {
 $p.aY = (function(f) {
   return this.pE(f);
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return this.ow(suffix);
 });
 $p.bR = (function(ord) {
@@ -22611,11 +22624,11 @@ function $isArrayOf_sci_ArraySeq(obj, depth) {
 }
 /** @constructor */
 function $c_sci_NumericRange$Inclusive(start, end, step, num) {
-  this.cx = null;
+  this.cy = null;
   this.f6 = null;
-  this.dJ = null;
+  this.dL = null;
   this.hz = false;
-  this.cw = null;
+  this.cx = null;
   this.jX = 0;
   this.jY = false;
   this.jV = false;
@@ -22710,7 +22723,7 @@ $p.k = (function() {
   return ((this instanceof $c_sci_BigVector) ? this.j : this.c.a.length);
 });
 $p.d = (function() {
-  return ((this === $m_sci_Vector0$()) ? $m_sci_Vector$().lU : new $c_sci_NewVectorIterator(this, this.k(), this.dC()));
+  return ((this === $m_sci_Vector0$()) ? $m_sci_Vector$().lU : new $c_sci_NewVectorIterator(this, this.k(), this.dE()));
 });
 $p.eM = (function(pred, isFlipped) {
   var i = 0;
@@ -22725,7 +22738,7 @@ $p.eM = (function(pred, isFlipped) {
         }
         j = ((1 + j) | 0);
       }
-      var newLen = ((i + $m_jl_Integer$().ca(bitmap)) | 0);
+      var newLen = ((i + $m_jl_Integer$().cb(bitmap)) | 0);
       if ((this instanceof $c_sci_BigVector)) {
         var b = new $c_sci_VectorBuilder();
         var k = 0;
@@ -22783,20 +22796,20 @@ $p.eM = (function(pred, isFlipped) {
 });
 $p.hZ = (function(suffix) {
   var k = suffix.q();
-  return ((k === 0) ? this : ((k < 0) ? $f_sc_StrictOptimizedSeqOps__appendedAll__sc_IterableOnce__O(this, suffix) : this.cO(suffix, k)));
+  return ((k === 0) ? this : ((k < 0) ? $f_sc_StrictOptimizedSeqOps__appendedAll__sc_IterableOnce__O(this, suffix) : this.cP(suffix, k)));
 });
-$p.cO = (function(suffix, k) {
-  if ((k < ((4 + this.dC()) | 0))) {
+$p.cP = (function(suffix, k) {
+  if ((k < ((4 + this.dE()) | 0))) {
     var v = new $c_sr_ObjectRef(this);
     if ($is_sci_Iterable(suffix)) {
       suffix.aX(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((x$3) => {
-        v.eA = v.eA.c9(x$3);
+        v.eA = v.eA.ca(x$3);
       })));
     } else {
       var this$3 = suffix.d();
       while (this$3.n()) {
         var x0 = this$3.f();
-        v.eA = v.eA.c9(x0);
+        v.eA = v.eA.ca(x0);
       }
     }
     return v.eA;
@@ -22804,11 +22817,11 @@ $p.cO = (function(suffix, k) {
     var v$2 = suffix;
     var ri = $ct_sc_IndexedSeqView$IndexedSeqViewReverseIterator__sc_IndexedSeqView__(new $c_sc_IndexedSeqView$IndexedSeqViewReverseIterator(), new $c_sc_IndexedSeqView$Id(this));
     while ((ri.bF > 0)) {
-      v$2 = v$2.gp(ri.f());
+      v$2 = v$2.gr(ri.f());
     }
     return v$2;
   } else {
-    return (((this.k() < ((k - 64) | 0)) && (suffix instanceof $c_sci_Vector)) ? new $c_sci_VectorBuilder().ou(this.k(), suffix).gg(this).gg(suffix).eR() : new $c_sci_VectorBuilder().mX(this).gg(suffix).eR());
+    return (((this.k() < ((k - 64) | 0)) && (suffix instanceof $c_sci_Vector)) ? new $c_sci_VectorBuilder().ou(this.k(), suffix).gi(this).gi(suffix).eR() : new $c_sci_VectorBuilder().mX(this).gi(suffix).eR());
   }
 });
 $p.bX = (function() {
@@ -22831,7 +22844,7 @@ $p.w = (function() {
   }
 });
 $p.aX = (function(f) {
-  var c = this.dC();
+  var c = this.dE();
   var i = 0;
   while ((i < c)) {
     var $x_1 = $m_sci_VectorStatics$();
@@ -22846,7 +22859,7 @@ $p.aX = (function(f) {
 $p.aN = (function() {
   return $m_sci_Vector$();
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return this.hZ(suffix);
 });
 function $isArrayOf_sci_Vector(obj, depth) {
@@ -22883,13 +22896,13 @@ $p.bd = (function() {
 $p.aY = (function(f) {
   return $f_sc_StrictOptimizedIterableOps__map__F1__O(this, f);
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return $f_sc_StrictOptimizedSeqOps__appendedAll__sc_IterableOnce__O(this, suffix);
 });
 $p.d5 = (function() {
   return $m_scm_ArraySeq$().k8;
 });
-$p.go = (function() {
+$p.gq = (function() {
   return $m_scm_ArraySeq$().ji(this.bc());
 });
 $p.bX = (function() {
@@ -23101,8 +23114,8 @@ var $d_sci_ArraySeq$ofByte = new $TypeData().i($c_sci_ArraySeq$ofByte, "scala.co
 }));
 /** @constructor */
 function $c_sci_ArraySeq$ofChar(unsafeArray) {
-  this.dG = null;
-  this.dG = unsafeArray;
+  this.dI = null;
+  this.dI = unsafeArray;
 }
 $p = $c_sci_ArraySeq$ofChar.prototype = new $h_sci_ArraySeq();
 $p.constructor = $c_sci_ArraySeq$ofChar;
@@ -23111,23 +23124,23 @@ function $h_sci_ArraySeq$ofChar() {
 }
 $h_sci_ArraySeq$ofChar.prototype = $p;
 $p.k = (function() {
-  return this.dG.a.length;
+  return this.dI.a.length;
 });
 $p.i1 = (function(i) {
-  return this.dG.a[i];
+  return this.dI.a[i];
 });
 $p.p = (function() {
   var this$1 = $m_s_util_hashing_MurmurHash3$();
-  return this$1.by(this.dG, this$1.b5);
+  return this$1.by(this.dI, this$1.b5);
 });
 $p.m = (function(that) {
-  return ((that instanceof $c_sci_ArraySeq$ofChar) ? $m_ju_Arrays$().mK(this.dG, that.dG) : $f_sc_Seq__equals__O__Z(this, that));
+  return ((that instanceof $c_sci_ArraySeq$ofChar) ? $m_ju_Arrays$().mK(this.dI, that.dI) : $f_sc_Seq__equals__O__Z(this, that));
 });
 $p.bC = (function(ord) {
-  if ((this.dG.a.length <= 1)) {
+  if ((this.dI.a.length <= 1)) {
     return this;
   } else if ((ord === ($m_s_math_Ordering$(), $m_s_math_Ordering$Char$()))) {
-    var this$1 = this.dG;
+    var this$1 = this.dI;
     var a = this$1.i();
     $m_ju_Arrays$().nh(a);
     return new $c_sci_ArraySeq$ofChar(a);
@@ -23136,13 +23149,13 @@ $p.bC = (function(ord) {
   }
 });
 $p.d = (function() {
-  return new $c_sc_ArrayOps$ArrayIterator(this.dG);
+  return new $c_sc_ArrayOps$ArrayIterator(this.dI);
 });
 $p.e9 = (function(sb, start, sep, end) {
-  return new $c_scm_ArraySeq$ofChar(this.dG).e9(sb, start, sep, end);
+  return new $c_scm_ArraySeq$ofChar(this.dI).e9(sb, start, sep, end);
 });
 $p.bu = (function() {
-  return this.dG;
+  return this.dI;
 });
 $p.bc = (function() {
   return $m_s_reflect_ManifestFactory$CharManifest$();
@@ -23708,8 +23721,8 @@ var $d_sci_ArraySeq$ofShort = new $TypeData().i($c_sci_ArraySeq$ofShort, "scala.
 }));
 /** @constructor */
 function $c_sci_ArraySeq$ofUnit(unsafeArray) {
-  this.fR = null;
-  this.fR = unsafeArray;
+  this.fT = null;
+  this.fT = unsafeArray;
 }
 $p = $c_sci_ArraySeq$ofUnit.prototype = new $h_sci_ArraySeq();
 $p.constructor = $c_sci_ArraySeq$ofUnit;
@@ -23718,22 +23731,22 @@ function $h_sci_ArraySeq$ofUnit() {
 }
 $h_sci_ArraySeq$ofUnit.prototype = $p;
 $p.k = (function() {
-  return this.fR.a.length;
+  return this.fT.a.length;
 });
 $p.i7 = (function(i) {
 });
 $p.p = (function() {
   var this$1 = $m_s_util_hashing_MurmurHash3$();
-  return this$1.by(this.fR, this$1.b5);
+  return this$1.by(this.fT, this$1.b5);
 });
 $p.m = (function(that) {
-  return ((that instanceof $c_sci_ArraySeq$ofUnit) ? (this.fR.a.length === that.fR.a.length) : $f_sc_Seq__equals__O__Z(this, that));
+  return ((that instanceof $c_sci_ArraySeq$ofUnit) ? (this.fT.a.length === that.fT.a.length) : $f_sc_Seq__equals__O__Z(this, that));
 });
 $p.d = (function() {
-  return new $c_sc_ArrayOps$ArrayIterator(this.fR);
+  return new $c_sc_ArrayOps$ArrayIterator(this.fT);
 });
 $p.bu = (function() {
-  return this.fR;
+  return this.fT;
 });
 $p.bc = (function() {
   return $m_s_reflect_ManifestFactory$UnitManifest$();
@@ -23948,7 +23961,7 @@ $p.k = (function() {
 $p.bs = (function(len) {
   return ((len < 0) ? 1 : $p_sci_List__loop$2__I__I__sci_List__I(this, len, 0, this));
 });
-$p.gm = (function() {
+$p.go = (function() {
   if (this.g()) {
     throw new $c_ju_NoSuchElementException("List.last");
   } else {
@@ -23970,7 +23983,7 @@ $p.m = (function(o) {
 $p.aN = (function() {
   return $m_sci_List$();
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return this.mn(suffix);
 });
 $p.aY = (function(f) {
@@ -24036,7 +24049,7 @@ $p.s = (function(n) {
     curr = curr.aG();
   }
   if ((index === n)) {
-    return ((!curr.g()) ? curr.w() : ((!this.bv.g()) ? this.bv.gm() : $p_sci_Queue__indexOutOfRange$1__I__E(this, n)));
+    return ((!curr.g()) ? curr.w() : ((!this.bv.g()) ? this.bv.go() : $p_sci_Queue__indexOutOfRange$1__I__E(this, n)));
   } else {
     var indexFromBack = ((n - index) | 0);
     var inLength = this.bv.k();
@@ -24053,7 +24066,7 @@ $p.w = (function() {
   if ((!this.d2.g())) {
     return this.d2.w();
   } else if ((!this.bv.g())) {
-    return this.bv.gm();
+    return this.bv.go();
   } else {
     throw new $c_ju_NoSuchElementException("head on empty queue");
   }
@@ -24103,7 +24116,7 @@ $p.l = (function(v1) {
 $p.aG = (function() {
   return this.no();
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return this.mo(suffix);
 });
 $p.kr = (function(n) {
@@ -24321,7 +24334,7 @@ $p.d = (function() {
   return new $c_sc_ArrayOps$ArrayIterator(this.dl);
 });
 $p.e9 = (function(sb, start, sep, end) {
-  var jsb = sb.cJ;
+  var jsb = sb.cK;
   if ((start.length !== 0)) {
     jsb.v = (("" + jsb.v) + start);
   }
@@ -24850,8 +24863,8 @@ var $d_scm_ArraySeq$ofShort = new $TypeData().i($c_scm_ArraySeq$ofShort, "scala.
 }));
 /** @constructor */
 function $c_scm_ArraySeq$ofUnit(array) {
-  this.fX = null;
-  this.fX = array;
+  this.fZ = null;
+  this.fZ = array;
 }
 $p = $c_scm_ArraySeq$ofUnit.prototype = new $h_scm_ArraySeq();
 $p.constructor = $c_scm_ArraySeq$ofUnit;
@@ -24860,22 +24873,22 @@ function $h_scm_ArraySeq$ofUnit() {
 }
 $h_scm_ArraySeq$ofUnit.prototype = $p;
 $p.k = (function() {
-  return this.fX.a.length;
+  return this.fZ.a.length;
 });
 $p.i7 = (function(index) {
 });
 $p.p = (function() {
   var this$1 = $m_s_util_hashing_MurmurHash3$();
-  return this$1.by(this.fX, this$1.b5);
+  return this$1.by(this.fZ, this$1.b5);
 });
 $p.m = (function(that) {
-  return ((that instanceof $c_scm_ArraySeq$ofUnit) ? (this.fX.a.length === that.fX.a.length) : $c_scm_ArraySeq.prototype.m.call(this, that));
+  return ((that instanceof $c_scm_ArraySeq$ofUnit) ? (this.fZ.a.length === that.fZ.a.length) : $c_scm_ArraySeq.prototype.m.call(this, that));
 });
 $p.d = (function() {
-  return new $c_sc_ArrayOps$ArrayIterator(this.fX);
+  return new $c_sc_ArrayOps$ArrayIterator(this.fZ);
 });
 $p.d4 = (function() {
-  return this.fX;
+  return this.fZ;
 });
 $p.bc = (function() {
   return $m_s_reflect_ManifestFactory$UnitManifest$();
@@ -24922,7 +24935,7 @@ function $ct_scm_HashMap__I__D__($thiz, initialCapacity, loadFactor) {
   $thiz.k9 = loadFactor;
   $thiz.aK = new ($d_scm_HashMap$Node.r().C)($p_scm_HashMap__tableSizeFor__I__I($thiz, initialCapacity));
   $thiz.iL = $p_scm_HashMap__newThreshold__I__I($thiz, $thiz.aK.a.length);
-  $thiz.dL = 0;
+  $thiz.dN = 0;
   return $thiz;
 }
 function $ct_scm_HashMap__($thiz) {
@@ -24930,13 +24943,13 @@ function $ct_scm_HashMap__($thiz) {
   return $thiz;
 }
 function $p_scm_HashMap__put0__O__O__I__Z__s_Some($thiz, key, value, hash, getOld) {
-  if ((((1 + $thiz.dL) | 0) >= $thiz.iL)) {
+  if ((((1 + $thiz.dN) | 0) >= $thiz.iL)) {
     $p_scm_HashMap__growTable__I__V($thiz, ($thiz.aK.a.length << 1));
   }
   return $p_scm_HashMap__put0__O__O__Z__I__I__s_Some($thiz, key, value, getOld, hash, (hash & (($thiz.aK.a.length - 1) | 0)));
 }
 function $p_scm_HashMap__put0__O__O__Z__s_Some($thiz, key, value, getOld) {
-  if ((((1 + $thiz.dL) | 0) >= $thiz.iL)) {
+  if ((((1 + $thiz.dN) | 0) >= $thiz.iL)) {
     $p_scm_HashMap__growTable__I__V($thiz, ($thiz.aK.a.length << 1));
   }
   var originalHash = $m_sr_Statics$().u(key);
@@ -24970,7 +24983,7 @@ function $p_scm_HashMap__put0__O__O__Z__I__I__s_Some($thiz, key, value, getOld, 
       this$6.bn = n$1;
     }
   }
-  $thiz.dL = ((1 + $thiz.dL) | 0);
+  $thiz.dN = ((1 + $thiz.dN) | 0);
   return null;
 }
 function $p_scm_HashMap__growTable__I__V($thiz, newlen) {
@@ -24979,7 +24992,7 @@ function $p_scm_HashMap__growTable__I__V($thiz, newlen) {
   }
   var oldlen = $thiz.aK.a.length;
   $thiz.iL = $p_scm_HashMap__newThreshold__I__I($thiz, newlen);
-  if (($thiz.dL === 0)) {
+  if (($thiz.dN === 0)) {
     $thiz.aK = new ($d_scm_HashMap$Node.r().C)(newlen);
   } else {
     $thiz.aK = $m_ju_Arrays$().ab($thiz.aK, newlen);
@@ -25041,7 +25054,7 @@ function $c_scm_HashMap() {
   this.k9 = 0.0;
   this.aK = null;
   this.iL = 0;
-  this.dL = 0;
+  this.dN = 0;
 }
 $p = $c_scm_HashMap.prototype = new $h_scm_AbstractMap();
 $p.constructor = $c_scm_HashMap;
@@ -25053,7 +25066,7 @@ $p.aY = (function(f) {
   return $f_sc_StrictOptimizedIterableOps__map__F1__O(this, f);
 });
 $p.an = (function() {
-  return this.dL;
+  return this.dN;
 });
 $p.bj = (function(size) {
   var target = $p_scm_HashMap__tableSizeFor__I__I(this, $doubleToInt((((1 + size) | 0) / this.k9)));
@@ -25085,19 +25098,19 @@ $p.mj = (function(xs) {
     }
     return this;
   } else {
-    return ($is_scm_Map(xs) ? (xs.dx(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((key$2, value$2) => {
+    return ($is_scm_Map(xs) ? (xs.dz(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((key$2, value$2) => {
       var originalHash = $m_sr_Statics$().u(key$2);
       return $p_scm_HashMap__put0__O__O__I__Z__s_Some(this, key$2, value$2, (originalHash ^ ((originalHash >>> 16) | 0)), false);
     }))), this) : $f_scm_Growable__addAll__sc_IterableOnce__scm_Growable(this, xs));
   }
 });
 $p.d = (function() {
-  return ((this.dL === 0) ? $m_sc_Iterator$().C : new $c_scm_HashMap$$anon$1(this));
+  return ((this.dN === 0) ? $m_sc_Iterator$().C : new $c_scm_HashMap$$anon$1(this));
 });
 $p.n3 = (function() {
-  return ((this.dL === 0) ? $m_sc_Iterator$().C : new $c_scm_HashMap$$anon$4(this));
+  return ((this.dN === 0) ? $m_sc_Iterator$().C : new $c_scm_HashMap$$anon$4(this));
 });
-$p.ck = (function(key) {
+$p.cl = (function(key) {
   var originalHash = $m_sr_Statics$().u(key);
   var hash = (originalHash ^ ((originalHash >>> 16) | 0));
   matchResult1: {
@@ -25154,23 +25167,23 @@ $p.os = (function(elem) {
   return this;
 });
 $p.q = (function() {
-  return this.dL;
+  return this.dN;
 });
 $p.g = (function() {
-  return (this.dL === 0);
+  return (this.dN === 0);
 });
-$p.dx = (function(f) {
+$p.dz = (function(f) {
   var len = this.aK.a.length;
   var i = 0;
   while ((i < len)) {
     var n = this.aK.a[i];
     if ((n !== null)) {
-      n.dx(f);
+      n.dz(f);
     }
     i = ((1 + i) | 0);
   }
 });
-$p.gn = (function() {
+$p.gp = (function() {
   return $m_scm_HashMap$();
 });
 $p.bd = (function() {
@@ -25241,7 +25254,7 @@ function $h_sci_BigVector() {
 }
 $h_sci_BigVector.prototype = $p;
 $p.mR = (function(f) {
-  var c = this.dC();
+  var c = this.dE();
   var i = 1;
   while ((i < c)) {
     var $x_1 = $m_sci_VectorStatics$();
@@ -25333,7 +25346,7 @@ $p.fy = (function(index, elem) {
     throw this.br(index);
   }
 });
-$p.c9 = (function(elem) {
+$p.ca = (function(elem) {
   if ((this.c.a.length < 32)) {
     return new $c_sci_Vector1($m_sci_VectorStatics$().gY(this.c, elem));
   } else {
@@ -25344,7 +25357,7 @@ $p.c9 = (function(elem) {
     return new $c_sci_Vector2($x_2, 32, $x_1, a, 33);
   }
 });
-$p.gp = (function(elem) {
+$p.gr = (function(elem) {
   var len1 = this.c.a.length;
   if ((len1 < 32)) {
     return new $c_sci_Vector1($m_sci_VectorStatics$().gZ(elem, this.c));
@@ -25355,17 +25368,17 @@ $p.gp = (function(elem) {
   }
 });
 $p.aO = (function(f) {
-  return new $c_sci_Vector1($m_sci_VectorStatics$().dz(this.c, f));
+  return new $c_sci_Vector1($m_sci_VectorStatics$().dB(this.c, f));
 });
-$p.dC = (function() {
+$p.dE = (function() {
   return 1;
 });
 $p.dT = (function(idx) {
   return this.c;
 });
-$p.cO = (function(suffix, k) {
+$p.cP = (function(suffix, k) {
   var data1b = $m_sci_VectorStatics$().gX(this.c, suffix);
-  return ((data1b !== null) ? new $c_sci_Vector1(data1b) : $c_sci_Vector.prototype.cO.call(this, suffix, k));
+  return ((data1b !== null) ? new $c_sci_Vector1(data1b) : $c_sci_Vector.prototype.cP.call(this, suffix, k));
 });
 $p.l = (function(v1) {
   var index = (v1 | 0);
@@ -25376,7 +25389,7 @@ $p.l = (function(v1) {
   }
 });
 $p.ft = (function(elem) {
-  return this.c9(elem);
+  return this.ca(elem);
 });
 $p.aY = (function(f) {
   return this.aO(f);
@@ -25527,7 +25540,7 @@ $p.w = (function() {
 $p.aG = (function() {
   this.qx();
 });
-$p.gm = (function() {
+$p.go = (function() {
   this.pB();
 });
 var $d_sci_Nil$ = new $TypeData().i($c_sci_Nil$, "scala.collection.immutable.Nil$", ({
@@ -25587,12 +25600,12 @@ $p.mp = (function(index) {
 $p.fy = (function(index, elem) {
   throw this.br(index);
 });
-$p.c9 = (function(elem) {
+$p.ca = (function(elem) {
   var a = new $ac_O(1);
   a.a[0] = elem;
   return new $c_sci_Vector1(a);
 });
-$p.gp = (function(elem) {
+$p.gr = (function(elem) {
   var a = new $ac_O(1);
   a.a[0] = elem;
   return new $c_sci_Vector1(a);
@@ -25600,7 +25613,7 @@ $p.gp = (function(elem) {
 $p.aO = (function(f) {
   return this;
 });
-$p.dC = (function() {
+$p.dE = (function() {
   return 0;
 });
 $p.dT = (function(idx) {
@@ -25609,8 +25622,8 @@ $p.dT = (function(idx) {
 $p.m = (function(o) {
   return ((this === o) || ((o instanceof $c_sci_Vector) ? false : $f_sc_Seq__equals__O__Z(this, o)));
 });
-$p.cO = (function(suffix, k) {
-  return $m_sci_Vector$().dy(suffix);
+$p.cP = (function(suffix, k) {
+  return $m_sci_Vector$().dA(suffix);
 });
 $p.br = (function(index) {
   return $ct_jl_IndexOutOfBoundsException__T__(new $c_jl_IndexOutOfBoundsException(), (index + " is out of bounds (empty vector)"));
@@ -25622,7 +25635,7 @@ $p.l = (function(v1) {
   this.mp((v1 | 0));
 });
 $p.ft = (function(elem) {
-  return this.c9(elem);
+  return this.ca(elem);
 });
 $p.aY = (function(f) {
   return this;
@@ -25726,7 +25739,7 @@ $p.fy = (function(index, elem) {
     throw this.br(index);
   }
 });
-$p.c9 = (function(elem) {
+$p.ca = (function(elem) {
   if ((this.h.a.length < 32)) {
     var suffix1$3 = $m_sci_VectorStatics$().gY(this.h, elem);
     var length0$3 = ((1 + this.j) | 0);
@@ -25751,7 +25764,7 @@ $p.c9 = (function(elem) {
     return new $c_sci_Vector3($x_5, $x_4, $x_3, ((960 + $x_2) | 0), $x_1, a$1, a$2, ((1 + this.j) | 0));
   }
 });
-$p.gp = (function(elem) {
+$p.gr = (function(elem) {
   if ((this.bM < 32)) {
     var prefix1$5 = $m_sci_VectorStatics$().gZ(elem, this.c);
     var len1$5 = ((1 + this.bM) | 0);
@@ -25773,12 +25786,12 @@ $p.gp = (function(elem) {
   }
 });
 $p.aO = (function(f) {
-  var prefix1$7 = $m_sci_VectorStatics$().dz(this.c, f);
+  var prefix1$7 = $m_sci_VectorStatics$().dB(this.c, f);
   var data2$7 = $m_sci_VectorStatics$().aP(2, this.bl, f);
-  var suffix1$7 = $m_sci_VectorStatics$().dz(this.h, f);
+  var suffix1$7 = $m_sci_VectorStatics$().dB(this.h, f);
   return new $c_sci_Vector2(prefix1$7, this.bM, data2$7, suffix1$7, this.j);
 });
-$p.dC = (function() {
+$p.dE = (function() {
   return 3;
 });
 $p.dT = (function(idx) {
@@ -25800,13 +25813,13 @@ $p.dT = (function(idx) {
     }
   }
 });
-$p.cO = (function(suffix, k) {
+$p.cP = (function(suffix, k) {
   var suffix1b = $m_sci_VectorStatics$().gX(this.h, suffix);
   if ((suffix1b !== null)) {
     var length0$11 = ((((this.j - this.h.a.length) | 0) + suffix1b.a.length) | 0);
     return new $c_sci_Vector2(this.c, this.bM, this.bl, suffix1b, length0$11);
   } else {
-    return $c_sci_Vector.prototype.cO.call(this, suffix, k);
+    return $c_sci_Vector.prototype.cP.call(this, suffix, k);
   }
 });
 $p.l = (function(v1) {
@@ -25825,7 +25838,7 @@ $p.l = (function(v1) {
   }
 });
 $p.ft = (function(elem) {
-  return this.c9(elem);
+  return this.ca(elem);
 });
 $p.aY = (function(f) {
   return this.aO(f);
@@ -25958,7 +25971,7 @@ $p.fy = (function(index, elem) {
     throw this.br(index);
   }
 });
-$p.c9 = (function(elem) {
+$p.ca = (function(elem) {
   if ((this.h.a.length < 32)) {
     var suffix1$16 = $m_sci_VectorStatics$().gY(this.h, elem);
     var length0$16 = ((1 + this.j) | 0);
@@ -25982,7 +25995,7 @@ $p.c9 = (function(elem) {
     var $x_5 = this.b9;
     var $x_4 = this.aT;
     var $x_3 = this.b9;
-    var $x_2 = $m_sci_VectorStatics$().dK;
+    var $x_2 = $m_sci_VectorStatics$().dM;
     var x = $m_sci_VectorStatics$().F(this.b1, this.h);
     var a$2 = new ($d_O.r().r().r().C)(1);
     a$2.a[0] = x;
@@ -25992,7 +26005,7 @@ $p.c9 = (function(elem) {
     return new $c_sci_Vector4($x_8, $x_7, $x_6, $x_5, $x_4, ((30720 + $x_3) | 0), $x_2, a$2, $x_1, a$3, ((1 + this.j) | 0));
   }
 });
-$p.gp = (function(elem) {
+$p.gr = (function(elem) {
   if ((this.bw < 32)) {
     var prefix1$18 = $m_sci_VectorStatics$().gZ(elem, this.c);
     var len1$18 = ((1 + this.bw) | 0);
@@ -26021,18 +26034,18 @@ $p.gp = (function(elem) {
     var x = $m_sci_VectorStatics$().z(this.c, this.bx);
     var a$3 = new ($d_O.r().r().r().C)(1);
     a$3.a[0] = x;
-    return new $c_sci_Vector4(a$2, 1, $x_1, 1, a$3, ((1 + this.b9) | 0), $m_sci_VectorStatics$().dK, this.aT, this.b1, this.h, ((1 + this.j) | 0));
+    return new $c_sci_Vector4(a$2, 1, $x_1, 1, a$3, ((1 + this.b9) | 0), $m_sci_VectorStatics$().dM, this.aT, this.b1, this.h, ((1 + this.j) | 0));
   }
 });
 $p.aO = (function(f) {
-  var prefix1$21 = $m_sci_VectorStatics$().dz(this.c, f);
+  var prefix1$21 = $m_sci_VectorStatics$().dB(this.c, f);
   var prefix2$10 = $m_sci_VectorStatics$().aP(2, this.bx, f);
   var data3$11 = $m_sci_VectorStatics$().aP(3, this.aT, f);
   var suffix2$10 = $m_sci_VectorStatics$().aP(2, this.b1, f);
-  var suffix1$22 = $m_sci_VectorStatics$().dz(this.h, f);
+  var suffix1$22 = $m_sci_VectorStatics$().dB(this.h, f);
   return new $c_sci_Vector3(prefix1$21, this.bw, prefix2$10, this.b9, data3$11, suffix2$10, suffix1$22, this.j);
 });
-$p.dC = (function() {
+$p.dE = (function() {
   return 5;
 });
 $p.dT = (function(idx) {
@@ -26062,13 +26075,13 @@ $p.dT = (function(idx) {
     }
   }
 });
-$p.cO = (function(suffix, k) {
+$p.cP = (function(suffix, k) {
   var suffix1b = $m_sci_VectorStatics$().gX(this.h, suffix);
   if ((suffix1b !== null)) {
     var length0$26 = ((((this.j - this.h.a.length) | 0) + suffix1b.a.length) | 0);
     return new $c_sci_Vector3(this.c, this.bw, this.bx, this.b9, this.aT, this.b1, suffix1b, length0$26);
   } else {
-    return $c_sci_Vector.prototype.cO.call(this, suffix, k);
+    return $c_sci_Vector.prototype.cP.call(this, suffix, k);
   }
 });
 $p.l = (function(v1) {
@@ -26091,7 +26104,7 @@ $p.l = (function(v1) {
   }
 });
 $p.ft = (function(elem) {
-  return this.c9(elem);
+  return this.ca(elem);
 });
 $p.aY = (function(f) {
   return this.aO(f);
@@ -26264,7 +26277,7 @@ $p.fy = (function(index, elem) {
     throw this.br(index);
   }
 });
-$p.c9 = (function(elem) {
+$p.ca = (function(elem) {
   if ((this.h.a.length < 32)) {
     var suffix1$33 = $m_sci_VectorStatics$().gY(this.h, elem);
     var length0$33 = ((1 + this.j) | 0);
@@ -26307,7 +26320,7 @@ $p.c9 = (function(elem) {
     return new $c_sci_Vector5($x_11, $x_10, $x_9, $x_8, $x_7, $x_6, $x_5, ((983040 + $x_4) | 0), $x_3, a$3, $x_2, $x_1, a$4, ((1 + this.j) | 0));
   }
 });
-$p.gp = (function(elem) {
+$p.gr = (function(elem) {
   if ((this.ba < 32)) {
     var prefix1$35 = $m_sci_VectorStatics$().gZ(elem, this.c);
     var len1$34 = ((1 + this.ba) | 0);
@@ -26355,16 +26368,16 @@ $p.gp = (function(elem) {
   }
 });
 $p.aO = (function(f) {
-  var prefix1$39 = $m_sci_VectorStatics$().dz(this.c, f);
+  var prefix1$39 = $m_sci_VectorStatics$().dB(this.c, f);
   var prefix2$27 = $m_sci_VectorStatics$().aP(2, this.b3, f);
   var prefix3$14 = $m_sci_VectorStatics$().aP(3, this.b4, f);
   var data4$15 = $m_sci_VectorStatics$().aP(4, this.ap, f);
   var suffix3$14 = $m_sci_VectorStatics$().aP(3, this.ax, f);
   var suffix2$27 = $m_sci_VectorStatics$().aP(2, this.aw, f);
-  var suffix1$41 = $m_sci_VectorStatics$().dz(this.h, f);
+  var suffix1$41 = $m_sci_VectorStatics$().dB(this.h, f);
   return new $c_sci_Vector4(prefix1$39, this.ba, prefix2$27, this.b2, prefix3$14, this.aI, data4$15, suffix3$14, suffix2$27, suffix1$41, this.j);
 });
-$p.dC = (function() {
+$p.dE = (function() {
   return 7;
 });
 $p.dT = (function(idx) {
@@ -26402,13 +26415,13 @@ $p.dT = (function(idx) {
     }
   }
 });
-$p.cO = (function(suffix, k) {
+$p.cP = (function(suffix, k) {
   var suffix1b = $m_sci_VectorStatics$().gX(this.h, suffix);
   if ((suffix1b !== null)) {
     var length0$45 = ((((this.j - this.h.a.length) | 0) + suffix1b.a.length) | 0);
     return new $c_sci_Vector4(this.c, this.ba, this.b3, this.b2, this.b4, this.aI, this.ap, this.ax, this.aw, suffix1b, length0$45);
   } else {
-    return $c_sci_Vector.prototype.cO.call(this, suffix, k);
+    return $c_sci_Vector.prototype.cP.call(this, suffix, k);
   }
 });
 $p.l = (function(v1) {
@@ -26435,7 +26448,7 @@ $p.l = (function(v1) {
   }
 });
 $p.ft = (function(elem) {
-  return this.c9(elem);
+  return this.ca(elem);
 });
 $p.aY = (function(f) {
   return this.aO(f);
@@ -26655,7 +26668,7 @@ $p.fy = (function(index, elem) {
     throw this.br(index);
   }
 });
-$p.c9 = (function(elem) {
+$p.ca = (function(elem) {
   if ((this.h.a.length < 32)) {
     var suffix1$54 = $m_sci_VectorStatics$().gY(this.h, elem);
     var length0$54 = ((1 + this.j) | 0);
@@ -26683,7 +26696,7 @@ $p.c9 = (function(elem) {
     var a$3 = new $ac_O(1);
     a$3.a[0] = elem;
     var length0$58 = ((1 + this.j) | 0);
-    return new $c_sci_Vector5(this.c, this.aQ, this.az, this.aJ, this.aA, this.ay, this.aB, this.ae, data5$13, $m_sci_VectorStatics$().dK, $m_sci_VectorStatics$().bN, $m_sci_VectorStatics$().ar, a$3, length0$58);
+    return new $c_sci_Vector5(this.c, this.aQ, this.az, this.aJ, this.aA, this.ay, this.aB, this.ae, data5$13, $m_sci_VectorStatics$().dM, $m_sci_VectorStatics$().bN, $m_sci_VectorStatics$().ar, a$3, length0$58);
   } else {
     var $x_14 = this.c;
     var $x_13 = this.aQ;
@@ -26699,7 +26712,7 @@ $p.c9 = (function(elem) {
     var x = $m_sci_VectorStatics$().F(this.a7, $m_sci_VectorStatics$().F(this.a6, $m_sci_VectorStatics$().F(this.a5, this.h)));
     var a$4 = new ($d_O.r().r().r().r().r().C)(1);
     a$4.a[0] = x;
-    var $x_3 = $m_sci_VectorStatics$().dK;
+    var $x_3 = $m_sci_VectorStatics$().dM;
     var $x_2 = $m_sci_VectorStatics$().bN;
     var $x_1 = $m_sci_VectorStatics$().ar;
     var a$5 = new $ac_O(1);
@@ -26707,7 +26720,7 @@ $p.c9 = (function(elem) {
     return new $c_sci_Vector6($x_14, $x_13, $x_12, $x_11, $x_10, $x_9, $x_8, $x_7, $x_6, ((31457280 + $x_5) | 0), $x_4, a$4, $x_3, $x_2, $x_1, a$5, ((1 + this.j) | 0));
   }
 });
-$p.gp = (function(elem) {
+$p.gr = (function(elem) {
   if ((this.aQ < 32)) {
     var prefix1$56 = $m_sci_VectorStatics$().gZ(elem, this.c);
     var len1$53 = ((1 + this.aQ) | 0);
@@ -26760,13 +26773,13 @@ $p.gp = (function(elem) {
     var suffix3$34 = this.a6;
     var suffix2$46 = this.a5;
     var suffix1$63 = this.h;
-    return new $c_sci_Vector5(a$3, 1, $m_sci_VectorStatics$().ar, 1, $m_sci_VectorStatics$().bN, 1, $m_sci_VectorStatics$().dK, 1, data5$18, suffix4$17, suffix3$34, suffix2$46, suffix1$63, length0$63);
+    return new $c_sci_Vector5(a$3, 1, $m_sci_VectorStatics$().ar, 1, $m_sci_VectorStatics$().bN, 1, $m_sci_VectorStatics$().dM, 1, data5$18, suffix4$17, suffix3$34, suffix2$46, suffix1$63, length0$63);
   } else {
     var a$4 = new $ac_O(1);
     a$4.a[0] = elem;
     var $x_3 = $m_sci_VectorStatics$().ar;
     var $x_2 = $m_sci_VectorStatics$().bN;
-    var $x_1 = $m_sci_VectorStatics$().dK;
+    var $x_1 = $m_sci_VectorStatics$().dM;
     var x = $m_sci_VectorStatics$().z($m_sci_VectorStatics$().z($m_sci_VectorStatics$().z(this.c, this.az), this.aA), this.aB);
     var a$5 = new ($d_O.r().r().r().r().r().C)(1);
     a$5.a[0] = x;
@@ -26774,7 +26787,7 @@ $p.gp = (function(elem) {
   }
 });
 $p.aO = (function(f) {
-  var prefix1$61 = $m_sci_VectorStatics$().dz(this.c, f);
+  var prefix1$61 = $m_sci_VectorStatics$().dB(this.c, f);
   var prefix2$47 = $m_sci_VectorStatics$().aP(2, this.az, f);
   var prefix3$35 = $m_sci_VectorStatics$().aP(3, this.aA, f);
   var prefix4$18 = $m_sci_VectorStatics$().aP(4, this.aB, f);
@@ -26782,10 +26795,10 @@ $p.aO = (function(f) {
   var suffix4$18 = $m_sci_VectorStatics$().aP(4, this.a7, f);
   var suffix3$35 = $m_sci_VectorStatics$().aP(3, this.a6, f);
   var suffix2$47 = $m_sci_VectorStatics$().aP(2, this.a5, f);
-  var suffix1$64 = $m_sci_VectorStatics$().dz(this.h, f);
+  var suffix1$64 = $m_sci_VectorStatics$().dB(this.h, f);
   return new $c_sci_Vector5(prefix1$61, this.aQ, prefix2$47, this.aJ, prefix3$35, this.ay, prefix4$18, this.ae, data5$19, suffix4$18, suffix3$35, suffix2$47, suffix1$64, this.j);
 });
-$p.dC = (function() {
+$p.dE = (function() {
   return 9;
 });
 $p.dT = (function(idx) {
@@ -26831,13 +26844,13 @@ $p.dT = (function(idx) {
     }
   }
 });
-$p.cO = (function(suffix, k) {
+$p.cP = (function(suffix, k) {
   var suffix1b = $m_sci_VectorStatics$().gX(this.h, suffix);
   if ((suffix1b !== null)) {
     var length0$68 = ((((this.j - this.h.a.length) | 0) + suffix1b.a.length) | 0);
     return new $c_sci_Vector5(this.c, this.aQ, this.az, this.aJ, this.aA, this.ay, this.aB, this.ae, this.a3, this.a7, this.a6, this.a5, suffix1b, length0$68);
   } else {
-    return $c_sci_Vector.prototype.cO.call(this, suffix, k);
+    return $c_sci_Vector.prototype.cP.call(this, suffix, k);
   }
 });
 $p.l = (function(v1) {
@@ -26868,7 +26881,7 @@ $p.l = (function(v1) {
   }
 });
 $p.ft = (function(elem) {
-  return this.c9(elem);
+  return this.ca(elem);
 });
 $p.aY = (function(f) {
   return this.aO(f);
@@ -27142,7 +27155,7 @@ $p.fy = (function(index, elem) {
     throw this.br(index);
   }
 });
-$p.c9 = (function(elem) {
+$p.ca = (function(elem) {
   if ((this.h.a.length < 32)) {
     var suffix1$79 = $m_sci_VectorStatics$().gY(this.h, elem);
     var length0$79 = ((1 + this.j) | 0);
@@ -27170,18 +27183,18 @@ $p.c9 = (function(elem) {
     var a$3 = new $ac_O(1);
     a$3.a[0] = elem;
     var length0$83 = ((1 + this.j) | 0);
-    return new $c_sci_Vector6(this.c, this.aC, this.aj, this.aq, this.ak, this.ai, this.al, this.af, this.am, this.a8, this.W, suffix5$15, $m_sci_VectorStatics$().dK, $m_sci_VectorStatics$().bN, $m_sci_VectorStatics$().ar, a$3, length0$83);
+    return new $c_sci_Vector6(this.c, this.aC, this.aj, this.aq, this.ak, this.ai, this.al, this.af, this.am, this.a8, this.W, suffix5$15, $m_sci_VectorStatics$().dM, $m_sci_VectorStatics$().bN, $m_sci_VectorStatics$().ar, a$3, length0$83);
   } else if ((this.W.a.length < 62)) {
     var data6$16 = $m_sci_VectorStatics$().F(this.W, $m_sci_VectorStatics$().F(this.a1, $m_sci_VectorStatics$().F(this.a0, $m_sci_VectorStatics$().F(this.Z, $m_sci_VectorStatics$().F(this.Y, this.h)))));
     var a$4 = new $ac_O(1);
     a$4.a[0] = elem;
     var length0$84 = ((1 + this.j) | 0);
-    return new $c_sci_Vector6(this.c, this.aC, this.aj, this.aq, this.ak, this.ai, this.al, this.af, this.am, this.a8, data6$16, $m_sci_VectorStatics$().hC, $m_sci_VectorStatics$().dK, $m_sci_VectorStatics$().bN, $m_sci_VectorStatics$().ar, a$4, length0$84);
+    return new $c_sci_Vector6(this.c, this.aC, this.aj, this.aq, this.ak, this.ai, this.al, this.af, this.am, this.a8, data6$16, $m_sci_VectorStatics$().hC, $m_sci_VectorStatics$().dM, $m_sci_VectorStatics$().bN, $m_sci_VectorStatics$().ar, a$4, length0$84);
   } else {
     throw $ct_jl_IllegalArgumentException__(new $c_jl_IllegalArgumentException());
   }
 });
-$p.gp = (function(elem) {
+$p.gr = (function(elem) {
   if ((this.aC < 32)) {
     var prefix1$81 = $m_sci_VectorStatics$().gZ(elem, this.c);
     var len1$75 = ((1 + this.aC) | 0);
@@ -27245,7 +27258,7 @@ $p.gp = (function(elem) {
     var suffix3$57 = this.Z;
     var suffix2$68 = this.Y;
     var suffix1$89 = this.h;
-    return new $c_sci_Vector6(a$3, 1, $m_sci_VectorStatics$().ar, 1, $m_sci_VectorStatics$().bN, 1, $m_sci_VectorStatics$().dK, 1, prefix5$21, len12345$21, data6$21, suffix5$20, suffix4$41, suffix3$57, suffix2$68, suffix1$89, length0$89);
+    return new $c_sci_Vector6(a$3, 1, $m_sci_VectorStatics$().ar, 1, $m_sci_VectorStatics$().bN, 1, $m_sci_VectorStatics$().dM, 1, prefix5$21, len12345$21, data6$21, suffix5$20, suffix4$41, suffix3$57, suffix2$68, suffix1$89, length0$89);
   } else if ((this.W.a.length < 62)) {
     var a$4 = new $ac_O(1);
     a$4.a[0] = elem;
@@ -27256,13 +27269,13 @@ $p.gp = (function(elem) {
     var suffix3$58 = this.Z;
     var suffix2$69 = this.Y;
     var suffix1$90 = this.h;
-    return new $c_sci_Vector6(a$4, 1, $m_sci_VectorStatics$().ar, 1, $m_sci_VectorStatics$().bN, 1, $m_sci_VectorStatics$().dK, 1, $m_sci_VectorStatics$().hC, 1, data6$22, suffix5$21, suffix4$42, suffix3$58, suffix2$69, suffix1$90, length0$90);
+    return new $c_sci_Vector6(a$4, 1, $m_sci_VectorStatics$().ar, 1, $m_sci_VectorStatics$().bN, 1, $m_sci_VectorStatics$().dM, 1, $m_sci_VectorStatics$().hC, 1, data6$22, suffix5$21, suffix4$42, suffix3$58, suffix2$69, suffix1$90, length0$90);
   } else {
     throw $ct_jl_IllegalArgumentException__(new $c_jl_IllegalArgumentException());
   }
 });
 $p.aO = (function(f) {
-  var prefix1$87 = $m_sci_VectorStatics$().dz(this.c, f);
+  var prefix1$87 = $m_sci_VectorStatics$().dB(this.c, f);
   var prefix2$70 = $m_sci_VectorStatics$().aP(2, this.aj, f);
   var prefix3$59 = $m_sci_VectorStatics$().aP(3, this.ak, f);
   var prefix4$43 = $m_sci_VectorStatics$().aP(4, this.al, f);
@@ -27272,10 +27285,10 @@ $p.aO = (function(f) {
   var suffix4$43 = $m_sci_VectorStatics$().aP(4, this.a0, f);
   var suffix3$59 = $m_sci_VectorStatics$().aP(3, this.Z, f);
   var suffix2$70 = $m_sci_VectorStatics$().aP(2, this.Y, f);
-  var suffix1$91 = $m_sci_VectorStatics$().dz(this.h, f);
+  var suffix1$91 = $m_sci_VectorStatics$().dB(this.h, f);
   return new $c_sci_Vector6(prefix1$87, this.aC, prefix2$70, this.aq, prefix3$59, this.ai, prefix4$43, this.af, prefix5$22, this.a8, data6$23, suffix5$22, suffix4$43, suffix3$59, suffix2$70, suffix1$91, this.j);
 });
-$p.dC = (function() {
+$p.dE = (function() {
   return 11;
 });
 $p.dT = (function(idx) {
@@ -27329,13 +27342,13 @@ $p.dT = (function(idx) {
     }
   }
 });
-$p.cO = (function(suffix, k) {
+$p.cP = (function(suffix, k) {
   var suffix1b = $m_sci_VectorStatics$().gX(this.h, suffix);
   if ((suffix1b !== null)) {
     var length0$95 = ((((this.j - this.h.a.length) | 0) + suffix1b.a.length) | 0);
     return new $c_sci_Vector6(this.c, this.aC, this.aj, this.aq, this.ak, this.ai, this.al, this.af, this.am, this.a8, this.W, this.a1, this.a0, this.Z, this.Y, suffix1b, length0$95);
   } else {
-    return $c_sci_Vector.prototype.cO.call(this, suffix, k);
+    return $c_sci_Vector.prototype.cP.call(this, suffix, k);
   }
 });
 $p.l = (function(v1) {
@@ -27370,7 +27383,7 @@ $p.l = (function(v1) {
   }
 });
 $p.ft = (function(elem) {
-  return this.c9(elem);
+  return this.ca(elem);
 });
 $p.aY = (function(f) {
   return this.aO(f);
@@ -27410,7 +27423,7 @@ var $d_sci_Vector6 = new $TypeData().i($c_sci_Vector6, "scala.collection.immutab
   I: 1
 }));
 function $ct_scm_StringBuilder__jl_StringBuilder__($thiz, underlying) {
-  $thiz.cJ = underlying;
+  $thiz.cK = underlying;
   return $thiz;
 }
 function $ct_scm_StringBuilder__($thiz) {
@@ -27419,7 +27432,7 @@ function $ct_scm_StringBuilder__($thiz) {
 }
 /** @constructor */
 function $c_scm_StringBuilder() {
-  this.cJ = null;
+  this.cK = null;
 }
 $p = $c_scm_StringBuilder.prototype = new $h_scm_AbstractSeq();
 $p.constructor = $c_scm_StringBuilder;
@@ -27445,45 +27458,45 @@ $p.w = (function() {
   return $f_sc_IndexedSeqOps__head__O(this);
 });
 $p.bs = (function(len) {
-  var x = this.cJ.k();
+  var x = this.cK.k();
   return ((((x > len) | 0) - ((x < len) | 0)) | 0);
 });
 $p.bd = (function() {
   return "IndexedSeq";
 });
-$p.go = (function() {
+$p.gq = (function() {
   return $ct_scm_GrowableBuilder__scm_Growable__(new $c_scm_GrowableBuilder(), $ct_scm_StringBuilder__(new $c_scm_StringBuilder()));
 });
 $p.k = (function() {
-  return this.cJ.k();
+  return this.cK.k();
 });
 $p.q = (function() {
-  return this.cJ.k();
+  return this.cK.k();
 });
 $p.oj = (function(x) {
-  var this$1 = this.cJ;
+  var this$1 = this.cK;
   var str = $cToS(x);
   this$1.v = (this$1.v + str);
   return this;
 });
 $p.t = (function() {
-  return this.cJ.v;
+  return this.cK.v;
 });
 $p.g = (function() {
-  return (this.cJ.k() === 0);
+  return (this.cK.k() === 0);
 });
 $p.s = (function(i) {
-  return $bC(this.cJ.mu(i));
+  return $bC(this.cK.mu(i));
 });
 $p.l = (function(v1) {
   var i = (v1 | 0);
-  return $bC(this.cJ.mu(i));
+  return $bC(this.cK.mu(i));
 });
 $p.aa = (function(elem) {
   return this.oj($uC(elem));
 });
 $p.aS = (function() {
-  return this.cJ.v;
+  return this.cK.v;
 });
 $p.aN = (function() {
   return $m_scm_IndexedSeq$();
@@ -27556,7 +27569,7 @@ $h_scm_ListBuffer.prototype = $p;
 $p.aY = (function(f) {
   return $f_sc_StrictOptimizedIterableOps__map__F1__O(this, f);
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return $f_sc_StrictOptimizedSeqOps__appendedAll__sc_IterableOnce__O(this, suffix);
 });
 $p.bj = (function(size) {
@@ -27690,7 +27703,7 @@ var $d_scm_ListBuffer = new $TypeData().i($c_scm_ListBuffer, "scala.collection.m
   I: 1
 }));
 function $ct_scm_ArrayBuffer__AO__I__($thiz, initialElements, initialSize) {
-  $thiz.fW = 0;
+  $thiz.fY = 0;
   $thiz.as = initialElements;
   $thiz.G = initialSize;
   return $thiz;
@@ -27715,7 +27728,7 @@ function $p_scm_ArrayBuffer__foldl__I__I__O__F2__O($thiz, start, end, z, op) {
 }
 /** @constructor */
 function $c_scm_ArrayBuffer() {
-  this.fW = 0;
+  this.fY = 0;
   this.as = null;
   this.G = 0;
 }
@@ -27744,7 +27757,7 @@ $p.bs = (function(len) {
 $p.aY = (function(f) {
   return $f_sc_StrictOptimizedIterableOps__map__F1__O(this, f);
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return $f_sc_StrictOptimizedSeqOps__appendedAll__sc_IterableOnce__O(this, suffix);
 });
 $p.q = (function() {
@@ -27772,13 +27785,13 @@ $p.k = (function() {
   return this.G;
 });
 $p.l1 = (function() {
-  return new $c_scm_ArrayBufferView(this, new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => this.fW)));
+  return new $c_scm_ArrayBufferView(this, new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => this.fY)));
 });
 $p.d5 = (function() {
   return $m_scm_ArrayBuffer$();
 });
 $p.on = (function(elem) {
-  this.fW = ((1 + this.fW) | 0);
+  this.fY = ((1 + this.fY) | 0);
   var newSize = ((1 + this.G) | 0);
   if ((this.as.a.length <= ((newSize - 1) | 0))) {
     this.j9(newSize);
@@ -27791,7 +27804,7 @@ $p.mi = (function(elems) {
   if ((elems instanceof $c_scm_ArrayBuffer)) {
     var elemsLength = elems.G;
     if ((elemsLength > 0)) {
-      this.fW = ((1 + this.fW) | 0);
+      this.fY = ((1 + this.fY) | 0);
       this.j9(((this.G + elemsLength) | 0));
       $m_s_Array$().dP(elems.as, 0, this.as, this.G, elemsLength);
       this.G = ((this.G + elemsLength) | 0);
@@ -27914,7 +27927,7 @@ $p.bs = (function(len) {
   var x = (this.fg.length | 0);
   return ((((x > len) | 0) - ((x < len) | 0)) | 0);
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return $f_sc_StrictOptimizedSeqOps__appendedAll__sc_IterableOnce__O(this, suffix);
 });
 $p.d5 = (function() {
@@ -28047,7 +28060,7 @@ $p.bs = (function(len) {
 $p.aY = (function(f) {
   return $f_sc_StrictOptimizedIterableOps__map__F1__O(this, f);
 });
-$p.du = (function(suffix) {
+$p.dw = (function(suffix) {
   return $f_sc_StrictOptimizedSeqOps__appendedAll__sc_IterableOnce__O(this, suffix);
 });
 $p.q = (function() {
@@ -28188,7 +28201,7 @@ var $d_scm_ArrayDeque = new $TypeData().i($c_scm_ArrayDeque, "scala.collection.m
 }));
 /** @constructor */
 function $c_scm_PriorityQueue$ResizableArrayAccess() {
-  this.fW = 0;
+  this.fY = 0;
   this.as = null;
   this.G = 0;
   $ct_scm_ArrayBuffer__(this);
@@ -28303,8 +28316,8 @@ var $d_scm_Queue = new $TypeData().i($c_scm_Queue, "scala.collection.mutable.Que
   I: 1
 }));
 function $ct_scm_TreeMap__scm_RedBlackTree$Tree__s_math_Ordering__($thiz, tree, ordering) {
-  $thiz.fZ = tree;
-  $thiz.fY = ordering;
+  $thiz.g1 = tree;
+  $thiz.g0 = ordering;
   return $thiz;
 }
 function $ct_scm_TreeMap__s_math_Ordering__($thiz, ord) {
@@ -28313,8 +28326,8 @@ function $ct_scm_TreeMap__s_math_Ordering__($thiz, ord) {
 }
 /** @constructor */
 function $c_scm_TreeMap() {
-  this.fZ = null;
-  this.fY = null;
+  this.g1 = null;
+  this.g0 = null;
 }
 $p = $c_scm_TreeMap.prototype = new $h_scm_AbstractMap();
 $p.constructor = $c_scm_TreeMap;
@@ -28332,26 +28345,26 @@ $p.aY = (function(f) {
   return $f_sc_StrictOptimizedIterableOps__map__F1__O(this, f);
 });
 $p.d = (function() {
-  return (this.g() ? $m_sc_Iterator$().C : new $c_scm_RedBlackTree$EntriesIterator(this.fZ, $m_s_None$(), $m_s_None$(), this.fY));
+  return (this.g() ? $m_sc_Iterator$().C : new $c_scm_RedBlackTree$EntriesIterator(this.g1, $m_s_None$(), $m_s_None$(), this.g0));
 });
 $p.ot = (function(elem) {
-  $m_scm_RedBlackTree$().pw(this.fZ, elem.J(), elem.D(), this.fY);
+  $m_scm_RedBlackTree$().pw(this.g1, elem.J(), elem.D(), this.g0);
   return this;
 });
-$p.ck = (function(key) {
-  return $m_scm_RedBlackTree$().pn(this.fZ, key, this.fY);
+$p.cl = (function(key) {
+  return $m_scm_RedBlackTree$().pn(this.g1, key, this.g0);
 });
-$p.dx = (function(f) {
-  $m_scm_RedBlackTree$().pc(this.fZ, f);
+$p.dz = (function(f) {
+  $m_scm_RedBlackTree$().pc(this.g1, f);
 });
 $p.an = (function() {
-  return this.fZ.iP;
+  return this.g1.iP;
 });
 $p.q = (function() {
   return this.an();
 });
 $p.g = (function() {
-  return $m_scm_RedBlackTree$().px(this.fZ);
+  return $m_scm_RedBlackTree$().px(this.g1);
 });
 $p.bX = (function() {
   return "TreeMap";
