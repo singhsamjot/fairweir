@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
-- If the shared board stops, joining copies refuse new work with `fairweir_board_unreachable` and do not switch to local mode. A replacement board admits again only under the fence file. Admissions the previous board already made stay charged until they settle or `share.admission-bound` expires. Two board processes cannot both admit against the same fence. The board is still one process. `scripts/board-stop-demo.sh` shows the stop, the refusals, and sharing resuming against the mock provider.
+- If the shared board stops, joining copies refuse new work with `fairweir_board_unreachable` and do not switch to local mode. A replacement board admits again only under the fence file. Admissions the previous board already made stay charged until they settle or `share.admission-bound` expires. Two board processes cannot both admit against the same fence. The board is still one process. This is not high availability. `scripts/board-stop-demo.sh` shows the stop, the refusals, and sharing resuming against the mock provider.
+
+fairweir has not been run against a real provider.
 
 ## 0.2.0
 
