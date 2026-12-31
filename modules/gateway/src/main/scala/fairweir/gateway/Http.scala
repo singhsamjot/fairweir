@@ -10,7 +10,13 @@ import java.util.concurrent.atomic.AtomicInteger
 import scala.concurrent.duration.*
 import scala.util.control.NonFatal
 
-/** Small helpers around the JDK's HTTP server. Every request runs on its own virtual thread. */
+/** Small helpers around the JDK's HTTP server.
+  *
+  * Each request runs on its own platform thread. On Java 21 the JDK server reads and writes sockets
+  * while holding monitors, which pins a virtual thread to its carrier. A burst of concurrent
+  * requests can then occupy every carrier, so a handler that is only sleeping or waiting on the
+  * upstream does not resume and the caller hits its timeout.
+  */
 object Http:
   // Read once, when the server classes load. Without it small streamed chunks are held back.
   System.setProperty("sun.net.httpserver.nodelay", "true")
@@ -36,7 +42,9 @@ object Http:
 
   def serve(address: Address)(handler: HttpExchange => Unit): Server =
     val active = AtomicInteger()
-    val executor = Executors.newVirtualThreadPerTaskExecutor()
+    val executor = Executors.newThreadPerTaskExecutor(
+      Thread.ofPlatform().daemon().name("fairweir-http-", 0).factory()
+    )
     val server = HttpServer.create(InetSocketAddress(address.host, address.port), 1024)
     server.setExecutor(executor)
     server.createContext(

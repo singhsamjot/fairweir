@@ -17,7 +17,7 @@ final case class Refused(reason: Refusal, retryAfterMs: Long)
   *
   * All state changes happen under a lock. One dispatcher thread polls the scheduler whenever
   * something changes or the next wake-up is due, and wakes the requests that may go. Callers block
-  * while they wait, which is cheap because each one is a virtual thread.
+  * while they wait. Each request already has its own handler thread.
   */
 final class Pool(
     val name: String,
