@@ -88,7 +88,7 @@ docker run --rm -p 8080:8080 -v "$PWD:/work" \
   fairweir serve examples/fairweir.conf
 ```
 
-The image has not been built in CI yet. If something is off, please open an issue.
+The Dockerfile is **untested**: the image has not been built yet. [Building it in CI](https://github.com/singhsamjot/fairweir/issues/5) comes next. The JAR above is the tested way to run fairweir.
 
 ## How it fits together
 
