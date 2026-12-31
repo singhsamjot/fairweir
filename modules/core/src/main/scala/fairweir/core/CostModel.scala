@@ -9,9 +9,13 @@ package fairweir.core
   */
 final case class CostModel(inputRatio: Double = 1.0, outputMean: Option[Double] = None):
 
+  /** Until a response has been seen, a declared output limit counts in full: guessing low on a cold
+    * start would send a whole burst the upstream then refuses.
+    */
   def estimate(inputGuess: Long, maxOutput: Option[Long]): Long =
-    val expected = outputMean.getOrElse(CostModel.FirstOutputGuess)
-    val output = maxOutput.fold(expected)(limit => math.min(expected, limit.toDouble))
+    val limit = maxOutput.map(_.toDouble)
+    val expected = outputMean.orElse(limit).getOrElse(CostModel.FirstOutputGuess)
+    val output = limit.fold(expected)(math.min(expected, _))
     math.max(1L, math.ceil(inputGuess * inputRatio + output).toLong)
 
   def observe(inputGuess: Long, usage: Usage): CostModel =

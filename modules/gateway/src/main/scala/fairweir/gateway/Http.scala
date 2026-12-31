@@ -1,0 +1,75 @@
+package fairweir.gateway
+
+import com.sun.net.httpserver.{HttpExchange, HttpServer}
+
+import java.net.InetSocketAddress
+import java.nio.charset.StandardCharsets.UTF_8
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
+import scala.util.control.NonFatal
+
+/** Small helpers around the JDK's HTTP server. Every request runs on its own virtual thread. */
+object Http:
+  // Read once, when the server classes load. Without it small streamed chunks are held back.
+  System.setProperty("sun.net.httpserver.nodelay", "true")
+
+  private val GraceSeconds = 8
+
+  /** Thrown when a response cannot be completed. The connection is dropped, so the caller sees an
+    * error instead of what looks like the regular end of a stream.
+    */
+  final class IncompleteResponse extends Exception("the response could not be completed")
+
+  final class Server(underlying: HttpServer, val address: Address, active: AtomicInteger)
+      extends AutoCloseable:
+    def baseUrl: String = s"http://${address.host}:${address.port}"
+
+    /** Stops accepting, then gives running requests a moment to finish. */
+    override def close(): Unit = underlying.stop(if active.get == 0 then 0 else GraceSeconds)
+
+  def serve(address: Address)(handler: HttpExchange => Unit): Server =
+    val active = AtomicInteger()
+    val executor = Executors.newVirtualThreadPerTaskExecutor()
+    val server = HttpServer.create(InetSocketAddress(address.host, address.port), 1024)
+    server.setExecutor(executor)
+    server.createContext(
+      "/",
+      exchange =>
+        active.incrementAndGet()
+        try
+          handler(exchange)
+          exchange.close()
+        catch
+          case e: IncompleteResponse => throw e
+          case NonFatal(e)           =>
+            System.err.println(s"unhandled error: ${e.getClass.getSimpleName}: ${e.getMessage}")
+            // -1 means no response has been started yet.
+            if exchange.getResponseCode == -1 then
+              fail(exchange, 500, "internal_error", "the gateway failed to handle the request")
+            exchange.close()
+        finally active.decrementAndGet()
+    )
+    server.start()
+    Server(server, address.copy(port = server.getAddress.getPort), active)
+
+  def respond(exchange: HttpExchange, status: Int, contentType: String, body: String): Unit =
+    val bytes = body.getBytes(UTF_8)
+    exchange.getResponseHeaders.set("content-type", contentType)
+    exchange.sendResponseHeaders(status, if bytes.isEmpty then -1 else bytes.length)
+    exchange.getResponseBody.write(bytes)
+
+  /** An error in the shape OpenAI clients already understand. */
+  def fail(exchange: HttpExchange, status: Int, code: String, message: String): Unit =
+    val kind = if status == 429 then "rate_limit_error" else "gateway_error"
+    val error =
+      ujson.Obj("message" -> message, "type" -> kind, "param" -> ujson.Null, "code" -> code)
+    respond(exchange, status, "application/json", ujson.Obj("error" -> error).render())
+
+  extension (exchange: HttpExchange)
+    def path: String = exchange.getRequestURI.getRawPath
+    def header(name: String): Option[String] = Option(exchange.getRequestHeaders.getFirst(name))
+
+    /** The request body, or None when it is larger than `limit`. */
+    def readBody(limit: Int): Option[Array[Byte]] =
+      val bytes = exchange.getRequestBody.readNBytes(limit + 1)
+      Option.when(bytes.length <= limit)(bytes)
