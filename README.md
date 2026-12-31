@@ -1,5 +1,7 @@
 # fairweir
 
+[![ci](https://github.com/singhsamjot/fairweir/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/singhsamjot/fairweir/actions/workflows/ci.yml)
+
 **Share one LLM rate limit fairly between teams, so a batch job can't lock out your live product.**
 
 [Try the lab in your browser](https://singhsamjot.github.io/fairweir/) ·
@@ -88,7 +90,14 @@ docker run --rm -p 8080:8080 -v "$PWD:/work" \
   fairweir serve examples/fairweir.conf
 ```
 
-The Dockerfile is **untested**: the image has not been built yet. [Building it in CI](https://github.com/singhsamjot/fairweir/issues/5) comes next. The JAR above is the tested way to run fairweir.
+No image is published, so you build it yourself. [CI](https://github.com/singhsamjot/fairweir/actions/workflows/ci.yml) builds it on every change and sends plain and streamed chat requests through a running container to the mock provider. That runs on x86-64 only; the image has not been tested on ARM.
+
+The bundled mock provider listens on loopback only. To use it from Docker, run it in the gateway's network:
+
+```bash
+docker run --rm --name fairweir -p 8080:8080 -v "$PWD/examples:/work" fairweir serve local-mock.conf
+docker run --rm --network container:fairweir fairweir mock    # in another terminal
+```
 
 ## How it fits together
 
