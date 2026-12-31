@@ -1,0 +1,7 @@
+**
+!build.sbt
+!.scalafmt.conf
+!project/build.properties
+!project/plugins.sbt
+!modules
+**/target
