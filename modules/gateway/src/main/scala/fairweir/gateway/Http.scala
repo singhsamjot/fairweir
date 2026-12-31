@@ -2,10 +2,12 @@ package fairweir.gateway
 
 import com.sun.net.httpserver.{HttpExchange, HttpServer}
 
+import java.io.IOException
 import java.net.InetSocketAddress
 import java.nio.charset.StandardCharsets.UTF_8
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
+import scala.concurrent.duration.*
 import scala.util.control.NonFatal
 
 /** Small helpers around the JDK's HTTP server. Every request runs on its own virtual thread. */
@@ -13,7 +15,7 @@ object Http:
   // Read once, when the server classes load. Without it small streamed chunks are held back.
   System.setProperty("sun.net.httpserver.nodelay", "true")
 
-  private val GraceSeconds = 8
+  private val Grace = 8.seconds
 
   /** Thrown when a response cannot be completed. The connection is dropped, so the caller sees an
     * error instead of what looks like the regular end of a stream.
@@ -24,8 +26,13 @@ object Http:
       extends AutoCloseable:
     def baseUrl: String = s"http://${address.host}:${address.port}"
 
-    /** Stops accepting, then gives running requests a moment to finish. */
-    override def close(): Unit = underlying.stop(if active.get == 0 then 0 else GraceSeconds)
+    /** Gives running requests a moment to finish. In testing, the JDK's own `stop(delay)` waited
+      * the full delay after callers had hung up, so running requests are counted here.
+      */
+    override def close(): Unit =
+      val deadline = Grace.fromNow
+      while active.get > 0 && deadline.hasTimeLeft() do Thread.sleep(20)
+      underlying.stop(0)
 
   def serve(address: Address)(handler: HttpExchange => Unit): Server =
     val active = AtomicInteger()
@@ -55,8 +62,10 @@ object Http:
   def respond(exchange: HttpExchange, status: Int, contentType: String, body: String): Unit =
     val bytes = body.getBytes(UTF_8)
     exchange.getResponseHeaders.set("content-type", contentType)
-    exchange.sendResponseHeaders(status, if bytes.isEmpty then -1 else bytes.length)
-    exchange.getResponseBody.write(bytes)
+    try
+      exchange.sendResponseHeaders(status, if bytes.isEmpty then -1 else bytes.length)
+      exchange.getResponseBody.write(bytes)
+    catch case _: IOException => () // The caller has gone, so there is nobody to tell.
 
   /** An error in the shape OpenAI clients already understand. */
   def fail(exchange: HttpExchange, status: Int, code: String, message: String): Unit =

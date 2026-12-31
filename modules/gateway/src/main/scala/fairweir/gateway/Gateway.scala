@@ -71,7 +71,8 @@ final class Gateway(config: GatewayConfig) extends AutoCloseable:
               case Some((_, pool)) =>
                 val request =
                   upstreamRequest(exchange, path).POST(BodyPublishers.ofByteArray(body)).build()
-                val turn = pool.acquire(tenant, shape.inputGuess, shape.maxOutput)
+                val turn =
+                  pool.acquire(tenant, shape.inputGuess, shape.maxOutput, patienceMs(exchange))
                 val outcome = send(exchange, tenant, pool, request, turn, attempt = 1)
                 metrics.finished(pool.name, tenant, outcome)
                 if outcome == Outcome.CutOff then throw IncompleteResponse()
@@ -157,6 +158,13 @@ final class Gateway(config: GatewayConfig) extends AutoCloseable:
         case None => lease.settleWithOutput(meter.guessedOutput)
       metrics.used(pool.name, tenant, usage)
       ended
+
+  /** The timeout OpenAI's SDKs announce. A caller that has given up must not cost quota later. */
+  private def patienceMs(exchange: HttpExchange): Option[Long] =
+    SdkTimeoutHeaders
+      .flatMap(exchange.header(_).flatMap(_.toDoubleOption))
+      .find(seconds => seconds > 0 && seconds < 1e6)
+      .map(seconds => math.ceil(seconds * 1_000).toLong)
 
   private def turnAway(exchange: HttpExchange, refused: Refused): Outcome =
     val headers = exchange.getResponseHeaders
@@ -244,6 +252,7 @@ object Gateway:
     Set("/v1/chat/completions", "/v1/responses", "/v1/completions", "/v1/embeddings")
   private val ForwardedHeaders =
     Vector("content-type", "accept", "user-agent", "openai-beta", "idempotency-key")
+  private val SdkTimeoutHeaders = Vector("x-stainless-read-timeout", "x-stainless-timeout")
   private val WithheldHeaders = Set(
     "connection",
     "keep-alive",

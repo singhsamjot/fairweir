@@ -97,6 +97,16 @@ class FairSchedulerSuite extends FunSuite:
     val (_, poll) = first.poll(500)
     assertEquals(poll.expired.map(_.id), Vector(2L))
 
+  test("a request behind others can expire before them"):
+    val waiting = scheduler(Limits(maxConcurrent = Some(1))).offerAll(
+      ticket(1, "batch"),
+      ticket(2, "batch"),
+      ticket(3, "batch").copy(deadline = 300)
+    )
+    val (running, first) = waiting.poll(0)
+    assertEquals(first.wakeAt, Some(300L))
+    assertEquals(running.poll(300)._2.expired.map(_.id), Vector(3L))
+
   test("polling is due no later than the next deadline"):
     val s = scheduler().offerAll(ticket(1, "batch"), ticket(2, "batch").copy(deadline = 300))
     assertEquals(s.poll(0)._2.wakeAt, Some(300L))

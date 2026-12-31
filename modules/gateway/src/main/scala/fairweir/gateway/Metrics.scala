@@ -20,6 +20,7 @@ enum Outcome(val label: String):
   */
 final class Metrics:
   private val counters = ConcurrentHashMap[(String, String), LongAdder]()
+  private val waits = ConcurrentHashMap[(String, String), Metrics.Histogram]()
 
   def finished(pool: String, tenant: String, outcome: Outcome): Unit =
     add("fairweir_requests_total", labels(pool, tenant, "outcome" -> outcome.label), 1)
@@ -32,19 +33,11 @@ final class Metrics:
     add("fairweir_upstream_refusals_total", render("pool" -> pool), 1)
 
   def waited(pool: String, tenant: String, ms: Long): Unit =
-    val name = "fairweir_queue_wait_seconds"
-    Metrics.WaitBucketsMs
-      .filter(ms <= _)
-      .foreach(b => add(s"${name}_bucket", labels(pool, tenant, "le" -> (b / 1_000.0).toString), 1))
-    add(s"${name}_bucket", labels(pool, tenant, "le" -> "+Inf"), 1)
-    add(s"${name}_count", labels(pool, tenant), 1)
-    add(s"${name}_sum_ms", labels(pool, tenant), ms)
+    waits.computeIfAbsent((pool, tenant), _ => Metrics.Histogram()).observe(ms)
 
   def exposition(pools: Seq[(String, Snapshot)]): String =
-    val counted = counters.asScala.toVector.map { case ((name, labels), n) =>
-      if name.endsWith("_sum_ms") then (name.stripSuffix("_ms"), labels, n.sum / 1_000.0)
-      else (name, labels, n.sum.toDouble)
-    }
+    val counted =
+      counters.asScala.toVector.map { case ((name, labels), n) => (name, labels, n.sum.toDouble) }
     val gauges = pools.toVector.flatMap { (pool, s) =>
       s.tenants.flatMap { t =>
         Vector(
@@ -53,23 +46,28 @@ final class Metrics:
         )
       } ++ s.tokensAvailable.map(("fairweir_tokens_available", render("pool" -> pool), _))
     }
-    (counted ++ gauges)
-      .groupBy((name, _, _) => family(name))
-      .toVector
-      .sortBy(_._1)
-      .flatMap { (family, samples) =>
-        s"# TYPE $family ${kind(family)}" +:
-          samples.sortBy(s => (s._1, s._2)).map((name, labels, v) => s"$name{$labels} ${number(v)}")
+    val scalars =
+      (counted ++ gauges).groupBy(_._1).toVector.sortBy(_._1).flatMap { (name, samples) =>
+        val kind = if name.endsWith("_total") then "counter" else "gauge"
+        s"# TYPE $name $kind" +:
+          samples.sortBy(_._2).map((_, labels, v) => s"$name{$labels} ${number(v)}")
       }
-      .mkString("", "\n", "\n")
+    (scalars ++ histograms).mkString("", "\n", "\n")
 
-  private def family(name: String) =
-    if name.startsWith("fairweir_queue_wait_seconds") then "fairweir_queue_wait_seconds" else name
-
-  private def kind(family: String) =
-    if family.endsWith("_total") then "counter"
-    else if family.endsWith("_seconds") then "histogram"
-    else "gauge"
+  private def histograms: Vector[String] =
+    val name = "fairweir_queue_wait_seconds"
+    val series = waits.asScala.toVector.sortBy(_._1).flatMap { case ((pool, tenant), histogram) =>
+      // The format requires buckets in increasing order.
+      val buckets = histogram.cumulative.map { (le, n) =>
+        s"${name}_bucket{${labels(pool, tenant, "le" -> le)}} $n"
+      }
+      val seconds = number(histogram.sumMs.sum / 1_000.0)
+      buckets ++ Vector(
+        s"${name}_sum{${labels(pool, tenant)}} $seconds",
+        s"${name}_count{${labels(pool, tenant)}} ${histogram.cumulative.last._2}"
+      )
+    }
+    if series.isEmpty then series else s"# TYPE $name histogram" +: series
 
   private def number(v: Double) =
     if v == Math.rint(v) && v.abs < 1e15 then v.toLong.toString else v.toString
@@ -86,3 +84,16 @@ final class Metrics:
 
 object Metrics:
   private val WaitBucketsMs = Vector(10L, 50L, 100L, 500L, 1_000L, 2_500L, 5_000L, 15_000L, 60_000L)
+
+  private final class Histogram:
+    private val counts = Vector.fill(WaitBucketsMs.size + 1)(LongAdder())
+    val sumMs = LongAdder()
+
+    def observe(ms: Long): Unit =
+      val bucket = WaitBucketsMs.indexWhere(ms <= _)
+      counts(if bucket == -1 then WaitBucketsMs.size else bucket).increment()
+      sumMs.add(ms)
+
+    def cumulative: Vector[(String, Long)] =
+      val bounds = WaitBucketsMs.map(b => (b / 1_000.0).toString) :+ "+Inf"
+      bounds.zip(counts.map(_.sum).scanLeft(0L)(_ + _).tail)

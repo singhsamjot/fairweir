@@ -39,7 +39,7 @@ final case class FairScheduler private (
   def poll(now: Long): (FairScheduler, Poll) =
     val (live, expired) = refill(now).dropExpired(now)
     val (next, admitted, quotaWait) = live.admitAll(now, Vector.empty)
-    val nextDeadline = next.tenants.valuesIterator.flatMap(_.queue.headOption).map(_.deadline)
+    val nextDeadline = next.tenants.valuesIterator.flatMap(_.queue).map(_.deadline)
     val wakeAt = (quotaWait.iterator ++ nextDeadline).minOption
     (next, Poll(admitted, expired, wakeAt))
 
@@ -139,12 +139,11 @@ final case class FairScheduler private (
   private def charge(amount: Double): FairScheduler =
     copy(tokens = tokens.map(b => if amount >= 0 then b.take(amount) else b.give(-amount)))
 
-  // Deadlines grow with arrival order within a tenant, so expired requests are always at the front.
   private def dropExpired(now: Long): (FairScheduler, Vector[Ticket]) =
-    val expired = tenants.valuesIterator.flatMap(_.queue.takeWhile(_.deadline <= now)).toVector
+    val expired = tenants.valuesIterator.flatMap(_.queue.filter(_.deadline <= now)).toVector
     if expired.isEmpty then (this, expired)
     else
-      val kept = tenants.transform((_, t) => t.copy(queue = t.queue.dropWhile(_.deadline <= now)))
+      val kept = tenants.transform((_, t) => t.copy(queue = t.queue.filter(_.deadline > now)))
       (copy(tenants = kept), expired.sortBy(_.id))
 
   @tailrec

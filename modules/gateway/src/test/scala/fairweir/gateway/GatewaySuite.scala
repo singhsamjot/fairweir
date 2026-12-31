@@ -280,6 +280,24 @@ class GatewaySuite extends FunSuite:
       assertEquals(running.get().statusCode, 200)
     }
 
+  test("a request whose SDK has timed out leaves the queue without using quota"):
+    val release = CountDownLatch(1)
+    val calls = AtomicInteger()
+    withGateway(Limits(maxConcurrent = Some(1))) { e =>
+      calls.incrementAndGet()
+      release.await(5, TimeUnit.SECONDS)
+      ok(e)
+    } { gateway =>
+      val running = async(gateway)
+      eventually("one request is running")(tenant(gateway, "chat")("running").num == 1)
+      for name <- List("x-stainless-read-timeout", "x-stainless-timeout") do
+        val hurried = HttpRequest.newBuilder(request(gateway), (_, _) => true).header(name, "0.2")
+        assertEquals(send(hurried.build()).statusCode, 429, name)
+      release.countDown()
+      assertEquals(running.get().statusCode, 200)
+      assertEquals(calls.get, 1)
+    }
+
   private def async(gateway: Gateway, key: String = ChatKey): Future[HttpResponse[String]] =
     background.submit(() => send(request(gateway, key)))
 
@@ -338,4 +356,7 @@ class GatewaySuite extends FunSuite:
         text.contains("""fairweir_queue_wait_seconds_count{pool="main",tenant="chat"} 1"""),
         text
       )
+      val bounds = "le=\"([^\"]+)\"".r.findAllMatchIn(text).map(_.group(1)).toVector
+      assertEquals(bounds.last, "+Inf")
+      assertEquals(bounds.init, bounds.init.sortBy(_.toDouble))
     }

@@ -38,13 +38,24 @@ final class Pool(
 
   private val dispatcher = Thread.ofVirtual().name(s"pool-$name").start(() => dispatchLoop())
 
-  /** Blocks until the request may be sent, or says why it will not be. */
-  def acquire(tenant: String, inputGuess: Long, maxOutput: Option[Long]): Either[Refused, Lease] =
+  /** Blocks until the request may be sent, or says why it will not be.
+    *
+    * @param patienceMs
+    *   how long the caller itself will wait, when it said so
+    */
+  def acquire(
+      tenant: String,
+      inputGuess: Long,
+      maxOutput: Option[Long],
+      patienceMs: Option[Long] = None
+  ): Either[Refused, Lease] =
     locked {
       val now = clock()
       lastId += 1
       val cost = costs(tenant).estimate(inputGuess, maxOutput)
-      val ticket = Ticket(lastId, tenant, cost, now, now + policies(tenant).maxWaitMs)
+      val maxWait = policies(tenant).maxWaitMs
+      val deadline = now + patienceMs.fold(maxWait)(math.min(maxWait, _))
+      val ticket = Ticket(lastId, tenant, cost, now, deadline)
       scheduler.offer(ticket) match
         case Left(_)     => Left(refused(Refusal.QueueFull, tenant))
         case Right(next) =>
