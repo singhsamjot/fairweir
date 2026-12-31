@@ -1,0 +1,283 @@
+:root {
+  color-scheme: light dark;
+  --page: #f4f6f5;
+  --ink: #16211d;
+  --quiet: #55625d;
+  --rule: #cdd5d1;
+  --chat: #1f5fd0;
+  --batch: #c9a45c;
+  --failed: #c02f2f;
+  --panel: #ffffff;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111715;
+    --ink: #e6ece9;
+    --quiet: #9daaa4;
+    --rule: #33403b;
+    --chat: #7aa9ff;
+    --batch: #a98645;
+    --failed: #ff7b72;
+    --panel: #19211e;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+  background: var(--page);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--chat);
+  outline-offset: 2px;
+}
+
+.brand {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 40px;
+}
+
+h1 {
+  max-width: 22ch;
+  margin: 0 0 16px;
+  font-size: clamp(1.75rem, 4.4vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 62ch;
+  margin: 0 0 32px;
+  color: var(--quiet);
+}
+
+.key,
+.dot,
+.cross {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.key::before,
+.dot::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.3em;
+  background: var(--chat);
+}
+
+.key.batch::before {
+  background: var(--batch);
+}
+
+.dot::before {
+  border-radius: 50%;
+}
+
+.cross::before {
+  content: "\00d7";
+  margin-right: 0.25em;
+  color: var(--failed);
+  font-weight: 700;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.controls {
+  position: sticky;
+  top: 24px;
+}
+
+#presets {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+#presets button {
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+#presets button:hover {
+  background: var(--panel);
+}
+
+#presets button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.knob {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 14px;
+  font-size: 0.875rem;
+}
+
+.knob output {
+  font-variant-numeric: tabular-nums;
+}
+
+.knob label {
+  color: var(--quiet);
+}
+
+.knob input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--chat);
+}
+
+#verdict {
+  min-height: 4.2em;
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.legend {
+  margin: 0 0 20px;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+#results section {
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--rule);
+}
+
+#results section.own {
+  border-top: 3px solid var(--ink);
+}
+
+#results h2 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0 0 14px;
+}
+
+dt {
+  color: var(--quiet);
+  font-size: 0.8125rem;
+}
+
+dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+svg {
+  display: block;
+}
+
+.grid {
+  stroke: var(--rule);
+}
+
+.tick {
+  fill: var(--quiet);
+  font-size: 12px;
+}
+
+.end {
+  text-anchor: end;
+}
+
+.mid {
+  text-anchor: middle;
+}
+
+circle.answered {
+  fill: var(--chat);
+  fill-opacity: 0.75;
+}
+
+.failed {
+  stroke: var(--failed);
+  stroke-width: 2;
+}
+
+rect.chat {
+  fill: var(--chat);
+}
+
+rect.batch {
+  fill: var(--batch);
+}
+
+footer {
+  max-width: 68ch;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  color: var(--quiet);
+}
+
+footer h2 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+
+@media (max-width: 800px) {
+  body {
+    padding: 16px 16px 48px;
+  }
+
+  .brand {
+    margin-bottom: 24px;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .controls {
+    position: static;
+  }
+
+  #presets button {
+    padding: 11px 10px;
+  }
+}

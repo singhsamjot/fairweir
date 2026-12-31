@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>fairweir lab: one LLM quota, two teams</title>
+    <meta
+      name="description"
+      content="See what happens to a chat product when a batch job shares its LLM rate limit, and how fair queueing changes it. Runs in your browser."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='8' width='16' height='8' fill='%23c9a45c'/%3E%3Crect y='4' width='16' height='4' fill='%231f5fd0'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <p class="brand">
+        <strong>fairweir</strong>
+        <a href="https://github.com/singhsamjot/fairweir">Source on GitHub</a>
+      </p>
+      <h1>A batch job and a chat product share one LLM quota. Who gets through?</h1>
+      <p class="lede">
+        <span class="key chat">Chat</span> requests come from people waiting for an answer.
+        <span class="key batch">Batch</span> workers send the next request as soon as the last one
+        ends. Change the traffic and compare three ways to share.
+      </p>
+    </header>
+    <main>
+      <form class="controls" aria-label="Traffic">
+        <div id="presets" role="group" aria-label="Examples"></div>
+        <div id="knobs"></div>
+      </form>
+      <div class="outcome">
+        <p id="verdict" aria-live="polite"></p>
+        <p class="legend">
+          Each <span class="dot">dot</span> is a chat request that was answered, placed by how long
+          it waited. Each <span class="cross">cross</span> is one that failed.
+        </p>
+        <div id="results"></div>
+        <noscript>The lab needs JavaScript. The README describes the same comparison.</noscript>
+      </div>
+    </main>
+    <footer>
+      <h2>What this is, and what it is not</h2>
+      <p>
+        This is a simulation of three minutes of traffic, not a measurement. The scheduling code is
+        the gateway's own, compiled to JavaScript. Everything around it is simplified:
+      </p>
+      <ul>
+        <li>The provider refills its quota continuously and allows a 10-second burst.</li>
+        <li>
+          Going direct, clients retry a refusal twice after the delay the provider asks for, as
+          OpenAI's SDKs do by default. More retries would answer more requests, later.
+        </li>
+        <li>
+          Going direct also lets the batch job finish more requests, but smaller ones: those fit the
+          gaps more often, and chat gets almost nothing.
+        </li>
+        <li>In both queues, a request fails after waiting 60 seconds.</li>
+        <li>Request sizes vary by 40% either way. The random numbers are the same on every run.</li>
+      </ul>
+      <p>
+        To measure the real gateway over HTTP on your own machine, run
+        <code>java -jar fairweir.jar demo</code>.
+      </p>
+    </footer>
+    <script src="main.js"></script>
+  </body>
+</html>
