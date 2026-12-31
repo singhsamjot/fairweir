@@ -48,12 +48,21 @@ final class Gateway(config: GatewayConfig) extends AutoCloseable:
         case _ => fail(exchange, 404, "unsupported_path", "fairweir does not forward this path")
 
   private def handleAdmin(exchange: HttpExchange): Unit =
-    val snapshots = pools.map((_, pool) => pool.name -> pool.snapshot())
-    exchange.path match
-      case "/metrics" =>
-        respond(exchange, 200, "text/plain; version=0.0.4", metrics.exposition(snapshots))
-      case "/status" => respond(exchange, 200, "application/json", Status.render(snapshots))
-      case _         => fail(exchange, 404, "not_found", "try /metrics or /status")
+    try
+      val snapshots = pools.map((_, pool) => pool.name -> pool.snapshot())
+      exchange.path match
+        case "/metrics" =>
+          respond(exchange, 200, "text/plain; version=0.0.4", metrics.exposition(snapshots))
+        case "/status" => respond(exchange, 200, "application/json", Status.render(snapshots))
+        case _         => fail(exchange, 404, "not_found", "try /metrics or /status")
+    catch
+      case _: BoardUnreachable =>
+        fail(
+          exchange,
+          503,
+          "fairweir_board_unreachable",
+          "the shared quota board is not reachable"
+        )
 
   private def listModels(exchange: HttpExchange, path: String): Unit =
     reachUpstream(exchange, upstreamRequest(exchange, path).GET().build())
@@ -179,6 +188,14 @@ final class Gateway(config: GatewayConfig) extends AutoCloseable:
       case Refusal.WaitedTooLong =>
         fail(exchange, 429, "fairweir_wait_timeout", "no quota became available in time")
         Outcome.WaitedTooLong
+      case Refusal.BoardUnreachable =>
+        fail(
+          exchange,
+          503,
+          "fairweir_board_unreachable",
+          "the shared quota board is not reachable"
+        )
+        Outcome.BoardUnreachable
 
   /** Sends the request, or answers 502 itself when the upstream cannot be reached. */
   private def reachUpstream(

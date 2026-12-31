@@ -39,6 +39,8 @@ The gateway's `Pool` puts one lock around that value. A dispatcher thread wakes 
 
 When several copies share a quota, that same scheduler lives on a board. Each copy offers its tickets to the board and waits. The board admits in the usual fair order, so a team that arrives on a quiet copy still goes ahead of another team's backlog on a busy one.
 
+The board process holds a fence file before it admits. If the board stops, joining copies refuse new requests; they do not fall back to a local scheduler. A replacement may admit only after it holds that same fence. Admissions the previous board recorded stay charged until a copy settles them or `share.admission-bound` expires. That keeps a restart from treating the quota as untouched while earlier requests may still be running. The fence is a lock and a ledger on disk. It is not consensus, and it does not make the board highly available.
+
 ## Simulated and measured
 
 `fairweir demo` measures: real HTTP on loopback, against a mock provider. The lab simulates, and lists its simplifications at the bottom of the page. Neither says how a particular provider behaves under your load.

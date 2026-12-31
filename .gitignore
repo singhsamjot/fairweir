@@ -12,3 +12,6 @@ site/
 .DS_Store
 .env
 /fairweir.conf
+/fairweir-board.fence
+/fairweir-board.fence.lock
+/fairweir-board.fence.tmp

@@ -33,6 +33,13 @@ final class MockProvider(
   private def handle(exchange: HttpExchange): Unit =
     if exchange.path == "/v1/models" then
       respond(exchange, 200, "application/json", """{"object":"list","data":[{"id":"mock-1"}]}""")
+    else if exchange.path == "/stats" then
+      respond(
+        exchange,
+        200,
+        "application/json",
+        s"""{"accepted":${accepted.get},"refused":${refused.get}}"""
+      )
     else
       val body = exchange.getRequestBody.readAllBytes()
       RequestShape.parse(body) match

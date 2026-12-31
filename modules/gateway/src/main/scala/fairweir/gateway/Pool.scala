@@ -9,6 +9,7 @@ import scala.collection.mutable
 enum Refusal:
   case QueueFull
   case WaitedTooLong
+  case BoardUnreachable
 
 final case class Refused(reason: Refusal, retryAfterMs: Long)
 
