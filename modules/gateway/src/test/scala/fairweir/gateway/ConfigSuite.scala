@@ -50,6 +50,12 @@ class ConfigSuite extends FunSuite:
       )
     )
 
+  test("rejects settings it does not know, so a typo cannot change the shares"):
+    assert(problem(minimal + "tenants.chat.wieght = 5").contains("unknown setting wieght"))
+    assert(problem(minimal + "tenant-defaults.wait = 5s").contains("unknown setting wait"))
+    assert(problem(minimal + "pools.main.tpm = 5").contains("unknown setting tpm"))
+    assert(problem(minimal + "limits = {}").contains("unknown setting limits"))
+
   test("a summary never contains a key"):
     val config = GatewayConfig.parse(minimal + """upstream.api-key = "upstream-secret"""")
     val text = Main.describe(config)

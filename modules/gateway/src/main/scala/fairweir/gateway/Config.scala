@@ -34,6 +34,10 @@ final class InvalidConfig(message: String) extends Exception(message)
 
 object GatewayConfig:
   private val MinKeyLength = 16
+  private val Sections = Set("tenant-defaults", "tenants", "pools")
+  private val PolicyKeys = Set("weight", "max-queued", "max-wait")
+  private val PoolKeys =
+    Set("models", "tokens-per-minute", "requests-per-minute", "max-concurrent", "burst", "cushion")
 
   def load(path: Path): GatewayConfig =
     if !Files.isReadable(path) then throw InvalidConfig(s"cannot read $path")
@@ -50,6 +54,20 @@ object GatewayConfig:
       case e: IllegalArgumentException => throw InvalidConfig(e.getMessage)
 
   private def read(root: Hocon): GatewayConfig =
+    rejectUnknown(root, "", Set("listen", "admin", "upstream", "max-body-size") ++ Sections)
+    rejectUnknown(root, "listen", Set("host", "port"))
+    rejectUnknown(root, "admin", Set("enabled", "host", "port"))
+    rejectUnknown(
+      root,
+      "upstream",
+      Set("base-url", "api-key", "response-timeout", "max-attempts")
+    )
+    rejectUnknown(root, "tenant-defaults", PolicyKeys)
+    entries(root, "tenants")((name, _) =>
+      rejectUnknown(root, entryPath("tenants", name), PolicyKeys + "api-key")
+    )
+    entries(root, "pools")((name, _) => rejectUnknown(root, entryPath("pools", name), PoolKeys))
+
     val defaults = root.getConfig("tenant-defaults")
     GatewayConfig(
       listen = address(root.getConfig("listen")),
@@ -93,7 +111,20 @@ object GatewayConfig:
       .asScala
       .toVector
       .sorted
-      .map(name => read(name, root.getConfig(s"$path.${ConfigUtil.quoteString(name)}")))
+      .map(name => read(name, root.getConfig(entryPath(path, name))))
+
+  private def entryPath(section: String, name: String) =
+    s"$section.${ConfigUtil.quoteString(name)}"
+
+  /** A misspelt weight would otherwise be ignored, and the shares would silently be wrong. */
+  private def rejectUnknown(root: Hocon, path: String, known: Set[String]): Unit =
+    val section = if path.isEmpty then root else root.getConfig(path)
+    section.root.keySet.asScala.toVector.sorted.find(!known(_)).foreach { key =>
+      val where = if path.isEmpty then "" else s" in $path"
+      throw InvalidConfig(
+        s"unknown setting $key$where; known: ${known.toVector.sorted.mkString(", ")}"
+      )
+    }
 
   private def validated(c: GatewayConfig): GatewayConfig =
     val keys = c.tenants.map(_.apiKey)
