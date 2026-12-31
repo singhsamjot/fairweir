@@ -135,7 +135,7 @@ The scheduler is an immutable value that never reads a clock. The gateway, the s
 | Module | What it holds |
 | --- | --- |
 | [`modules/core`](modules/core) | The scheduler, token buckets and cost estimates, and a deterministic simulator. No dependencies. |
-| [`modules/gateway`](modules/gateway) | HTTP, streaming, configuration, metrics, the mock provider and the demo. JDK HTTP server and client on virtual threads. |
+| [`modules/gateway`](modules/gateway) | HTTP, streaming, configuration, metrics, the mock provider and the demo. The JDK HTTP server runs each request on its own platform thread, because on Java 21 that server pins a virtual thread while it reads or writes a socket. |
 | [`modules/lab`](modules/lab) | The browser lab. |
 
 ## What you get

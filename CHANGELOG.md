@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- HTTP requests run on a platform thread each. On Java 21 the JDK HTTP server pins a virtual thread while it reads or writes a socket, and a burst of concurrent requests could stall the mock provider until callers timed out. Two copies sharing one mock now finish that burst without the upstream timing out.
 - A standby board waits while another process holds the fence, then takes the fence, restores leftover admissions, and serves the same board address. Joining copies still refuse while no board is reachable and do not switch to local mode. Two boards cannot both admit. This is not high availability and not consensus. `scripts/standby-demo.sh` shows the wait, the refusals, and sharing resuming against the mock provider.
 
 ## 0.2.1

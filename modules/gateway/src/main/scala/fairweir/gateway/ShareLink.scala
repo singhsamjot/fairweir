@@ -11,6 +11,7 @@ import java.net.http.HttpResponse.BodyHandlers
 import java.nio.charset.StandardCharsets.UTF_8
 import java.security.MessageDigest
 import java.time.Duration
+import java.util.concurrent.locks.ReentrantLock
 
 /** The board cannot be reached. A joining copy must refuse work rather than spend the quota alone.
   */
@@ -193,15 +194,18 @@ final class ShareServer(
 final class HttpShareLink(baseUrl: String, key: Option[String]) extends ShareLink:
   @volatile private var client = newClient()
   private val root = baseUrl.stripSuffix("/")
+  private val clientLock = ReentrantLock()
 
   private def newClient(): HttpClient =
     HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build()
 
-  private def resetClient(): Unit = synchronized {
-    val previous = client
-    client = newClient()
-    previous.shutdownNow()
-  }
+  private def resetClient(): Unit =
+    clientLock.lock()
+    try
+      val previous = client
+      client = newClient()
+      previous.shutdownNow()
+    finally clientLock.unlock()
 
   def join(instance: String): Unit = post("/share/v1/join", ujson.Obj("instance" -> instance))
   def heartbeat(instance: String): Unit =

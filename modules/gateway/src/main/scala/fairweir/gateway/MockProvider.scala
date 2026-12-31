@@ -6,6 +6,7 @@ import fairweir.gateway.Http.*
 
 import java.nio.charset.StandardCharsets.UTF_8
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.locks.ReentrantLock
 
 /** A stand-in for a hosted model API: it meters tokens per minute, refuses with 429 and a retry
   * delay, sends rate-limit headers, and streams when asked. It generates filler text.
@@ -20,6 +21,7 @@ final class MockProvider(
   private var bucket = TokenBucket.perMinute(tokensPerMinute, burstSeconds, now)
   private val accepted = AtomicInteger()
   private val refused = AtomicInteger()
+  private val admitLock = ReentrantLock()
 
   val server: Server = serve(address)(handle)
 
@@ -59,12 +61,14 @@ final class MockProvider(
             accepted.incrementAndGet()
             answer(exchange, ujson.read(body), shape, output)
 
-  private def admit(tokens: Long): (Long, Long) = synchronized {
-    bucket = bucket.at(now)
-    val wait = bucket.msUntil(tokens.toDouble)
-    if wait == 0 then bucket = bucket.take(tokens.toDouble)
-    (wait, bucket.level.toLong)
-  }
+  private def admit(tokens: Long): (Long, Long) =
+    admitLock.lock()
+    try
+      bucket = bucket.at(now)
+      val wait = bucket.msUntil(tokens.toDouble)
+      if wait == 0 then bucket = bucket.take(tokens.toDouble)
+      (wait, bucket.level.toLong)
+    finally admitLock.unlock()
 
   private def answer(
       exchange: HttpExchange,

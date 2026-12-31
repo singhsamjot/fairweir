@@ -2,6 +2,7 @@ package fairweir.gateway
 
 import fairweir.core.*
 
+import java.util.concurrent.locks.ReentrantLock
 import scala.collection.mutable
 
 /** A pool whose scheduler lives on a [[ShareLink]]. Cost estimates stay on this copy. */
@@ -14,6 +15,12 @@ final class SharedPool(
   private var costs = policies.transform((_, _) => CostModel())
   @volatile private var closed = false
   private val pending = mutable.ArrayBuffer.empty[() => Unit]
+  private val lock = ReentrantLock()
+
+  private def locked[A](body: => A): A =
+    lock.lock()
+    try body
+    finally lock.unlock()
 
   def acquire(
       tenant: String,
@@ -22,7 +29,7 @@ final class SharedPool(
       patienceMs: Option[Long] = None
   ): Either[Refused, QuotaLease] =
     try
-      val cost = synchronized(costs(tenant).estimate(inputGuess, maxOutput))
+      val cost = locked(costs(tenant).estimate(inputGuess, maxOutput))
       val maxWait = policies(tenant).maxWaitMs
       val wait = patienceMs.fold(maxWait)(math.min(maxWait, _))
       val enqueuedAt = link.now
@@ -35,14 +42,14 @@ final class SharedPool(
   def snapshot(): Snapshot = link.snapshot(name)
 
   def flushPending(): Unit =
-    val leftover = synchronized {
+    val leftover = locked {
       val items = pending.toVector
       pending.clear()
       items
     }
     leftover.foreach { action =>
       try action()
-      catch case _: BoardUnreachable => synchronized(pending += action)
+      catch case _: BoardUnreachable => locked(pending += action)
     }
 
   def close(): Unit = closed = true
@@ -83,7 +90,7 @@ final class SharedPool(
 
   private def later(action: () => Unit): Unit =
     try action()
-    catch case _: BoardUnreachable => synchronized(pending += action)
+    catch case _: BoardUnreachable => locked(pending += action)
 
   final class Lease(
       id: Long,
@@ -93,34 +100,47 @@ final class SharedPool(
       admittedAt: Long
   ) extends QuotaLease:
     private var open = true
+    private val leaseLock = ReentrantLock()
+
+    private def withLease[A](body: => A): A =
+      leaseLock.lock()
+      try body
+      finally leaseLock.unlock()
 
     def waitedMs: Long = admittedAt - enqueuedAt
 
-    def settle(usage: Usage): Unit = synchronized {
-      if open then
-        open = false
-        costs = costs.updated(tenant, costs(tenant).observe(inputGuess, usage))
-        later(() => link.settle(name, id, usage.total))
-    }
+    def settle(usage: Usage): Unit =
+      val send = withLease {
+        if open then
+          open = false
+          locked {
+            costs = costs.updated(tenant, costs(tenant).observe(inputGuess, usage))
+          }
+          true
+        else false
+      }
+      if send then later(() => link.settle(name, id, usage.total))
 
-    def settleWithOutput(outputTokens: Long): Usage = synchronized {
-      val input = math.ceil(inputGuess * costs(tenant).inputRatio).toLong
+    def settleWithOutput(outputTokens: Long): Usage =
+      val input = locked(math.ceil(inputGuess * costs(tenant).inputRatio).toLong)
       val usage = Usage(input, outputTokens)
       settle(usage)
       usage
-    }
 
-    def abandon(): Unit = synchronized {
-      if open then
-        open = false
-        later(() => link.settle(name, id, 0))
-    }
+    def abandon(): Unit =
+      val send = withLease {
+        if open then
+          open = false
+          true
+        else false
+      }
+      if send then later(() => link.settle(name, id, 0))
 
     def retryAfter(delayMs: Long): Either[Refused, QuotaLease] =
       try
         hold(delayMs)
         link.requeue(name, id)
-        open = false
+        withLease { open = false }
         awaitTurn(id, tenant, inputGuess, enqueuedAt)
       catch case _: BoardUnreachable => Left(refused(Refusal.BoardUnreachable, tenant))
 
