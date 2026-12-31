@@ -132,6 +132,28 @@ class FairSchedulerSuite extends FunSuite:
       .offerAll(ticket(1, "chat", 1), ticket(2, "chat", 1))
     assertEquals(s.drain(), Vector(1L -> 0L, 2L -> 1_000L))
 
+  private def firstTen(limits: Limits): Map[String, Int] =
+    val small = (1L to 40L).map(ticket(_, "batch", 100))
+    val large = (41L to 80L).map(ticket(_, "chat", 1_000))
+    val order = scheduler(limits).offerAll((small ++ large)*).drain().map(_._1).take(10)
+    Map("batch" -> order.count(_ <= 40), "chat" -> order.count(_ > 40))
+
+  test("many tiny requests cannot take every slot when requests are the scarce limit"):
+    val both = Limits(Some(600_000), requestsPerMinute = Some(60), burstSeconds = 1)
+    assertEquals(firstTen(both), Map("batch" -> 5, "chat" -> 5))
+    assertEquals(firstTen(both.copy(tokensPerMinute = None)), Map("batch" -> 5, "chat" -> 5))
+
+  test("settling and requeueing change the share by what was charged"):
+    val both = Limits(Some(60_000), requestsPerMinute = Some(60), burstSeconds = 60)
+    val (running, _) = scheduler(both).offerAll(ticket(1, "chat", 3_000)).poll(0)
+    assertEquals(running.tenants("chat").service, 3_000.0)
+    assertEquals(running.settle(1, 10, 0).tenants("chat").service, 1_000.0)
+    assertEquals(running.requeue(1, 0).tenants("chat").service, 0.0)
+
+  test("a request limit with room to spare leaves shares counted in tokens"):
+    val both = Limits(Some(60_000), requestsPerMinute = Some(6_000), burstSeconds = 1)
+    assertEquals(firstTen(both), firstTen(both.copy(requestsPerMinute = None)))
+
   test("a cushion delays admission until it is covered, without lowering the rate"):
     val limits = Limits(tokensPerMinute = Some(60_000), burstSeconds = 4, cushion = 0.25)
     val s = scheduler(limits).offerAll((1L to 6L).map(ticket(_, "batch"))*)

@@ -5,10 +5,11 @@ import scala.collection.immutable.Queue
 
 /** Shares one upstream quota between tenants in proportion to their weights.
   *
-  * This is start-time fair queueing over estimated tokens. Each tenant carries a counter of tokens
-  * served divided by its weight, and the waiting tenant with the lowest counter always goes next. A
-  * tenant that returns from idle starts at the current virtual time, so it is served promptly but
-  * cannot cash in the time it was away.
+  * This is start-time fair queueing over estimated tokens. Each tenant carries a counter of what it
+  * was served divided by its weight, and the waiting tenant with the lowest counter always goes
+  * next. A request is charged for whichever limit it uses more of, see [[charged]]. A tenant that
+  * returns from idle starts at the current virtual time, so it is served promptly but cannot cash
+  * in the time it was away.
   *
   * Output length is unknown when a request is admitted, so counters and buckets are charged with an
   * estimate and corrected by [[settle]].
@@ -47,6 +48,7 @@ final case class FairScheduler private (
   def settle(id: Long, actualTokens: Long, now: Long): FairScheduler =
     inFlight.get(id).fold(this) { ticket =>
       val difference = (actualTokens - ticket.cost).toDouble
+      val correction = charged(actualTokens) - charged(ticket.cost)
       val tenant = tenants(ticket.tenant)
       refill(now)
         .copy(inFlight = inFlight - id)
@@ -54,7 +56,7 @@ final case class FairScheduler private (
         .updated(
           ticket.tenant,
           tenant.copy(
-            service = tenant.service + difference / tenant.policy.weight,
+            service = tenant.service + correction / tenant.policy.weight,
             tokensServed = tenant.tokensServed + actualTokens
           )
         )
@@ -74,7 +76,7 @@ final case class FairScheduler private (
           ticket.tenant,
           tenant.copy(
             queue = before.enqueue(ticket).enqueueAll(after),
-            service = tenant.service - ticket.cost / tenant.policy.weight
+            service = tenant.service - charged(ticket.cost) / tenant.policy.weight
           )
         )
     }
@@ -130,6 +132,18 @@ final case class FairScheduler private (
       pausedForMs = math.max(0L, pausedUntil - now)
     )
 
+  /** What a request costs its tenant's share, in tokens.
+    *
+    * With a token and a request limit, one request is worth at least `tokensPerMinute /
+    * requestsPerMinute` tokens. Otherwise a tenant with many tiny requests would take nearly every
+    * slot whenever requests are the limit that runs out. With only a request limit, each counts as 1.
+    */
+  private def charged(tokens: Long): Double =
+    (limits.tokensPerMinute, limits.requestsPerMinute) match
+      case (Some(perMinute), Some(requests)) => math.max(tokens.toDouble, perMinute / requests)
+      case (None, Some(_))                   => 1.0
+      case _                                 => tokens.toDouble
+
   private def updated(name: String, tenant: Tenant): FairScheduler =
     copy(tenants = tenants.updated(name, tenant))
 
@@ -170,7 +184,7 @@ final case class FairScheduler private (
                 name,
                 tenant.copy(
                   queue = tenant.queue.tail,
-                  service = tenant.service + ticket.cost / tenant.policy.weight
+                  service = tenant.service + charged(ticket.cost) / tenant.policy.weight
                 )
               ),
               tokens = tokens.map(_.take(ticket.cost.toDouble)),

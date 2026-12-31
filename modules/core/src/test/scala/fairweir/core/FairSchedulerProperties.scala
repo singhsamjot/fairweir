@@ -29,24 +29,32 @@ class FairSchedulerProperties extends ScalaCheckSuite:
       .flatten
       .toVector
 
+  /** Ranges from never binding to always binding, given request sizes up to `MaxCost`. */
+  private val requestLimits = Gen.option(Gen.chooseNum(10.0, 200.0))
+
   property("two busy tenants never drift further apart than one request each"):
-    forAll(costs, costs, weights, weights) { (a, b, weightA, weightB) =>
-      val empty = FairScheduler(
-        Limits(tokensPerMinute = Some(Rate), burstSeconds = 6),
-        Map("a" -> patient(weightA), "b" -> patient(weightB)),
-        0
-      )
-      val order = admissions(offerAll(offerAll(empty, "a", a, 0), "b", b, 1_000)).map(_._2)
-      val whileBothWait =
-        order.take(
-          math.min(order.lastIndexWhere(_.tenant == "a"), order.lastIndexWhere(_.tenant == "b"))
+    // Shrinking five generators of long lists takes minutes and can leave the valid range.
+    forAllNoShrink(costs, costs, weights, weights, requestLimits) {
+      (a, b, weightA, weightB, requests) =>
+        val floor = requests.fold(0.0)(Rate / _)
+        val empty = FairScheduler(
+          Limits(Some(Rate), requestsPerMinute = requests, burstSeconds = 6),
+          Map("a" -> patient(weightA), "b" -> patient(weightB)),
+          0
         )
-      val gaps = whileBothWait
-        .scanLeft((0.0, 0.0)) { case ((x, y), t) =>
-          if t.tenant == "a" then (x + t.cost / weightA, y) else (x, y + t.cost / weightB)
-        }
-        .map((x, y) => math.abs(x - y))
-      gaps.max <= MaxCost / weightA + MaxCost / weightB + 1e-6
+        val order = admissions(offerAll(offerAll(empty, "a", a, 0), "b", b, 1_000)).map(_._2)
+        val whileBothWait =
+          order.take(
+            math.min(order.lastIndexWhere(_.tenant == "a"), order.lastIndexWhere(_.tenant == "b"))
+          )
+        val gaps = whileBothWait
+          .scanLeft((0.0, 0.0)) { case ((x, y), t) =>
+            val share = math.max(t.cost.toDouble, floor)
+            if t.tenant == "a" then (x + share / weightA, y) else (x, y + share / weightB)
+          }
+          .map((x, y) => math.abs(x - y))
+        val largest = math.max(MaxCost.toDouble, floor)
+        gaps.max <= largest / weightA + largest / weightB + 1e-6
     }
 
   property("admitted tokens never exceed the burst plus the refill"):
