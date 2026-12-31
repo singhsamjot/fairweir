@@ -23,7 +23,7 @@ final class Pool(
     limits: Limits,
     policies: Map[String, TenantPolicy],
     clock: () => Long = () => System.nanoTime() / 1_000_000
-) extends AutoCloseable:
+) extends QuotaPool:
   private val lock = ReentrantLock()
   private val changed = lock.newCondition()
 
@@ -48,7 +48,7 @@ final class Pool(
       inputGuess: Long,
       maxOutput: Option[Long],
       patienceMs: Option[Long] = None
-  ): Either[Refused, Lease] =
+  ): Either[Refused, QuotaLease] =
     locked {
       val now = clock()
       lastId += 1
@@ -75,7 +75,8 @@ final class Pool(
   /** Permission to send one request. The first of `settle`, `abandon` or `retryAfter` ends it, and
     * later calls do nothing.
     */
-  final class Lease private[Pool] (ticket: Ticket, inputGuess: Long, admittedAt: Long):
+  final class Lease private[Pool] (ticket: Ticket, inputGuess: Long, admittedAt: Long)
+      extends QuotaLease:
 
     def waitedMs: Long = admittedAt - ticket.enqueuedAt
 
@@ -98,7 +99,7 @@ final class Pool(
 
     /** The upstream refused the request for now. Holds the whole pool, then waits for a new turn.
       */
-    def retryAfter(delayMs: Long): Either[Refused, Lease] = locked {
+    def retryAfter(delayMs: Long): Either[Refused, QuotaLease] = locked {
       hold(delayMs)
       scheduler = scheduler.requeue(ticket.id, clock())
       awaitTurn(ticket, inputGuess)
@@ -116,7 +117,7 @@ final class Pool(
       scheduler = scheduler.settle(ticket.id, tokens, clock())
       changed.signal()
 
-  private def awaitTurn(ticket: Ticket, inputGuess: Long): Either[Refused, Lease] =
+  private def awaitTurn(ticket: Ticket, inputGuess: Long): Either[Refused, QuotaLease] =
     val waiter = Waiter(lock.newCondition())
     waiting(ticket.id) = waiter
     changed.signal()

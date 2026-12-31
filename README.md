@@ -142,7 +142,7 @@ The scheduler is an immutable value that never reads a clock. The gateway, the s
 
 ## Limits of this version
 
-- It runs as **one process**. Two copies would each spend the whole quota.
+- By default it runs as **one process**, which owns the quota. Two copies can share one quota through a small board (`share.mode = host` on one process, or `fairweir share`, and `share.mode = join` on the others). That board is still a single process: if it stops, sharing stops. Redis is not required.
 - Output length is unknown until a response ends, so each request is charged an estimate that is corrected afterwards. **Shares even out over time, not request by request.**
 - A client that disappears while its request is queued is noticed only when the answer is sent. SDK timeouts are handled; a killed process is not.
 - If a stream doesn't report usage, output is estimated from the text. Set `stream_options.include_usage` for exact numbers.
@@ -165,7 +165,7 @@ What fairweir aims to add is a scheduler small enough to check: one JAR without 
 
 ## Where this is going
 
-- [Several copies of the gateway](https://github.com/singhsamjot/fairweir/issues/1) that share one quota and keep the shares, designed in the simulator first.
+- [Several copies of the gateway](https://github.com/singhsamjot/fairweir/issues/1) can share one quota through the board. Running the board itself in more than one process is still open.
 - [Separate input and output limits](https://github.com/singhsamjot/fairweir/issues/3), which extends the charging rule to more than two limits.
 - [Real providers](https://github.com/singhsamjot/fairweir/issues/4): how good the estimates are, reasoning models included.
 - [Fairness between agent runs](https://github.com/singhsamjot/fairweir/issues/6) inside one team, not only between teams.

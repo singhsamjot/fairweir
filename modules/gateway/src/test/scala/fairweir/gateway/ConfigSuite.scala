@@ -61,3 +61,32 @@ class ConfigSuite extends FunSuite:
     val text = Main.describe(config)
     assert(!text.contains("key-0123456789") && !text.contains("upstream-secret"), text)
     assert(text.contains("chat: at least 75%"), text)
+    assert(text.contains("this process owns the quota"), text)
+
+  test("share mode defaults to one process owning the quota"):
+    assertEquals(GatewayConfig.parse(minimal).share, ShareSettings.Local)
+
+  test("a host board on loopback needs no share key"):
+    val config = GatewayConfig.parse(minimal + """share { mode = host, listen.port = 9191 }""")
+    assertEquals(
+      config.share,
+      ShareSettings.Host(Address("127.0.0.1", 9191), None, 6_000)
+    )
+
+  test("joining a board needs its address"):
+    val config =
+      GatewayConfig.parse(minimal + """share { mode = join, connect = "http://127.0.0.1:9191/" }""")
+    assertEquals(
+      config.share,
+      ShareSettings.Join(java.net.URI.create("http://127.0.0.1:9191"), None)
+    )
+    assert(problem(minimal + "share.mode = join").contains("connect"))
+
+  test("a share key is required when the board is not on loopback"):
+    val hosted = minimal + """share { mode = host, listen.host = "0.0.0.0" }"""
+    assert(problem(hosted).contains("share.key"))
+    assert(problem(hosted + "\n" + """share.key = "short"""").contains("at least 16"))
+    val text = Main.describe(
+      GatewayConfig.parse(hosted + "\n" + """share.key = "share-key-0123456789"""")
+    )
+    assert(!text.contains("share-key-0123456789"), text)

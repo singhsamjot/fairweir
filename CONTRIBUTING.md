@@ -19,6 +19,7 @@ With Docker, `docker build -t fairweir . && scripts/smoke-test-image.sh fairweir
 - **The core stays pure.** Nothing in `modules/core` reads a clock, blocks or does I/O. It must also compile to JavaScript.
 - **A change to the scheduler needs a test that fails without it.** The properties in `FairSchedulerProperties` must hold for every sequence of events.
 - **Gateway behavior is tested over HTTP** in `GatewaySuite`, against a scripted upstream.
+- **Sharing a quota across copies is tested over HTTP** in `ShareSuite`, against one mock provider and one board.
 - **Say where numbers come from.** Text that quotes a result states whether it was simulated or measured.
 
 ## Publishing the lab

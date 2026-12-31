@@ -37,6 +37,8 @@ One low estimate could still push the provider over its limit, so part of the bu
 
 The gateway's `Pool` puts one lock around that value. A dispatcher thread wakes when something changes or the next request could fit. Each waiting request blocks its own virtual thread, so the code reads from top to bottom without callbacks.
 
+When several copies share a quota, that same scheduler lives on a board. Each copy offers its tickets to the board and waits. The board admits in the usual fair order, so a team that arrives on a quiet copy still goes ahead of another team's backlog on a busy one.
+
 ## Simulated and measured
 
 `fairweir demo` measures: real HTTP on loopback, against a mock provider. The lab simulates, and lists its simplifications at the bottom of the page. Neither says how a particular provider behaves under your load.

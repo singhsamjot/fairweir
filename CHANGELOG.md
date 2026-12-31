@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Several gateway copies can share one quota. One process hosts a board; the others join it. Without that setting, a single process still owns the limit. Tests cover two copies in front of one mock provider, and a busy copy leaving the other a fair share.
 - The Docker image is tested. CI builds it and sends chat requests through a running container. The Dockerfile itself needed no changes.
 - CI checks formatting, runs all tests, builds the JAR and updates the browser lab when it changes.
 
