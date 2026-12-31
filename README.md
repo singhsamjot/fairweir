@@ -6,9 +6,9 @@
 [Configuration](docs/configuration.md) ·
 [How it works](docs/how-it-works.md)
 
-LLM providers set rate limits per account, not per team. When a nightly backfill and a chat product share an account, the backfill keeps the quota at zero and the chat requests get `429 Too Many Requests`. Raising the limit only makes the backfill faster.
+LLM providers set rate limits per account, not per team. When a nightly backfill and a chat product share an account, the backfill keeps the quota at zero and the chat requests get `429 Too Many Requests`. A higher limit only helps until the backfill grows into it.
 
-fairweir is a small gateway that sits in front of any OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share.
+fairweir is a small gateway that sits in front of an OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share.
 
 ![The fairweir lab comparing three ways to share a quota: going direct, one shared queue, and fairweir](docs/images/lab.png)
 
@@ -19,7 +19,7 @@ fairweir is a small gateway that sits in front of any OpenAI-compatible API. Eac
 You need Java 21 or later (tested on 21). No account or API key is involved.
 
 ```bash
-curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.1.0/fairweir.jar
+curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.1.1/fairweir.jar
 java -jar fairweir.jar demo
 ```
 
@@ -74,7 +74,7 @@ from openai import OpenAI
 client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key=CHAT_KEY)
 ```
 
-To try this without an account, run `java -jar fairweir.jar mock` in one terminal and serve [`examples/local-mock.conf`](examples/local-mock.conf) in another. For a self-hosted model server, [`examples/vllm.conf`](examples/vllm.conf) shares a number of concurrent requests instead of a token quota.
+To try this without an account, run `java -jar fairweir.jar mock` in one terminal and serve [`examples/local-mock.conf`](examples/local-mock.conf) in another. For a self-hosted model server, [`examples/vllm.conf`](examples/vllm.conf) shares a number of concurrent requests instead of a token quota. It is a starting point and has not been tested against vLLM.
 
 ### Docker
 
@@ -117,7 +117,8 @@ The scheduler is an immutable value that never reads a clock. The gateway, the s
 
 ## What you get
 
-- **Fair shares by weight**, counted in tokens, with no quota wasted while anyone is waiting.
+- **Fair shares by weight**, counted in tokens. An idle team's share goes to whoever is waiting.
+- **Fair when requests run out first, too.** A request is charged for whichever limit it uses more of, so a team sending many tiny requests can't take every slot.
 - **Limits on tokens per minute, requests per minute and concurrent requests**, in any combination.
 - **Streaming** passed through as it arrives.
 - **Refusals handled once, centrally.** If the provider still sends a 429, the gateway waits as long as it asks and tries again.
@@ -133,20 +134,32 @@ The scheduler is an immutable value that never reads a clock. The gateway, the s
 ## Limits of this version
 
 - It runs as **one process**. Two copies would each spend the whole quota.
-- Output length is unknown until a response ends, so shares are **exact over time, not per request**.
+- Output length is unknown until a response ends, so each request is charged an estimate that is corrected afterwards. **Shares even out over time, not request by request.**
 - A client that disappears while its request is queued is noticed only when the answer is sent. SDK timeouts are handled; a killed process is not.
 - If a stream doesn't report usage, output is estimated from the text. Set `stream_options.include_usage` for exact numbers.
 - It speaks OpenAI-style APIs: chat completions, responses, completions and embeddings. Limits that count input and output separately, as Anthropic's do, are not modelled.
 - There is no TLS. Run it on a private network or behind a proxy that adds it.
-- It has been tested against the bundled mock provider and with OpenAI's Python SDK as the client. It has **not yet been run against a paid provider under load**.
+- It has been tested against the bundled mock provider and with OpenAI's Python SDK as the client. It has **not been run against a real provider yet**.
 
 ## Alternatives
 
-- [LiteLLM](https://github.com/BerriAI/litellm) is a full gateway with a much wider scope. Its [priority reservation](https://docs.litellm.ai/docs/proxy/dynamic_rate_limit) is an enterprise feature and refuses requests over a share instead of queueing them. Fair queueing has been [requested](https://github.com/BerriAI/litellm/issues/50054) and has open pull requests.
+- [LiteLLM](https://github.com/BerriAI/litellm) is a full gateway with a much wider scope. Its [priority reservation](https://docs.litellm.ai/docs/proxy/dynamic_rate_limit) needs an enterprise licence and refuses requests over a share. It can also [queue by priority](https://github.com/BerriAI/litellm/pull/51892) after a provider refuses a request, for chat without streaming. Taking turns between tenants is [requested](https://github.com/BerriAI/litellm/issues/50054) and [proposed](https://github.com/BerriAI/litellm/pull/42029).
+- [obleth-gateway](https://github.com/thediymaker/obleth-gateway) (Rust) also does weighted fair queueing with cost estimates that are corrected later. It is a much larger platform, with budgets, a dashboard, and Postgres, Redis and ClickHouse alongside.
+- [Backpressure](https://github.com/3s-rg/backpressure) (Python and Go) puts the gate in the workers instead of a proxy and shares state through Valkey. Its [paper](https://arxiv.org/abs/2611.02926) is a good description of the problem.
+- [llm-d](https://llm-d.ai/docs/architecture/router/flow-control) takes turns between tenants, request by request, in front of model servers you run on Kubernetes.
 - [tokengate](https://github.com/vivekkeshava/tokengate) (Java), [Tyr](https://github.com/janbalangue/tyr-admission-controller) (TypeScript) and [Overlaat](https://github.com/tdamsma/overlaat) (Python, beside LiteLLM) work on the same problem in other ways.
 - [ollamaMQ](https://github.com/Chleba/ollamaMQ) (Rust) queues per user in front of Ollama.
 
-The idea of charging tenants by tokens and correcting the charge later comes from [Fairness in Serving Large Language Models](https://www.usenix.org/conference/osdi24/presentation/sheng) (OSDI '24).
+The idea of charging tenants by tokens and correcting the charge later comes from [Fairness in Serving Large Language Models](https://www.usenix.org/conference/osdi24/presentation/sheng) (OSDI '24). Charging for the scarcer limit follows *Multi-Resource Fair Queueing for Packet Processing* (Ghodsi and others, SIGCOMM 2012).
+
+What fairweir aims to add is a scheduler small enough to check: one JAR without other services, rules tested as properties, and the same code in a simulator you can open in a browser.
+
+## Where this is going
+
+- [Several copies of the gateway](https://github.com/singhsamjot/fairweir/issues/1) that share one quota and keep the shares, designed in the simulator first.
+- [Separate input and output limits](https://github.com/singhsamjot/fairweir/issues/3), which extends the charging rule to more than two limits.
+- [Real providers](https://github.com/singhsamjot/fairweir/issues/4): how good the estimates are, reasoning models included.
+- [Fairness between agent runs](https://github.com/singhsamjot/fairweir/issues/6) inside one team, not only between teams.
 
 ## Develop
 

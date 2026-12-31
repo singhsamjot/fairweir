@@ -39,7 +39,7 @@ One entry per limit at the provider. Models that share a limit belong in the sam
 | `burst` | `60s` | How many seconds' worth of quota the provider allows at once after a quiet period. |
 | `cushion` | `0.1` | Part of the burst to keep back for requests that turn out larger than estimated. |
 
-Set at least one of the three limits. Lower `burst` if you see `fairweir_upstream_refusals_total` rise after quiet periods.
+Set at least one of the three limits. With both a token and a request limit, shares follow whichever a request uses more of. Lower `burst` if you see `fairweir_upstream_refusals_total` rise after quiet periods.
 
 ## Addresses
 

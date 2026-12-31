@@ -2,7 +2,9 @@
 
 ## Who goes next
 
-This is start-time fair queueing, counted in tokens. Each tenant has a counter: the tokens it was served, divided by its weight. Whenever there is quota, the waiting tenant with the lowest counter goes next. With weights 3 and 1, chat's counter grows a third as fast as batch's for the same tokens, so chat gets three quarters of the quota while both are waiting.
+This is start-time fair queueing, counted in tokens. Each tenant has a counter: what it was served, divided by its weight. Whenever there is quota, the waiting tenant with the lowest counter goes next. With weights 3 and 1, chat's counter grows a third as fast as batch's for the same tokens, so chat gets three quarters of the quota while both are waiting.
+
+When a pool has both a token and a request limit, a request is charged for whichever it uses more of. With 200,000 tokens and 500 requests a minute, a request counts as at least 400 tokens. Without this, a tenant sending 50-token requests would look cheap while it used up the requests everyone needs. This follows the idea of dominant-resource fair queueing. With only a request limit, every request counts the same. With only a concurrency limit, tokens stand in for how long a request occupies a slot.
 
 Two rules keep this honest:
 

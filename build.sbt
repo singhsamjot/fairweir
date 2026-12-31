@@ -1,7 +1,7 @@
 import org.scalajs.linker.interface.ModuleKind
 import sbtcrossproject.CrossPlugin.autoImport.{crossProject, CrossType}
 
-ThisBuild / version := "0.1.0"
+ThisBuild / version := "0.1.1"
 ThisBuild / scalaVersion := "3.9.0"
 ThisBuild / organization := "io.github.singhsamjot"
 ThisBuild / licenses := List("MIT" -> url("https://opensource.org/license/mit"))

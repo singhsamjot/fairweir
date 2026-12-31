@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- **Fixed:** when requests per minute ran out before tokens, a tenant with many tiny requests got far more than its share. A request is now charged for whichever limit it uses more of.
+- The README names more alternatives, corrects what LiteLLM offers, and says more clearly what has not been tested.
+
 ## 0.1.0
 
 First release.
