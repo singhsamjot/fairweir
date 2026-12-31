@@ -44,6 +44,30 @@ final case class FairScheduler private (
     val wakeAt = (quotaWait.iterator ++ nextDeadline).minOption
     (next, Poll(admitted, expired, wakeAt))
 
+  /** Charges a request that was already admitted, for example by a board that has since stopped.
+    *
+    * The ticket occupies a place in [[inFlight]] and spends the same tokens and request as a fresh
+    * admission. Settling it later corrects the estimate in the usual way.
+    */
+  def restoreInFlight(ticket: Ticket, now: Long): FairScheduler =
+    if inFlight.contains(ticket.id) then this
+    else
+      tenants.get(ticket.tenant) match
+        case None         => this
+        case Some(tenant) =>
+          refill(now).copy(
+            tenants = tenants.updated(
+              ticket.tenant,
+              tenant.copy(
+                service = tenant.service + charged(ticket.cost) / tenant.policy.weight
+              )
+            ),
+            tokens = tokens.map(_.take(ticket.cost.toDouble)),
+            requests = requests.map(_.take(1)),
+            inFlight = inFlight.updated(ticket.id, ticket),
+            virtualTime = math.max(virtualTime, tenant.service)
+          )
+
   /** Replaces the estimate with what the request really used. */
   def settle(id: Long, actualTokens: Long, now: Long): FairScheduler =
     inFlight.get(id).fold(this) { ticket =>

@@ -15,13 +15,18 @@ import scala.collection.mutable
   * A copy that stops heartbeating is dropped: its queued requests are cancelled, and requests it
   * had already been allowed to send are settled at the estimate so their slots are not held
   * forever.
+  *
+  * A replacement board restores admissions the previous board recorded on the fence. Those stay
+  * charged until a copy settles them or `admissionBoundMs` runs out from the original admission.
   */
 final class ShareHub(
     val name: String,
     limits: Limits,
     policies: Map[String, TenantPolicy],
     clock: () => Long = () => System.currentTimeMillis(),
-    staleAfterMs: Long = 6_000
+    staleAfterMs: Long = 6_000,
+    fence: Option[ShareFence] = None,
+    admissionBoundMs: Long = 30_000
 ) extends AutoCloseable:
   private val lock = ReentrantLock()
   private val changed = lock.newCondition()
@@ -36,12 +41,16 @@ final class ShareHub(
   private final class HubTicket(
       val instance: String,
       val ticket: Ticket,
-      var state: HubTicket.State = HubTicket.State.Queued
+      var state: HubTicket.State = HubTicket.State.Queued,
+      var admittedAt: Long = 0L,
+      val restored: Boolean = false
   )
 
   private object HubTicket:
     enum State:
       case Queued, Admitted, Expired, Done
+
+  restoreHeld()
 
   private val dispatcher = Thread.ofVirtual().name(s"share-$name").start(() => dispatchLoop())
 
@@ -52,7 +61,7 @@ final class ShareHub(
   }
 
   def heartbeat(instance: String): Unit = locked {
-    if members.contains(instance) then members(instance) = clock()
+    if instance.nonEmpty then members(instance) = clock()
   }
 
   def leave(instance: String): Unit = locked {
@@ -76,7 +85,7 @@ final class ShareHub(
         Left(problem)
       case Right(next) =>
         scheduler = next
-        tickets(ticket.id) = HubTicket(instance, ticket)
+        tickets(ticket.id) = HubTicket(instance, ticket, admittedAt = now)
         changed.signal()
         Right(ticket.id)
   }
@@ -109,6 +118,7 @@ final class ShareHub(
         hub.state = HubTicket.State.Done
         scheduler = scheduler.settle(id, tokens, clock())
         tickets.remove(id)
+        fence.foreach(_.release(name, id))
         changed.signal()
     }
   }
@@ -129,6 +139,7 @@ final class ShareHub(
       if hub.state == HubTicket.State.Admitted then
         hub.state = HubTicket.State.Queued
         scheduler = scheduler.requeue(id, clock())
+        fence.foreach(_.release(name, id))
         changed.signal()
     }
   }
@@ -163,11 +174,21 @@ final class ShareHub(
   private def dispatchLoop(): Unit = locked {
     while !closed do
       dropStale()
+      expireHeld()
       val now = clock()
       val (next, poll) = scheduler.poll(now)
       scheduler = next
       poll.admitted.foreach { ticket =>
-        tickets.get(ticket.id).foreach(_.state = HubTicket.State.Admitted)
+        tickets.get(ticket.id).foreach { hub =>
+          hub.state = HubTicket.State.Admitted
+          hub.admittedAt = now
+          fence.foreach { held =>
+            held.record(
+              ShareFence
+                .HeldAdmission(name, ticket.id, hub.instance, ticket.tenant, ticket.cost, now)
+            )
+          }
+        }
       }
       poll.expired.foreach { ticket =>
         tickets.get(ticket.id).foreach { hub =>
@@ -177,7 +198,11 @@ final class ShareHub(
       }
       if poll.admitted.nonEmpty || poll.expired.nonEmpty then decided.signalAll()
       val staleWake = members.valuesIterator.map(_ + staleAfterMs).minOption
-      val wakeAt = (poll.wakeAt.iterator ++ staleWake).minOption
+      val heldWake = tickets.valuesIterator
+        .filter(hub => hub.restored && hub.state == HubTicket.State.Admitted)
+        .map(_.admittedAt + admissionBoundMs)
+        .minOption
+      val wakeAt = (poll.wakeAt.iterator ++ staleWake ++ heldWake).minOption
       wakeAt match
         case Some(time) => changed.await(math.max(1, time - now), TimeUnit.MILLISECONDS)
         case None       => changed.await(staleAfterMs, TimeUnit.MILLISECONDS)
@@ -204,9 +229,53 @@ final class ShareHub(
           scheduler = scheduler.settle(hub.ticket.id, hub.ticket.cost, clock())
           hub.state = HubTicket.State.Done
           tickets.remove(hub.ticket.id)
+          fence.foreach(_.release(name, hub.ticket.id))
         case _ => tickets.remove(hub.ticket.id)
     }
     decided.signalAll()
+
+  private def restoreHeld(): Unit = locked {
+    fence.foreach { held =>
+      val now = clock()
+      held.held.filter(_.pool == name).foreach { admission =>
+        lastId = math.max(lastId, admission.id)
+        if now - admission.admittedAt >= admissionBoundMs then held.release(name, admission.id)
+        else
+          val ticket =
+            Ticket(
+              admission.id,
+              admission.tenant,
+              admission.cost,
+              admission.admittedAt,
+              Long.MaxValue
+            )
+          scheduler = scheduler.restoreInFlight(ticket, now)
+          val hub = HubTicket(
+            admission.instance,
+            ticket,
+            HubTicket.State.Admitted,
+            admission.admittedAt,
+            restored = true
+          )
+          tickets(admission.id) = hub
+      }
+    }
+  }
+
+  private def expireHeld(): Unit =
+    val now = clock()
+    tickets.valuesIterator
+      .filter(hub =>
+        hub.restored && hub.state == HubTicket.State.Admitted && now - hub.admittedAt >= admissionBoundMs
+      )
+      .toVector
+      .foreach { hub =>
+        scheduler = scheduler.settle(hub.ticket.id, hub.ticket.cost, now)
+        hub.state = HubTicket.State.Done
+        tickets.remove(hub.ticket.id)
+        fence.foreach(_.release(name, hub.ticket.id))
+        decided.signalAll()
+      }
 
   private def touch(instance: String): Unit =
     members(instance) = clock()

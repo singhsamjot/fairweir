@@ -78,6 +78,13 @@ client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key=CHAT_KEY)
 
 To try this without an account, run `java -jar fairweir.jar mock` in one terminal and serve [`examples/local-mock.conf`](examples/local-mock.conf) in another. For a self-hosted model server, [`examples/vllm.conf`](examples/vllm.conf) shares a number of concurrent requests instead of a token quota. It is a starting point and has not been tested against vLLM.
 
+To see two copies share a board, then refuse work when that board stops, and share again after a fenced replacement:
+
+```bash
+sbt gateway/assembly
+scripts/board-stop-demo.sh
+```
+
 ### Docker
 
 ```bash
@@ -142,7 +149,7 @@ The scheduler is an immutable value that never reads a clock. The gateway, the s
 
 ## Limits of this version
 
-- By default it runs as **one process**, which owns the quota. Two copies can share one quota through a small board (`share.mode = host` on one process, or `fairweir share`, and `share.mode = join` on the others). That board is still a single process: if it stops, sharing stops. Redis is not required.
+- By default it runs as **one process**, which owns the quota. Two copies can share one quota through a small board (`share.mode = host` on one process, or `fairweir share`, and `share.mode = join` on the others). That board is still a single process: if it stops, sharing stops and joining copies refuse new work with `fairweir_board_unreachable`. They do not switch to local mode. A replacement board may admit again only while it holds the fence file; admissions the previous board already made stay charged until they settle or `share.admission-bound` expires. Two board processes cannot both admit against the same fence. Redis is not required. This is not high availability.
 - Output length is unknown until a response ends, so each request is charged an estimate that is corrected afterwards. **Shares even out over time, not request by request.**
 - A client that disappears while its request is queued is noticed only when the answer is sent. SDK timeouts are handled; a killed process is not.
 - If a stream doesn't report usage, output is estimated from the text. Set `stream_options.include_usage` for exact numbers.
@@ -165,7 +172,7 @@ What fairweir aims to add is a scheduler small enough to check: one JAR without 
 
 ## Where this is going
 
-- [Several copies of the gateway](https://github.com/singhsamjot/fairweir/issues/1) can share one quota through the board. Running the board itself in more than one process is still open.
+- [Several copies of the gateway](https://github.com/singhsamjot/fairweir/issues/1) can share one quota through the board. If the board stops, joining copies refuse new work. A fenced replacement can resume. Running the board itself in more than one process is still open.
 - [Separate input and output limits](https://github.com/singhsamjot/fairweir/issues/3), which extends the charging rule to more than two limits.
 - [Real providers](https://github.com/singhsamjot/fairweir/issues/4): how good the estimates are, reasoning models included.
 - [Fairness between agent runs](https://github.com/singhsamjot/fairweir/issues/6) inside one team, not only between teams.

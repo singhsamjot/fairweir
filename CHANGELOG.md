@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- If the shared board stops, joining copies refuse new work with `fairweir_board_unreachable` and do not switch to local mode. A replacement board admits again only under the fence file. Admissions the previous board already made stay charged until they settle or `share.admission-bound` expires. Two board processes cannot both admit against the same fence. The board is still one process. `scripts/board-stop-demo.sh` shows the stop, the refusals, and sharing resuming against the mock provider.
+
 ## 0.2.0
 
 - Several gateway copies can share one quota through a host board. One process hosts the board; the others join it. Without that setting, a single process still owns the limit. The board itself is still one process: if it stops, sharing stops. Tests cover two copies in front of one mock provider, and a busy copy leaving the other a fair share.

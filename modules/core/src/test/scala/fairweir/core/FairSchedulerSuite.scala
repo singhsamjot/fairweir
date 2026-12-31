@@ -166,3 +166,13 @@ class FairSchedulerSuite extends FunSuite:
   test("the drain estimate accounts for the tenant's share"):
     val s = scheduler().offerAll(ticket(1, "batch", 6_000), ticket(2, "chat", 1_000))
     assertEquals(s.drainEstimateMs("batch"), Some(12_000L))
+
+  test("a restored admission stays charged until it settles"):
+    val limits = Limits(tokensPerMinute = Some(60_000), burstSeconds = 2, maxConcurrent = Some(1))
+    val restored = scheduler(limits).restoreInFlight(ticket(7, "batch", 1_000), 0)
+    assertEquals(restored.snapshot(0).tokensAvailable, Some(1_000.0))
+    assertEquals(restored.inFlight.keySet, Set(7L))
+    val waiting = restored.offerAll(ticket(8, "chat", 1_000))
+    assertEquals(waiting.poll(0)._2.admitted, Vector.empty)
+    val after = waiting.settle(7, 1_000, 0)
+    assertEquals(after.poll(0)._2.admitted.map(_.id), Vector(8L))

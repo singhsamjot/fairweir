@@ -12,6 +12,11 @@ import java.nio.charset.StandardCharsets.UTF_8
 import java.security.MessageDigest
 import java.time.Duration
 
+/** The board cannot be reached. A joining copy must refuse work rather than spend the quota alone.
+  */
+final class BoardUnreachable(cause: Throwable)
+    extends RuntimeException("the shared quota board is not reachable", cause)
+
 /** How a gateway copy talks to the hub that owns the quota. */
 trait ShareLink extends AutoCloseable:
   def join(instance: String): Unit
@@ -186,9 +191,17 @@ final class ShareServer(
 
 /** Calls a board hosted by another process. */
 final class HttpShareLink(baseUrl: String, key: Option[String]) extends ShareLink:
-  private val client =
-    HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build()
+  @volatile private var client = newClient()
   private val root = baseUrl.stripSuffix("/")
+
+  private def newClient(): HttpClient =
+    HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build()
+
+  private def resetClient(): Unit = synchronized {
+    val previous = client
+    client = newClient()
+    previous.shutdownNow()
+  }
 
   def join(instance: String): Unit = post("/share/v1/join", ujson.Obj("instance" -> instance))
   def heartbeat(instance: String): Unit =
@@ -283,7 +296,17 @@ final class HttpShareLink(baseUrl: String, key: Option[String]) extends ShareLin
       .header("content-type", "application/json")
       .POST(BodyPublishers.ofString(body.render()))
     key.foreach(value => builder.header("authorization", s"Bearer $value"))
-    client.send(builder.build(), BodyHandlers.ofString())
+    val request = builder.build()
+    try client.send(request, BodyHandlers.ofString())
+    catch
+      case _: java.io.IOException =>
+        // A board restart leaves idle connections that never answer. Drop them and try once more.
+        resetClient()
+        try client.send(request, BodyHandlers.ofString())
+        catch case second: java.io.IOException => throw BoardUnreachable(second)
+      case e: InterruptedException =>
+        Thread.currentThread.interrupt()
+        throw e
 
 object ShareServer:
   private def digest(key: String): Array[Byte] =

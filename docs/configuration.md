@@ -52,10 +52,12 @@ By default one process owns the quota. To run more than one copy without each sp
 | `connect` | none | Board URL when `mode = join`. |
 | `key` | none | Shared secret, sent as `Authorization: Bearer`. Required when the board is not on loopback. At least 16 characters. |
 | `stale-after` | `6s` | A copy that stops heartbeating is dropped after this. |
+| `fence` | `fairweir-board.fence` | File the host locks before it may admit. A replacement reads leftover admissions from it. |
+| `admission-bound` | `30s` | How long a previous board's admission stays charged if no copy settles it. |
 
 `java -jar fairweir.jar share fairweir.conf` hosts the board without serving tenant traffic. Every copy must use the same tenants and pool limits; the board uses the host's numbers.
 
-The board has no TLS. Keep it on a private network. Stopping the board stops sharing. Stopping a joining copy does not.
+The board has no TLS. Keep it on a private network. Stopping the board stops sharing: a joining copy answers `503` with `fairweir_board_unreachable` and does not spend the quota on its own. Start a replacement with the same fence path. Two host processes that share a fence cannot both admit. Stopping a joining copy does not stop the others. `scripts/board-stop-demo.sh` runs that sequence against the mock provider.
 
 ## Addresses
 

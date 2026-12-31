@@ -2,6 +2,8 @@ package fairweir.gateway
 
 import fairweir.core.*
 
+import scala.collection.mutable
+
 /** A pool whose scheduler lives on a [[ShareLink]]. Cost estimates stay on this copy. */
 final class SharedPool(
     val name: String,
@@ -11,6 +13,7 @@ final class SharedPool(
 ) extends QuotaPool:
   private var costs = policies.transform((_, _) => CostModel())
   @volatile private var closed = false
+  private val pending = mutable.ArrayBuffer.empty[() => Unit]
 
   def acquire(
       tenant: String,
@@ -18,16 +21,29 @@ final class SharedPool(
       maxOutput: Option[Long],
       patienceMs: Option[Long] = None
   ): Either[Refused, QuotaLease] =
-    val cost = synchronized(costs(tenant).estimate(inputGuess, maxOutput))
-    val maxWait = policies(tenant).maxWaitMs
-    val wait = patienceMs.fold(maxWait)(math.min(maxWait, _))
-    val enqueuedAt = link.now
-    val deadline = enqueuedAt + wait
-    link.offer(instance, name, tenant, cost, deadline) match
-      case Left(_)   => Left(refused(Refusal.QueueFull, tenant))
-      case Right(id) => awaitTurn(id, tenant, inputGuess, enqueuedAt)
+    try
+      val cost = synchronized(costs(tenant).estimate(inputGuess, maxOutput))
+      val maxWait = policies(tenant).maxWaitMs
+      val wait = patienceMs.fold(maxWait)(math.min(maxWait, _))
+      val enqueuedAt = link.now
+      val deadline = enqueuedAt + wait
+      link.offer(instance, name, tenant, cost, deadline) match
+        case Left(_)   => Left(refused(Refusal.QueueFull, tenant))
+        case Right(id) => awaitTurn(id, tenant, inputGuess, enqueuedAt)
+    catch case _: BoardUnreachable => Left(refused(Refusal.BoardUnreachable, tenant))
 
   def snapshot(): Snapshot = link.snapshot(name)
+
+  def flushPending(): Unit =
+    val leftover = synchronized {
+      val items = pending.toVector
+      pending.clear()
+      items
+    }
+    leftover.foreach { action =>
+      try action()
+      catch case _: BoardUnreachable => synchronized(pending += action)
+    }
 
   def close(): Unit = closed = true
 
@@ -41,17 +57,33 @@ final class SharedPool(
       var decided: Option[Boolean] = None
       while decided.isEmpty && !closed do decided = link.await(name, id, 1_000)
       if closed && decided.isEmpty then
-        link.cancel(name, id)
+        tryLink(link.cancel(name, id))
         Left(refused(Refusal.WaitedTooLong, tenant))
       else if decided.contains(true) then Right(Lease(id, tenant, inputGuess, enqueuedAt, link.now))
       else Left(refused(Refusal.WaitedTooLong, tenant))
     catch
+      case _: BoardUnreachable =>
+        tryLink(link.cancel(name, id))
+        Left(refused(Refusal.BoardUnreachable, tenant))
       case e: InterruptedException =>
-        link.cancel(name, id)
+        tryLink(link.cancel(name, id))
         throw e
 
   private def refused(reason: Refusal, tenant: String) =
-    Refused(reason, link.drainEstimateMs(name, tenant).getOrElse(0L).max(1_000L))
+    val retry =
+      if reason == Refusal.BoardUnreachable then 1_000L
+      else
+        try link.drainEstimateMs(name, tenant).getOrElse(0L).max(1_000L)
+        catch case _: BoardUnreachable => 1_000L
+    Refused(reason, retry)
+
+  private def tryLink(action: => Unit): Unit =
+    try action
+    catch case _: BoardUnreachable => ()
+
+  private def later(action: () => Unit): Unit =
+    try action()
+    catch case _: BoardUnreachable => synchronized(pending += action)
 
   final class Lease(
       id: Long,
@@ -68,7 +100,7 @@ final class SharedPool(
       if open then
         open = false
         costs = costs.updated(tenant, costs(tenant).observe(inputGuess, usage))
-        link.settle(name, id, usage.total)
+        later(() => link.settle(name, id, usage.total))
     }
 
     def settleWithOutput(outputTokens: Long): Usage = synchronized {
@@ -81,16 +113,18 @@ final class SharedPool(
     def abandon(): Unit = synchronized {
       if open then
         open = false
-        link.settle(name, id, 0)
+        later(() => link.settle(name, id, 0))
     }
 
     def retryAfter(delayMs: Long): Either[Refused, QuotaLease] =
-      hold(delayMs)
-      link.requeue(name, id)
-      open = false
-      awaitTurn(id, tenant, inputGuess, enqueuedAt)
+      try
+        hold(delayMs)
+        link.requeue(name, id)
+        open = false
+        awaitTurn(id, tenant, inputGuess, enqueuedAt)
+      catch case _: BoardUnreachable => Left(refused(Refusal.BoardUnreachable, tenant))
 
-    def hold(delayMs: Long): Unit = link.pauseUntil(name, link.now + delayMs)
+    def hold(delayMs: Long): Unit = later(() => link.pauseUntil(name, link.now + delayMs))
 
     def observeRemaining(tokens: Option[Double], requests: Option[Double]): Unit =
-      link.observeRemaining(name, tokens, requests)
+      later(() => link.observeRemaining(name, tokens, requests))

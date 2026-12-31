@@ -11,6 +11,7 @@ enum Outcome(val label: String):
   case Answered extends Outcome("answered")
   case QueueFull extends Outcome("queue_full")
   case WaitedTooLong extends Outcome("waited_too_long")
+  case BoardUnreachable extends Outcome("board_unreachable")
   case UpstreamError extends Outcome("upstream_error")
   case CutOff extends Outcome("cut_off")
   case ClientGone extends Outcome("client_gone")

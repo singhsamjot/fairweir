@@ -70,7 +70,13 @@ class ConfigSuite extends FunSuite:
     val config = GatewayConfig.parse(minimal + """share { mode = host, listen.port = 9191 }""")
     assertEquals(
       config.share,
-      ShareSettings.Host(Address("127.0.0.1", 9191), None, 6_000)
+      ShareSettings.Host(
+        Address("127.0.0.1", 9191),
+        None,
+        6_000,
+        java.nio.file.Path.of("fairweir-board.fence"),
+        30_000
+      )
     )
 
   test("joining a board needs its address"):
