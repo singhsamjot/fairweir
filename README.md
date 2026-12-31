@@ -21,7 +21,7 @@ fairweir is a small gateway that sits in front of an OpenAI-compatible API. Each
 You need Java 21 or later (tested on 21). No account or API key is involved.
 
 ```bash
-curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.1.1/fairweir.jar
+curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.2.0/fairweir.jar
 java -jar fairweir.jar demo
 ```
 

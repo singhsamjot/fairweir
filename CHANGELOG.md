@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
-- Several gateway copies can share one quota. One process hosts a board; the others join it. Without that setting, a single process still owns the limit. Tests cover two copies in front of one mock provider, and a busy copy leaving the other a fair share.
+- Several gateway copies can share one quota through a host board. One process hosts the board; the others join it. Without that setting, a single process still owns the limit. The board itself is still one process: if it stops, sharing stops. Tests cover two copies in front of one mock provider, and a busy copy leaving the other a fair share.
 - The Docker image is tested. CI builds it and sends chat requests through a running container. The Dockerfile itself needed no changes.
 - CI checks formatting, runs all tests, builds the JAR and updates the browser lab when it changes.
+
+The browser lab is a simulation of the scheduler. fairweir has not been run against a real provider.
 
 ## 0.1.1
 
