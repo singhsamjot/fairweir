@@ -138,6 +138,55 @@ final case class FairScheduler private (
       val share = tenant.policy.weight / competing
       math.ceil(tenant.queue.iterator.map(_.cost).sum / (bucket.perMs * share)).toLong
 
+  /** Bucket levels and tenant counters a replacement board can restore. Not a replicated log. */
+  def quotaState: FairScheduler.QuotaState =
+    FairScheduler.QuotaState(
+      tokens = tokens.map(b => FairScheduler.BucketState(b.level, b.updatedAt)),
+      requests = requests.map(b => FairScheduler.BucketState(b.level, b.updatedAt)),
+      pausedUntil = pausedUntil,
+      tenants =
+        tenants.view.mapValues(t => FairScheduler.TenantState(t.service, t.tokensServed)).toMap
+    )
+
+  /** Restores saved bucket levels, refilling them for the time since they were written. */
+  def restoreQuota(state: FairScheduler.QuotaState, now: Long): FairScheduler =
+    copy(
+      tokens = tokens.map { bucket =>
+        state.tokens.fold(bucket)(saved =>
+          bucket.copy(level = saved.level, updatedAt = saved.updatedAt).at(now)
+        )
+      },
+      requests = requests.map { bucket =>
+        state.requests.fold(bucket)(saved =>
+          bucket.copy(level = saved.level, updatedAt = saved.updatedAt).at(now)
+        )
+      },
+      pausedUntil = math.max(pausedUntil, state.pausedUntil),
+      tenants = tenants.transform { (name, tenant) =>
+        state.tenants.get(name) match
+          case None        => tenant
+          case Some(saved) =>
+            tenant.copy(service = saved.service, tokensServed = saved.tokensServed)
+      },
+      virtualTime =
+        math.max(virtualTime, state.tenants.valuesIterator.map(_.service).maxOption.getOrElse(0.0))
+    )
+
+  /** Puts a leftover admission back in flight without charging the buckets again. */
+  def adoptInFlight(ticket: Ticket): FairScheduler =
+    if inFlight.contains(ticket.id) then this
+    else copy(inFlight = inFlight.updated(ticket.id, ticket))
+
+  /** Returns tokens and a request slot when a leftover admission expired after its charge was
+    * saved.
+    */
+  def refund(cost: Long, now: Long): FairScheduler =
+    refill(now)
+      .copy(
+        tokens = tokens.map(_.give(cost.toDouble)),
+        requests = requests.map(_.give(1))
+      )
+
   def snapshot(now: Long): Snapshot =
     val current = refill(now)
     val running = inFlight.valuesIterator.toVector.groupMapReduce(_.tenant)(_ => 1)(_ + _)
@@ -227,6 +276,17 @@ object FairScheduler:
       queue: Queue[Ticket] = Queue.empty,
       service: Double = 0.0,
       tokensServed: Long = 0L
+  )
+
+  final case class BucketState(level: Double, updatedAt: Long)
+
+  final case class TenantState(service: Double, tokensServed: Long)
+
+  final case class QuotaState(
+      tokens: Option[BucketState],
+      requests: Option[BucketState],
+      pausedUntil: Long,
+      tenants: Map[String, TenantState]
   )
 
   def apply(limits: Limits, tenants: Map[String, TenantPolicy], now: Long): FairScheduler =

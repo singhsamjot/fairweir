@@ -79,6 +79,21 @@ class ConfigSuite extends FunSuite:
       )
     )
 
+  test("a standby waits on the same fence and listen address as the host"):
+    val config = GatewayConfig.parse(minimal + """share { mode = standby, listen.port = 9191 }""")
+    assertEquals(
+      config.share,
+      ShareSettings.Standby(
+        Address("127.0.0.1", 9191),
+        None,
+        6_000,
+        java.nio.file.Path.of("fairweir-board.fence"),
+        30_000
+      )
+    )
+    val text = Main.describe(config)
+    assert(text.contains("standby for the board"), text)
+
   test("joining a board needs its address"):
     val config =
       GatewayConfig.parse(minimal + """share { mode = join, connect = "http://127.0.0.1:9191/" }""")

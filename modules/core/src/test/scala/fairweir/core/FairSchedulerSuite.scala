@@ -167,6 +167,15 @@ class FairSchedulerSuite extends FunSuite:
     val s = scheduler().offerAll(ticket(1, "batch", 6_000), ticket(2, "chat", 1_000))
     assertEquals(s.drainEstimateMs("batch"), Some(12_000L))
 
+  test("a restored quota keeps spent tokens charged after a restart"):
+    val limits = Limits(tokensPerMinute = Some(60_000), burstSeconds = 1)
+    val admitted = scheduler(limits).offerAll(ticket(1, "chat", 1_000)).poll(0)._1
+    val saved = admitted.quotaState
+    val restarted = scheduler(limits).restoreQuota(saved, 0).adoptInFlight(ticket(1, "chat", 1_000))
+    assertEquals(restarted.snapshot(0).tokensAvailable, admitted.snapshot(0).tokensAvailable)
+    val waiting = restarted.offerAll(ticket(2, "batch", 1_000))
+    assert(waiting.poll(0)._2.admitted.isEmpty)
+
   test("a restored admission stays charged until it settles"):
     val limits = Limits(tokensPerMinute = Some(60_000), burstSeconds = 2, maxConcurrent = Some(1))
     val restored = scheduler(limits).restoreInFlight(ticket(7, "batch", 1_000), 0)
