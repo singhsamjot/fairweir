@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A standby board waits while another process holds the fence, then takes the fence, restores leftover admissions, and serves the same board address. Joining copies still refuse while no board is reachable and do not switch to local mode. Two boards cannot both admit. This is not high availability and not consensus. `scripts/standby-demo.sh` shows the wait, the refusals, and sharing resuming against the mock provider.
+
 ## 0.2.1
 
 - If the shared board stops, joining copies refuse new work with `fairweir_board_unreachable` and do not switch to local mode. A replacement board admits again only under the fence file. Admissions the previous board already made stay charged until they settle or `share.admission-bound` expires. Two board processes cannot both admit against the same fence. The board is still one process. This is not high availability. `scripts/board-stop-demo.sh` shows the stop, the refusals, and sharing resuming against the mock provider.

@@ -47,7 +47,7 @@ By default one process owns the quota. To run more than one copy without each sp
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `mode` | `local` | `local`: this process owns the quota. `host`: this process keeps the shared board. `join`: use a board another process hosts. |
+| `mode` | `local` | `local`: this process owns the quota. `host`: this process keeps the shared board. `standby`: wait until the fence is free, then host the same board. `join`: use a board another process hosts. |
 | `listen.host`, `listen.port` | `127.0.0.1`, `9191` | Where a host listens for other copies. |
 | `connect` | none | Board URL when `mode = join`. |
 | `key` | none | Shared secret, sent as `Authorization: Bearer`. Required when the board is not on loopback. At least 16 characters. |
@@ -55,9 +55,9 @@ By default one process owns the quota. To run more than one copy without each sp
 | `fence` | `fairweir-board.fence` | File the host locks before it may admit. A replacement reads leftover admissions from it. |
 | `admission-bound` | `30s` | How long a previous board's admission stays charged if no copy settles it. |
 
-`java -jar fairweir.jar share fairweir.conf` hosts the board without serving tenant traffic. Every copy must use the same tenants and pool limits; the board uses the host's numbers.
+`java -jar fairweir.jar share fairweir.conf` hosts the board without serving tenant traffic. With `share.mode = standby`, the same command waits until the fence is free. Every copy must use the same tenants and pool limits; the board uses the host's numbers. A standby must use the same fence path and the same board address joiners already have.
 
-The board has no TLS. Keep it on a private network. Stopping the board stops sharing: a joining copy answers `503` with `fairweir_board_unreachable` and does not spend the quota on its own. Start a replacement with the same fence path. Two host processes that share a fence cannot both admit. Stopping a joining copy does not stop the others. `scripts/board-stop-demo.sh` runs that sequence against the mock provider.
+The board has no TLS. Keep it on a private network. Stopping the board stops sharing until a process holds the fence again: a joining copy answers `503` with `fairweir_board_unreachable` and does not spend the quota on its own. Start a replacement with the same fence path, or leave a standby waiting. Two board processes that share a fence cannot both admit. Both board processes need that same fence path on one host. Stopping a joining copy does not stop the others. `scripts/board-stop-demo.sh` starts a replacement by hand. `scripts/standby-demo.sh` leaves a standby waiting.
 
 ## Addresses
 

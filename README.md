@@ -85,6 +85,13 @@ sbt gateway/assembly
 scripts/board-stop-demo.sh
 ```
 
+To see a waiting standby take the fence after the active board stops, without starting a replacement by hand:
+
+```bash
+sbt gateway/assembly
+scripts/standby-demo.sh
+```
+
 ### Docker
 
 ```bash
@@ -149,7 +156,11 @@ The scheduler is an immutable value that never reads a clock. The gateway, the s
 
 ## Limits of this version
 
-- By default it runs as **one process**, which owns the quota. Two copies can share one quota through a small board (`share.mode = host` on one process, or `fairweir share`, and `share.mode = join` on the others). That board is still a single process: if it stops, sharing stops and joining copies refuse new work with `fairweir_board_unreachable`. They do not switch to local mode. A replacement board may admit again only while it holds the fence file; admissions the previous board already made stay charged until they settle or `share.admission-bound` expires. Two board processes cannot both admit against the same fence. Redis is not required. This is not high availability.
+- By default it runs as **one process**, which owns the quota. Two copies can share one quota through a small board (`share.mode = host` on one process, or `fairweir share`, and `share.mode = join` on the others). The board is still one active process. A standby (`share.mode = standby`) waits and does not admit while another process holds the fence. When the active board stops and the fence is free, one standby takes the fence, restores leftover admissions, and serves the same board address joiners already use. Two boards do not admit at once.
+- This is not high availability across machines. The fence is a file lock and a ledger. Both board processes need that same path. A network filesystem that does not honor the lock is out of scope unless it is tested. The fence is not consensus, not a replicated log, and not a replacement for Redis, Postgres leases, or go-llmflow's failover.
+- While no board is reachable, joining copies refuse new work with `fairweir_board_unreachable`. They do not switch to local mode and do not spend the provider limit on their own. Takeover does not remove that refusal window. After the standby is up, sharing resumes.
+- Leftover admissions stay charged until they settle or `share.admission-bound` expires. A restart still must not treat the quota as untouched. Queued tickets that lived only in the dead board's memory are gone; clients retry. Stopping a joining copy still leaves the other copies serving.
+- Similar gateways already share model traffic. The idea of sharing a quota, of a standby, or of a file lock is not new. Redis is not required. This has not been run against a real provider. No container image is published.
 - Output length is unknown until a response ends, so each request is charged an estimate that is corrected afterwards. **Shares even out over time, not request by request.**
 - A client that disappears while its request is queued is noticed only when the answer is sent. SDK timeouts are handled; a killed process is not.
 - If a stream doesn't report usage, output is estimated from the text. Set `stream_options.include_usage` for exact numbers.
@@ -163,6 +174,7 @@ The scheduler is an immutable value that never reads a clock. The gateway, the s
 - [obleth-gateway](https://github.com/thediymaker/obleth-gateway) (Rust) also does weighted fair queueing with cost estimates that are corrected later. It is a much larger platform, with budgets, a dashboard, and Postgres, Redis and ClickHouse alongside.
 - [Backpressure](https://github.com/3s-rg/backpressure) (Python and Go) puts the gate in the workers instead of a proxy and shares state through Valkey. Its [paper](https://arxiv.org/abs/2611.02926) is a good description of the problem.
 - [llm-d](https://llm-d.ai/docs/architecture/router/flow-control) takes turns between tenants, request by request, in front of model servers you run on Kubernetes.
+- [go-llmflow](https://github.com/go-llmflow/gateway) shares a fair quota across replicas. One owner per pool holds a PostgreSQL lease with an epoch. Other replicas forward admissions. Failover is a lease takeover.
 - [tokengate](https://github.com/vivekkeshava/tokengate) (Java), [Tyr](https://github.com/janbalangue/tyr-admission-controller) (TypeScript) and [Overlaat](https://github.com/tdamsma/overlaat) (Python, beside LiteLLM) work on the same problem in other ways.
 - [ollamaMQ](https://github.com/Chleba/ollamaMQ) (Rust) queues per user in front of Ollama.
 
@@ -172,7 +184,7 @@ What fairweir aims to add is a scheduler small enough to check: one JAR without 
 
 ## Where this is going
 
-- [Several copies of the gateway](https://github.com/singhsamjot/fairweir/issues/1) can share one quota through the board. If the board stops, joining copies refuse new work. A fenced replacement can resume. Running the board itself in more than one process is still open.
+- [Several copies of the gateway](https://github.com/singhsamjot/fairweir/issues/1) can share one quota through the board. If the active board stops and a standby is already waiting on the same fence, that standby can take over. The board is still one active process on one host.
 - [Separate input and output limits](https://github.com/singhsamjot/fairweir/issues/3), which extends the charging rule to more than two limits.
 - [Real providers](https://github.com/singhsamjot/fairweir/issues/4): how good the estimates are, reasoning models included.
 - [Fairness between agent runs](https://github.com/singhsamjot/fairweir/issues/6) inside one team, not only between teams.

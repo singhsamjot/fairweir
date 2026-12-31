@@ -47,6 +47,22 @@ class ShareSuite extends FunSuite:
   private def hostShare(fence: Path, port: Int = 0, boundMs: Long = 30_000): ShareSettings.Host =
     ShareSettings.Host(Address("127.0.0.1", port), None, 6_000, fence, boundMs)
 
+  private def standbyShare(
+      fence: Path,
+      port: Int,
+      boundMs: Long = 30_000
+  ): ShareSettings.Standby =
+    ShareSettings.Standby(Address("127.0.0.1", port), None, 6_000, fence, boundMs)
+
+  private def boardUp(url: String): Boolean =
+    try
+      val request = HttpRequest
+        .newBuilder(URI.create(url + "/share/v1/now"))
+        .POST(BodyPublishers.ofString("{}"))
+        .build()
+      client.send(request, BodyHandlers.ofString()).statusCode == 200
+    catch case _: Exception => false
+
   private def config(
       limits: Limits,
       share: ShareSettings,
@@ -427,3 +443,266 @@ class ShareSuite extends FunSuite:
         assert(mock.acceptedCount >= accepted + 10)
       }.get
     }
+
+  test("a standby does not listen or admit while another process holds the fence"):
+    Using.resource(
+      MockProvider(Address("127.0.0.1", 0), 6_000_000, burstSeconds = 60, firstTokenMs = 5)
+    ) { mock =>
+      val limits = Limits(Some(6_000_000), burstSeconds = 60)
+      val fence = fenceFile()
+      val port = freePort()
+      val waitingPort = freePort()
+      Using.Manager { use =>
+        val board = use(
+          ShareRuntime.start(
+            config(limits, hostShare(fence, port), URI.create(mock.server.baseUrl))
+          )
+        )
+        val waiting = background.submit[ShareRuntime] { () =>
+          ShareRuntime.start(
+            config(limits, standbyShare(fence, waitingPort), URI.create(mock.server.baseUrl))
+          )
+        }
+        try
+          Thread.sleep(300)
+          assert(!waiting.isDone, "the standby started while the fence was held")
+          assert(!boardUp(s"http://127.0.0.1:$waitingPort"), "the standby listened while waiting")
+          val copy = use(
+            Gateway(
+              config(
+                limits,
+                ShareSettings.Join(URI.create(board.url.get), None),
+                URI.create(mock.server.baseUrl)
+              )
+            )
+          )
+          val body = """{"model":"mock-1","max_tokens":20,"messages":[{"content":"hi"}]}"""
+          assertEquals(send(request(copy, ChatKey, body)).statusCode, 200)
+          intercept[ShareFence.Held] {
+            ShareRuntime.start(
+              config(limits, hostShare(fence, freePort()), URI.create(mock.server.baseUrl))
+            )
+          }
+          assertEquals(mock.acceptedCount, 1)
+        finally waiting.cancel(true)
+      }.get
+    }
+
+  test("killing the active board with requests in flight refuses work and keeps leftovers charged"):
+    val entered = CountDownLatch(1)
+    val release = CountDownLatch(1)
+    val concurrent = AtomicInteger()
+    val peak = AtomicInteger()
+    Using.resource(
+      MockProvider(Address("127.0.0.1", 0), 6_000_000, burstSeconds = 60, firstTokenMs = 800)
+    ) { mock =>
+      val mockLimits = Limits(Some(6_000_000), burstSeconds = 60)
+      val fence = fenceFile()
+      val port = freePort()
+      Using.Manager { use =>
+        val board = ShareRuntime.start(
+          config(mockLimits, hostShare(fence, port), URI.create(mock.server.baseUrl))
+        )
+        val waiting = background.submit[ShareRuntime] { () =>
+          ShareRuntime.start(
+            config(mockLimits, standbyShare(fence, port), URI.create(mock.server.baseUrl))
+          )
+        }
+        val first = use(
+          Gateway(
+            config(
+              mockLimits,
+              ShareSettings.Join(URI.create(s"http://127.0.0.1:$port"), None),
+              URI.create(mock.server.baseUrl)
+            )
+          )
+        )
+        val second = use(
+          Gateway(
+            config(
+              mockLimits,
+              ShareSettings.Join(URI.create(s"http://127.0.0.1:$port"), None),
+              URI.create(mock.server.baseUrl)
+            )
+          )
+        )
+        val body = """{"model":"mock-1","max_tokens":20,"messages":[{"content":"hi"}]}"""
+        val inflight =
+          Vector.fill(4)(background.submit(() => send(request(first, ChatKey, body)).statusCode))
+        eventually("requests are in flight at the mock")(mock.acceptedCount == 4)
+        val accepted = mock.acceptedCount
+        board.close()
+        val refusedFirst = send(request(first, ChatKey, body))
+        val refusedSecond = send(request(second, BatchKey, body))
+        assertEquals(refusedFirst.statusCode, 503)
+        assertEquals(refusedSecond.statusCode, 503)
+        assert(refusedFirst.body.contains("fairweir_board_unreachable"), refusedFirst.body)
+        assert(refusedSecond.body.contains("fairweir_board_unreachable"), refusedSecond.body)
+        assertEquals(mock.acceptedCount, accepted)
+        use(waiting.get(10, TimeUnit.SECONDS))
+        eventually("the standby serves the board address")(boardUp(s"http://127.0.0.1:$port"))
+        eventually("sharing resumes")(send(request(first, ChatKey, body)).statusCode == 200)
+        assertEquals(send(request(second, BatchKey, body)).statusCode, 200)
+        assertEquals(inflight.map(_.get(10, TimeUnit.SECONDS)).toSet, Set(200))
+        assertEquals(mock.refusedCount, 0)
+      }.get
+    }
+
+    Using.Manager { use =>
+      val upstream = use(serve(Address("127.0.0.1", 0)) { e =>
+        val now = concurrent.incrementAndGet()
+        peak.updateAndGet(p => math.max(p, now))
+        entered.countDown()
+        try
+          release.await(15, TimeUnit.SECONDS)
+          ok(e)
+        finally concurrent.decrementAndGet()
+      })
+      val limits = Limits(maxConcurrent = Some(1))
+      val fence = fenceFile()
+      val port = freePort()
+      val board = ShareRuntime.start(
+        config(limits, hostShare(fence, port, boundMs = 8_000), URI.create(upstream.baseUrl))
+      )
+      val waiting = background.submit[ShareRuntime] { () =>
+        ShareRuntime.start(
+          config(limits, standbyShare(fence, port, boundMs = 8_000), URI.create(upstream.baseUrl))
+        )
+      }
+      val copy = use(
+        Gateway(
+          config(
+            limits,
+            ShareSettings.Join(URI.create(s"http://127.0.0.1:$port"), None),
+            URI.create(upstream.baseUrl)
+          )
+        )
+      )
+      val body = """{"model":"mock-1","messages":[{"content":"hello"}]}"""
+      val held = background.submit(() => send(request(copy, ChatKey, body)).statusCode)
+      assert(entered.await(5, TimeUnit.SECONDS))
+      board.close()
+      use(waiting.get(10, TimeUnit.SECONDS))
+      eventually("the standby serves the board address")(boardUp(s"http://127.0.0.1:$port"))
+      val next = background.submit(() => send(request(copy, BatchKey, body)))
+      Thread.sleep(400)
+      assertEquals(peak.get, 1)
+      assertEquals(concurrent.get, 1)
+      release.countDown()
+      assertEquals(held.get(10, TimeUnit.SECONDS), 200)
+      assertEquals(next.get(10, TimeUnit.SECONDS).statusCode, 200)
+    }.get
+
+  test("after a standby takes over, two copies stay inside the mock limit and keep shares"):
+    Using.resource(
+      MockProvider(Address("127.0.0.1", 0), 1_200_000, burstSeconds = 2, firstTokenMs = 5)
+    ) { mock =>
+      val limits = Limits(Some(1_200_000), burstSeconds = 2, cushion = 0.1)
+      val fence = fenceFile()
+      val port = freePort()
+      Using.Manager { use =>
+        val board =
+          ShareRuntime.start(
+            config(limits, hostShare(fence, port), URI.create(mock.server.baseUrl))
+          )
+        val waiting = background.submit[ShareRuntime] { () =>
+          ShareRuntime.start(
+            config(limits, standbyShare(fence, port), URI.create(mock.server.baseUrl))
+          )
+        }
+        val first = use(
+          Gateway(
+            config(
+              limits,
+              ShareSettings.Join(URI.create(s"http://127.0.0.1:$port"), None),
+              URI.create(mock.server.baseUrl)
+            )
+          )
+        )
+        val second = use(
+          Gateway(
+            config(
+              limits,
+              ShareSettings.Join(URI.create(s"http://127.0.0.1:$port"), None),
+              URI.create(mock.server.baseUrl)
+            )
+          )
+        )
+        val small = """{"model":"mock-1","max_tokens":20,"messages":[{"content":"hi"}]}"""
+        assertEquals(send(request(first, ChatKey, small)).statusCode, 200)
+        assertEquals(send(request(second, BatchKey, small)).statusCode, 200)
+        board.close()
+        val gap = send(request(second, ChatKey, small))
+        if gap.statusCode == 503 then
+          assert(gap.body.contains("fairweir_board_unreachable"), gap.body)
+        val accepted = mock.acceptedCount
+        use(waiting.get(10, TimeUnit.SECONDS))
+        eventually("sharing resumes")(boardUp(s"http://127.0.0.1:$port"))
+        eventually("a copy can share again")(send(request(first, ChatKey, small)).statusCode == 200)
+        assertEquals(send(request(second, BatchKey, small)).statusCode, 200)
+        val body = """{"model":"mock-1","max_tokens":2000,"messages":[{"content":"hi"}]}"""
+        Vector.fill(4)(send(request(first, ChatKey, body)).statusCode).foreach { code =>
+          assertEquals(code, 200)
+        }
+        Vector.fill(4)(send(request(second, BatchKey, body)).statusCode).foreach { code =>
+          assertEquals(code, 200)
+        }
+        assertEquals(mock.refusedCount, 0)
+        assert(mock.acceptedCount >= accepted + 8)
+      }.get
+    }
+
+  test("after a standby takes over, a busy copy still leaves the other a fair share"):
+    val order = ConcurrentLinkedQueue[String]()
+    val firstTurn = CountDownLatch(1)
+    Using.Manager { use =>
+      val upstream = use(serve(Address("127.0.0.1", 0)) { e =>
+        firstTurn.await(5, TimeUnit.SECONDS)
+        ok(e)
+      })
+      val limits = Limits(maxConcurrent = Some(1))
+      val fence = fenceFile()
+      val port = freePort()
+      val board =
+        ShareRuntime.start(config(limits, hostShare(fence, port), URI.create(upstream.baseUrl)))
+      val waiting = background.submit[ShareRuntime] { () =>
+        ShareRuntime.start(config(limits, standbyShare(fence, port), URI.create(upstream.baseUrl)))
+      }
+      val busy = use(
+        Gateway(
+          config(
+            limits,
+            ShareSettings.Join(URI.create(s"http://127.0.0.1:$port"), None),
+            URI.create(upstream.baseUrl)
+          )
+        )
+      )
+      val quiet = use(
+        Gateway(
+          config(
+            limits,
+            ShareSettings.Join(URI.create(s"http://127.0.0.1:$port"), None),
+            URI.create(upstream.baseUrl)
+          )
+        )
+      )
+      val body = """{"model":"mock-1","messages":[{"content":"hello"}]}"""
+      board.close()
+      use(waiting.get(10, TimeUnit.SECONDS))
+      eventually("the standby serves the board address")(boardUp(s"http://127.0.0.1:$port"))
+      val flood = Vector.fill(20)(background.submit { () =>
+        val response = send(request(busy, BatchKey, body))
+        order.add("batch")
+        response.statusCode
+      })
+      eventually("the busy copy has a backlog")(queued(busy, "batch") == 19)
+      val chat = background.submit { () =>
+        val response = send(request(quiet, ChatKey, body))
+        order.add("chat")
+        response.statusCode
+      }
+      eventually("chat is queued on the other copy")(queued(quiet, "chat") == 1)
+      firstTurn.countDown()
+      assertEquals((chat +: flood).map(_.get()).toSet, Set(200))
+      assert(order.asScala.toVector.indexOf("chat") <= 3, order.toString)
+    }.get

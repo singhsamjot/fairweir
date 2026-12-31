@@ -39,7 +39,7 @@ The gateway's `Pool` puts one lock around that value. A dispatcher thread wakes 
 
 When several copies share a quota, that same scheduler lives on a board. Each copy offers its tickets to the board and waits. The board admits in the usual fair order, so a team that arrives on a quiet copy still goes ahead of another team's backlog on a busy one.
 
-The board process holds a fence file before it admits. If the board stops, joining copies refuse new requests; they do not fall back to a local scheduler. A replacement may admit only after it holds that same fence. Admissions the previous board recorded stay charged until a copy settles them or `share.admission-bound` expires. That keeps a restart from treating the quota as untouched while earlier requests may still be running. The fence is a lock and a ledger on disk. It is not consensus, and it does not make the board highly available.
+The board process holds a fence file before it admits. If the board stops, joining copies refuse new requests; they do not fall back to a local scheduler. A standby waits without listening while another process holds that fence. When the fence is free, one standby takes it, restores leftover admissions, and listens on the same board address. Admissions the previous board recorded stay charged until a copy settles them or `share.admission-bound` expires. Queued tickets that lived only in the dead board's memory are gone. The fence is a lock and a ledger on disk. It is not consensus, and it does not make the board highly available.
 
 ## Simulated and measured
 

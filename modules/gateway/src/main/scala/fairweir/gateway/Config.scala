@@ -21,11 +21,19 @@ final case class PoolConfig(name: String, models: Vector[String], limits: Limits
 /** How this process gets its quota.
   *
   * `Local` is the default: this process owns the limit. `Host` keeps the shared board here and lets
-  * other copies join. `Join` uses a board another process is hosting.
+  * other copies join. `Standby` waits until the fence is free, then hosts the same board. `Join`
+  * uses a board another process is hosting.
   */
 enum ShareSettings:
   case Local
   case Host(
+      listen: Address,
+      key: Option[String],
+      staleAfterMs: Long,
+      fence: Path,
+      admissionBoundMs: Long
+  )
+  case Standby(
       listen: Address,
       key: Option[String],
       staleAfterMs: Long,
@@ -116,9 +124,18 @@ object GatewayConfig:
           Path.of(c.getString("fence")),
           c.getDuration("admission-bound").toMillis
         )
+      case "standby" =>
+        ShareSettings.Standby(
+          address(c.getConfig("listen")),
+          key,
+          c.getDuration("stale-after").toMillis,
+          Path.of(c.getString("fence")),
+          c.getDuration("admission-bound").toMillis
+        )
       case "join" =>
         ShareSettings.Join(URI.create(c.getString("connect").stripSuffix("/")), key)
-      case other => throw InvalidConfig(s"share.mode must be local, host or join, not $other")
+      case other =>
+        throw InvalidConfig(s"share.mode must be local, host, standby or join, not $other")
 
   private def address(c: Hocon) = Address(c.getString("host"), c.getInt("port"))
 
@@ -187,17 +204,9 @@ object GatewayConfig:
   private def shareProblem(share: ShareSettings): Option[String] = share match
     case ShareSettings.Local                                  => None
     case ShareSettings.Host(listen, key, stale, fence, bound) =>
-      Vector(
-        Option.when(stale < 1_000)("share.stale-after must be at least 1s"),
-        Option.when(bound < 1_000)("share.admission-bound must be at least 1s"),
-        Option.when(fence.toString.trim.isEmpty)("share.fence must be a path"),
-        key
-          .filter(_.length < MinShareKeyLength)
-          .map(_ => s"share.key must have at least $MinShareKeyLength characters"),
-        Option.when(listen.host != "127.0.0.1" && listen.host != "localhost" && key.isEmpty)(
-          "share.key is required when the board is not on loopback"
-        )
-      ).flatten.headOption
+      hostProblem(listen, key, stale, fence, bound)
+    case ShareSettings.Standby(listen, key, stale, fence, bound) =>
+      hostProblem(listen, key, stale, fence, bound)
     case ShareSettings.Join(connect, key) =>
       Vector(
         Option.when(
@@ -207,3 +216,22 @@ object GatewayConfig:
           .filter(_.length < MinShareKeyLength)
           .map(_ => s"share.key must have at least $MinShareKeyLength characters")
       ).flatten.headOption
+
+  private def hostProblem(
+      listen: Address,
+      key: Option[String],
+      stale: Long,
+      fence: Path,
+      bound: Long
+  ): Option[String] =
+    Vector(
+      Option.when(stale < 1_000)("share.stale-after must be at least 1s"),
+      Option.when(bound < 1_000)("share.admission-bound must be at least 1s"),
+      Option.when(fence.toString.trim.isEmpty)("share.fence must be a path"),
+      key
+        .filter(_.length < MinShareKeyLength)
+        .map(_ => s"share.key must have at least $MinShareKeyLength characters"),
+      Option.when(listen.host != "127.0.0.1" && listen.host != "localhost" && key.isEmpty)(
+        "share.key is required when the board is not on loopback"
+      )
+    ).flatten.headOption

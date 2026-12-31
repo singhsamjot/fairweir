@@ -41,6 +41,8 @@ jobs:
         run: java -jar fairweir.jar demo 10
       - name: Stop the board and resume sharing
         run: scripts/board-stop-demo.sh fairweir.jar
+      - name: Standby takes over after the board stops
+        run: scripts/standby-demo.sh fairweir.jar
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fairweir

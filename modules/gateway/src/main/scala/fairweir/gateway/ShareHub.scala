@@ -119,6 +119,7 @@ final class ShareHub(
         scheduler = scheduler.settle(id, tokens, clock())
         tickets.remove(id)
         fence.foreach(_.release(name, id))
+        checkpoint()
         changed.signal()
     }
   }
@@ -140,17 +141,20 @@ final class ShareHub(
         hub.state = HubTicket.State.Queued
         scheduler = scheduler.requeue(id, clock())
         fence.foreach(_.release(name, id))
+        checkpoint()
         changed.signal()
     }
   }
 
   def pauseUntil(time: Long): Unit = locked {
     scheduler = scheduler.pauseUntil(time)
+    checkpoint()
     changed.signal()
   }
 
   def observeRemaining(tokens: Option[Double], requests: Option[Double]): Unit = locked {
     scheduler = scheduler.observeRemaining(tokens, requests, clock())
+    checkpoint()
     changed.signal()
   }
 
@@ -163,6 +167,7 @@ final class ShareHub(
   override def close(): Unit =
     locked {
       closed = true
+      checkpoint()
       tickets.valuesIterator.foreach { hub =>
         if hub.state == HubTicket.State.Queued then hub.state = HubTicket.State.Expired
       }
@@ -178,6 +183,7 @@ final class ShareHub(
       val now = clock()
       val (next, poll) = scheduler.poll(now)
       scheduler = next
+      if poll.admitted.nonEmpty then checkpoint()
       poll.admitted.foreach { ticket =>
         tickets.get(ticket.id).foreach { hub =>
           hub.state = HubTicket.State.Admitted
@@ -196,7 +202,9 @@ final class ShareHub(
           tickets.remove(ticket.id)
         }
       }
-      if poll.admitted.nonEmpty || poll.expired.nonEmpty then decided.signalAll()
+      if poll.admitted.nonEmpty || poll.expired.nonEmpty then
+        checkpoint()
+        decided.signalAll()
       val staleWake = members.valuesIterator.map(_ + staleAfterMs).minOption
       val heldWake = tickets.valuesIterator
         .filter(hub => hub.restored && hub.state == HubTicket.State.Admitted)
@@ -232,14 +240,19 @@ final class ShareHub(
           fence.foreach(_.release(name, hub.ticket.id))
         case _ => tickets.remove(hub.ticket.id)
     }
+    checkpoint()
     decided.signalAll()
 
   private def restoreHeld(): Unit = locked {
     fence.foreach { held =>
       val now = clock()
+      val saved = held.quota(name)
+      saved.foreach(quota => scheduler = scheduler.restoreQuota(ShareFence.quotaTo(quota), now))
       held.held.filter(_.pool == name).foreach { admission =>
         lastId = math.max(lastId, admission.id)
-        if now - admission.admittedAt >= admissionBoundMs then held.release(name, admission.id)
+        if now - admission.admittedAt >= admissionBoundMs then
+          if saved.isDefined then scheduler = scheduler.refund(admission.cost, now)
+          held.release(name, admission.id)
         else
           val ticket =
             Ticket(
@@ -249,7 +262,9 @@ final class ShareHub(
               admission.admittedAt,
               Long.MaxValue
             )
-          scheduler = scheduler.restoreInFlight(ticket, now)
+          scheduler =
+            if saved.isDefined then scheduler.adoptInFlight(ticket)
+            else scheduler.restoreInFlight(ticket, now)
           val hub = HubTicket(
             admission.instance,
             ticket,
@@ -259,6 +274,7 @@ final class ShareHub(
           )
           tickets(admission.id) = hub
       }
+      checkpoint()
     }
   }
 
@@ -276,6 +292,10 @@ final class ShareHub(
         fence.foreach(_.release(name, hub.ticket.id))
         decided.signalAll()
       }
+    checkpoint()
+
+  private def checkpoint(): Unit =
+    fence.foreach(_.saveQuota(name, ShareFence.quotaFrom(scheduler.quotaState)))
 
   private def touch(instance: String): Unit =
     members(instance) = clock()

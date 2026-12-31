@@ -8,7 +8,7 @@ object Main:
     """fairweir shares one LLM rate limit fairly between your teams.
       |
       |  fairweir serve <config>    run the gateway
-      |  fairweir share <config>    hold the shared quota for several gateway copies
+      |  fairweir share <config>    hold the shared quota, or wait as a standby
       |  fairweir check <config>    validate a configuration and print what it means
       |  fairweir demo [seconds]    see the effect against a local mock provider (default 20)
       |  fairweir mock [port] [tokens-per-minute]
@@ -42,6 +42,8 @@ object Main:
           case e: ShareFence.Held =>
             System.err.println(e.getMessage)
             sys.exit(1)
+          case _: InterruptedException =>
+            sys.exit(0)
 
   private def parse(args: List[String]): Option[Command] =
     def positive(s: String) = s.toIntOption.filter(_ > 0)
@@ -86,29 +88,55 @@ object Main:
   private def share(config: GatewayConfig): Unit =
     config.share match
       case ShareSettings.Host(listen, key, staleAfterMs, fencePath, admissionBoundMs) =>
-        val policies = config.tenants.map(t => t.name -> t.policy).toMap
-        val fence = ShareFence.acquire(fencePath)
-        val hubs = config.pools.map { p =>
-          ShareHub(
-            p.name,
-            p.limits,
-            policies,
-            staleAfterMs = staleAfterMs,
-            fence = Some(fence),
-            admissionBoundMs = admissionBoundMs
-          )
-        }
-        val board = ShareServer(hubs.map(h => h.name -> h).toMap, listen, key)
-        Runtime.getRuntime.addShutdownHook(Thread { () =>
-          board.close()
+        holdBoard(config, listen, key, staleAfterMs, fencePath, admissionBoundMs, wait = false)
+      case ShareSettings.Standby(listen, key, staleAfterMs, fencePath, admissionBoundMs) =>
+        holdBoard(config, listen, key, staleAfterMs, fencePath, admissionBoundMs, wait = true)
+      case _ =>
+        throw InvalidConfig("fairweir share needs share.mode = host or standby")
+
+  private def holdBoard(
+      config: GatewayConfig,
+      listen: Address,
+      key: Option[String],
+      staleAfterMs: Long,
+      fencePath: java.nio.file.Path,
+      admissionBoundMs: Long,
+      wait: Boolean
+  ): Unit =
+    val policies = config.tenants.map(t => t.name -> t.policy).toMap
+    val fence =
+      if wait then
+        @volatile var stop = false
+        Runtime.getRuntime.addShutdownHook(Thread(() => stop = true))
+        println(describe(config))
+        println(s"standby waiting for the fence at $fencePath")
+        ShareFence.acquireWhenFree(fencePath, () => stop)
+      else ShareFence.acquire(fencePath)
+    val hubs = config.pools.map { p =>
+      ShareHub(
+        p.name,
+        p.limits,
+        policies,
+        staleAfterMs = staleAfterMs,
+        fence = Some(fence),
+        admissionBoundMs = admissionBoundMs
+      )
+    }
+    val board =
+      try ShareServer(hubs.map(h => h.name -> h).toMap, listen, key)
+      catch
+        case e: Throwable =>
           hubs.foreach(_.close())
           fence.close()
-        })
-        println(describe(config))
-        println(s"share board on ${board.server.baseUrl}")
-        Thread.currentThread.join()
-      case _ =>
-        throw InvalidConfig("fairweir share needs share.mode = host")
+          throw e
+    Runtime.getRuntime.addShutdownHook(Thread { () =>
+      board.close()
+      hubs.foreach(_.close())
+      fence.close()
+    })
+    if !wait then println(describe(config))
+    println(s"share board on ${board.server.baseUrl}")
+    Thread.currentThread.join()
 
   /** A summary that never includes a key. */
   private[gateway] def describe(config: GatewayConfig): String =
@@ -130,6 +158,9 @@ object Main:
       case ShareSettings.Host(listen, key, _, fence, _) =>
         val auth = if key.isDefined then "a share key is required" else "loopback, no share key"
         s"share: hosts the board on ${listen.host}:${listen.port} ($auth), fence $fence"
+      case ShareSettings.Standby(listen, key, _, fence, _) =>
+        val auth = if key.isDefined then "a share key is required" else "loopback, no share key"
+        s"share: standby for the board on ${listen.host}:${listen.port} ($auth), fence $fence"
       case ShareSettings.Join(connect, _) => s"share: joins the board at $connect"
     (s"upstream ${config.upstream}" +: "tenants" +: tenants :++ ("pools" +: pools) :+ share)
       .mkString("\n")
